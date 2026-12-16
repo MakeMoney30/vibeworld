@@ -411,7 +411,7 @@ const supabaseClient = window.supabase.createClient(
       if (searchWrap.classList.contains('open')) siteSearch.focus();
     });
     function filterStories() {
-      const term = siteSearch.value.trim().toLowerCase();
+      cards = [...document.querySelectorAll('#storyGrid .story')];
       let visible = 0;
       cards.forEach(card => {
         const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
