@@ -826,10 +826,11 @@ async function loadPublicArticles() {
     const excerpt = document.createElement('p');
     excerpt.textContent = article.excerpt || '';
 
-    const link = document.createElement('a');
-    link.className = 'read-link';
-    link.href = '#newsletter';
-    link.textContent = 'Read more →';
+   const link = document.createElement('a');
+link.className = 'read-link';
+link.href = '#article-' + article.id;
+link.dataset.articleId = article.id;
+link.textContent = 'Read more →';
 
     body.append(meta, heading, excerpt, link);
     card.append(art, body);
