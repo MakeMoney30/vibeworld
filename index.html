@@ -198,6 +198,94 @@
   </div>
 </section>
 
+<!-- VIBEWORLD ADMIN DASHBOARD -->
+<section class="container section" id="adminDashboard" hidden>
+  <div class="feature-panel">
+    <div class="section-kicker">VibeWorld Management</div>
+    <h2>Admin Dashboard</h2>
+    <p class="subtext">Create and manage your stories.</p>
+
+    <button class="btn btn-outline" id="adminLogoutButton" type="button">
+      Sign Out
+    </button>
+
+    <hr style="border-color:rgba(255,255,255,.15);margin:22px 0;">
+
+    <h3 id="articleFormHeading">Publish a New Article</h3>
+
+    <form id="articleForm">
+      <input type="hidden" id="articleId">
+
+      <label for="articleTitle">Article Title</label>
+      <input id="articleTitle" type="text" required
+        placeholder="Enter article title"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleCategory">Category</label>
+      <select id="articleCategory" required
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+        <option value="Entertainment">Entertainment</option>
+        <option value="Music">Music</option>
+        <option value="Videos">Videos</option>
+        <option value="News">News</option>
+        <option value="Lifestyle">Lifestyle</option>
+        <option value="Technology">Technology</option>
+      </select>
+
+      <label for="articleExcerpt">Short Description</label>
+      <textarea id="articleExcerpt" required
+        placeholder="Write a short summary"
+        style="width:100%;min-height:90px;padding:13px;margin:8px 0 15px;"></textarea>
+
+      <label for="articleContent">Full Article</label>
+      <textarea id="articleContent" required
+        placeholder="Write your full article here"
+        style="width:100%;min-height:220px;padding:13px;margin:8px 0 15px;"></textarea>
+
+      <label for="articleImage">Cover Image URL (optional)</label>
+      <input id="articleImage" type="url"
+        placeholder="https://example.com/image.jpg"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleAuthor">Author</label>
+      <input id="articleAuthor" type="text" required
+        placeholder="Author name"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleStatus">Article Status</label>
+      <select id="articleStatus"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+        <option value="draft">Save as Draft</option>
+        <option value="published">Publish Now</option>
+      </select>
+
+      <label style="display:block;margin:10px 0 18px;">
+        <input type="checkbox" id="articleFeatured">
+        Feature this article
+      </label>
+
+      <button class="btn btn-gold" type="submit" id="articleSaveButton">
+        Save Article
+      </button>
+
+      <button class="btn btn-outline" type="button" id="articleCancelButton">
+        Clear Form
+      </button>
+    </form>
+
+    <p id="articleMessage" role="status"></p>
+
+    <hr style="border-color:rgba(255,255,255,.15);margin:25px 0;">
+
+    <h3>Your Articles</h3>
+    <div id="adminArticleList">
+      Your articles will appear here.
+    </div>
+  </div>
+</section>
+
+  
+
   <main id="home">
     <section class="hero">
       <div class="container">
