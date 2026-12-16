@@ -357,6 +357,47 @@ const supabaseClient = window.supabase.createClient(
       document.getElementById('formMessage').textContent = 'Thanks! Newsletter registration will be enabled when we connect the website database.';
       document.getElementById('emailInput').value = '';
     });
+
+// VIBEWORLD ADMIN LOGIN
+document.getElementById('adminLoginForm').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById('adminMessage');
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+
+  message.textContent = 'Signing in...';
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    const { data: admin, error: adminError } = await supabaseClient
+      .from('site_admins')
+      .select('user_id')
+      .eq('user_id', data.user.id)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!admin) {
+      await supabaseClient.auth.signOut();
+      throw new Error('This account is not authorized as a VibeWorld administrator.');
+    }
+
+    message.textContent = 'Welcome! Administrator login successful.';
+    document.getElementById('adminPassword').value = '';
+
+  } catch (error) {
+    message.textContent = 'Login failed: ' + error.message;
+  }
+});
+
+    
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
