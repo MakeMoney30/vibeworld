@@ -843,6 +843,91 @@ link.textContent = 'Read more →';
 // Load public stories
 loadPublicArticles();
 
+// OPEN A FULL VIBEWORLD ARTICLE
+async function openPublicArticle(articleId) {
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('title, category, content, author, cover_image, published_at')
+    .eq('id', articleId)
+    .eq('status', 'published')
+    .single();
+
+  if (error || !data) {
+    alert('Sorry, this article could not be opened.');
+    console.error('Article loading error:', error);
+    return;
+  }
+
+  document.getElementById('readerCategory').textContent =
+    data.category || 'VibeWorld Story';
+
+  document.getElementById('readerTitle').textContent = data.title;
+
+  const date = data.published_at
+    ? new Date(data.published_at).toLocaleDateString()
+    : '';
+
+  document.getElementById('readerMeta').textContent =
+    (data.author || 'VibeWorld Editorial') +
+    (date ? ' • ' + date : '');
+
+  const readerImage = document.getElementById('readerImage');
+
+  if (data.cover_image) {
+    readerImage.src = data.cover_image;
+    readerImage.alt = data.title;
+    readerImage.hidden = false;
+  } else {
+    readerImage.hidden = true;
+    readerImage.removeAttribute('src');
+  }
+
+  document.getElementById('readerContent').textContent =
+    data.content || 'No article content available.';
+
+  const reader = document.getElementById('articleReader');
+  reader.hidden = false;
+
+  history.replaceState(null, '', '#article-' + articleId);
+  reader.scrollIntoView({ behavior: 'smooth' });
+}
+
+// OPEN ARTICLES WHEN READ MORE IS CLICKED
+document.getElementById('storyGrid').addEventListener('click', async function(event) {
+  const link = event.target.closest('a.read-link');
+
+  if (!link) return;
+
+  event.preventDefault();
+  await openPublicArticle(link.dataset.articleId);
+});
+
+// RETURN TO TRENDING
+document.querySelector('#articleReader > a').addEventListener('click', function() {
+  document.getElementById('articleReader').hidden = true;
+  history.replaceState(null, '', '#trending');
+});
+
+// SHARE ARTICLE
+document.getElementById('shareArticleButton').addEventListener('click', async function() {
+  const title = document.getElementById('readerTitle').textContent;
+  const url = window.location.href;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, url });
+    } catch (error) {
+      console.log('Sharing cancelled.');
+    }
+  } else if (navigator.clipboard) {
+    await navigator.clipboard.writeText(url);
+    alert('Article link copied!');
+  } else {
+    alert('Sharing is not available on this browser.');
+  }
+});
+
+
     
 // Restore an existing administrator session after page refresh
 (async function restoreAdminSession() {
