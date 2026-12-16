@@ -486,7 +486,307 @@ document.getElementById('adminLoginForm').addEventListener('submit', async funct
 });
 
     
-    document.getElementById('year').textContent = new Date().getFullYear();
+// VIBEWORLD ADMIN LOGIN AND DASHBOARD
+
+const adminArea = document.getElementById('adminArea');
+const adminDashboard = document.getElementById('adminDashboard');
+const adminLoginForm = document.getElementById('adminLoginForm');
+const adminMessage = document.getElementById('adminMessage');
+const articleForm = document.getElementById('articleForm');
+const articleMessage = document.getElementById('articleMessage');
+const articleList = document.getElementById('adminArticleList');
+
+let isVibeWorldAdmin = false;
+
+function showAdminDashboard() {
+  adminArea.hidden = true;
+  adminDashboard.hidden = false;
+}
+
+function showAdminLogin() {
+  adminArea.hidden = false;
+  adminDashboard.hidden = true;
+  isVibeWorldAdmin = false;
+}
+
+async function verifyVibeWorldAdmin(user) {
+  if (!user) {
+    showAdminLogin();
+    return false;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('site_admins')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    throw error;
+  }
+
+  if (!data) {
+    await supabaseClient.auth.signOut();
+    showAdminLogin();
+    throw new Error('This account is not a VibeWorld administrator.');
+  }
+
+  isVibeWorldAdmin = true;
+  showAdminDashboard();
+  await loadAdminArticles();
+
+  return true;
+}
+
+// Administrator sign in
+adminLoginForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  adminMessage.textContent = 'Signing in...';
+
+  try {
+    const email = document.getElementById('adminEmail').value.trim();
+    const password = document.getElementById('adminPassword').value;
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await verifyVibeWorldAdmin(data.user);
+
+    adminMessage.textContent = 'Welcome to VibeWorld!';
+    document.getElementById('adminPassword').value = '';
+
+  } catch (error) {
+    adminMessage.textContent = 'Login failed: ' + error.message;
+  }
+});
+
+// Administrator sign out
+document.getElementById('adminLogoutButton').addEventListener('click', async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    articleMessage.textContent = 'Sign out failed: ' + error.message;
+    return;
+  }
+
+  articleForm.reset();
+  document.getElementById('articleId').value = '';
+  articleMessage.textContent = '';
+  articleList.textContent = '';
+  adminMessage.textContent = 'You have signed out.';
+  showAdminLogin();
+});
+
+// Create a simple article URL slug
+function makeArticleSlug(title) {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+// Load articles into the administrator dashboard
+async function loadAdminArticles() {
+  if (!isVibeWorldAdmin) return;
+
+  articleList.textContent = 'Loading articles...';
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    articleList.textContent = 'Could not load articles: ' + error.message;
+    return;
+  }
+
+  articleList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    articleList.textContent = 'No articles yet. Create your first article above!';
+    return;
+  }
+
+  data.forEach(article => {
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#24183b;padding:16px;margin:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.12);';
+
+    const title = document.createElement('h4');
+    title.textContent = article.title;
+
+    const details = document.createElement('p');
+    details.textContent = 'Category: ' + article.category + ' | Status: ' + article.status;
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.className = 'btn btn-gold';
+    editButton.textContent = 'Edit';
+    editButton.dataset.action = 'edit';
+    editButton.dataset.id = article.id;
+
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'btn btn-outline';
+    deleteButton.textContent = 'Delete';
+    deleteButton.dataset.action = 'delete';
+    deleteButton.dataset.id = article.id;
+
+    card.append(title, details, editButton, deleteButton);
+    articleList.appendChild(card);
+  });
+}
+
+// Save a new article or update an existing one
+articleForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  if (!isVibeWorldAdmin) {
+    articleMessage.textContent = 'Please sign in as an administrator first.';
+    return;
+  }
+
+  const articleId = document.getElementById('articleId').value;
+  const title = document.getElementById('articleTitle').value.trim();
+  const status = document.getElementById('articleStatus').value;
+
+  const article = {
+    title,
+    slug: makeArticleSlug(title),
+    category: document.getElementById('articleCategory').value,
+    excerpt: document.getElementById('articleExcerpt').value.trim(),
+    content: document.getElementById('articleContent').value.trim(),
+    cover_image: document.getElementById('articleImage').value.trim() || null,
+    author: document.getElementById('articleAuthor').value.trim(),
+    status,
+    is_featured: document.getElementById('articleFeatured').checked,
+    published_at: status === 'published' ? new Date().toISOString() : null,
+    updated_at: new Date().toISOString()
+  };
+
+  articleMessage.textContent = 'Saving article...';
+
+  try {
+    let result;
+
+    if (articleId) {
+      result = await supabaseClient
+        .from('articles')
+        .update(article)
+        .eq('id', articleId);
+    } else {
+      result = await supabaseClient
+        .from('articles')
+        .insert(article);
+    }
+
+    if (result.error) throw result.error;
+
+    articleMessage.textContent = status === 'published'
+      ? 'Article published successfully!'
+      : 'Draft saved successfully!';
+
+    articleForm.reset();
+    document.getElementById('articleId').value = '';
+    document.getElementById('articleFormHeading').textContent = 'Publish a New Article';
+    document.getElementById('articleSaveButton').textContent = 'Save Article';
+
+    await loadAdminArticles();
+
+  } catch (error) {
+    articleMessage.textContent = 'Could not save article: ' + error.message;
+  }
+});
+
+// Edit or delete an article
+articleList.addEventListener('click', async function(event) {
+  const button = event.target.closest('button[data-action]');
+  if (!button || !isVibeWorldAdmin) return;
+
+  const articleId = button.dataset.id;
+  const action = button.dataset.action;
+
+  if (action === 'edit') {
+    const { data, error } = await supabaseClient
+      .from('articles')
+      .select('*')
+      .eq('id', articleId)
+      .single();
+
+    if (error) {
+      articleMessage.textContent = 'Could not open article: ' + error.message;
+      return;
+    }
+
+    document.getElementById('articleId').value = data.id;
+    document.getElementById('articleTitle').value = data.title || '';
+    document.getElementById('articleCategory').value = data.category || 'Entertainment';
+    document.getElementById('articleExcerpt').value = data.excerpt || '';
+    document.getElementById('articleContent').value = data.content || '';
+    document.getElementById('articleImage').value = data.cover_image || '';
+    document.getElementById('articleAuthor').value = data.author || '';
+    document.getElementById('articleStatus').value = data.status || 'draft';
+    document.getElementById('articleFeatured').checked = !!data.is_featured;
+
+    document.getElementById('articleFormHeading').textContent = 'Edit Article';
+    document.getElementById('articleSaveButton').textContent = 'Update Article';
+
+    articleMessage.textContent = 'Editing: ' + data.title;
+    document.getElementById('articleFormHeading').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  if (action === 'delete') {
+    if (!confirm('Are you sure you want to delete this article?')) return;
+
+    const { error } = await supabaseClient
+      .from('articles')
+      .delete()
+      .eq('id', articleId);
+
+    if (error) {
+      articleMessage.textContent = 'Could not delete article: ' + error.message;
+      return;
+    }
+
+    articleMessage.textContent = 'Article deleted successfully.';
+    await loadAdminArticles();
+  }
+});
+
+// Clear the article form
+document.getElementById('articleCancelButton').addEventListener('click', function() {
+  articleForm.reset();
+  document.getElementById('articleId').value = '';
+  document.getElementById('articleFormHeading').textContent = 'Publish a New Article';
+  document.getElementById('articleSaveButton').textContent = 'Save Article';
+  articleMessage.textContent = '';
+});
+
+// Restore an existing administrator session after page refresh
+(async function restoreAdminSession() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      await verifyVibeWorldAdmin(data.session.user);
+    } else {
+      showAdminLogin();
+    }
+  } catch (error) {
+    showAdminLogin();
+    adminMessage.textContent = 'Session check: ' + error.message;
+  }
+})();
+
+    
   </script>
 </body>
 </html>
