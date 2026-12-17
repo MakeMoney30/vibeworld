@@ -1005,6 +1005,23 @@ async function loadPopularArticles() {
     const body = document.createElement('div');
     body.className = 'story-body';
 
+    // TRENDING BADGE FOR THE MOST POPULAR ARTICLE
+if (data.indexOf(article) === 0 && article.view_count > 0) {
+  const trendingBadge = document.createElement('span');
+  trendingBadge.textContent = '🔥 TRENDING NOW';
+  trendingBadge.style.cssText = `
+    display: inline-block;
+    background: linear-gradient(135deg, #f2c65d, #c9952f);
+    color: #10091d;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    margin: 10px 0;
+  `;
+  body.appendChild(trendingBadge);
+}
+
     const meta = document.createElement('div');
     meta.className = 'story-meta';
     meta.textContent = '👁 ' + (article.view_count || 0) + ' views';
