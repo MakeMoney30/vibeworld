@@ -1038,11 +1038,43 @@ if (data.indexOf(article) === 0 && article.view_count > 0) {
     link.dataset.articleId = article.id;
     link.textContent = 'Read more →';
 
-    body.append(meta, heading, excerpt, link);
-    card.append(art, body);
-    popularGrid.appendChild(card);
-  });
-}
+    // ARTICLE SHARING BUTTONS
+const shareBox = document.createElement('div');
+shareBox.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;';
+
+const articleUrl = window.location.origin +
+  window.location.pathname + '#article-' + article.id;
+
+const shareText = encodeURIComponent(article.title + ' - Read on VibeWorld');
+const encodedUrl = encodeURIComponent(articleUrl);
+
+const sharePlatforms = [
+  {
+    name: 'WhatsApp',
+    url: 'https://wa.me/?text=' + shareText + '%20' + encodedUrl
+  },
+  {
+    name: 'Facebook',
+    url: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl
+  },
+  {
+    name: 'X',
+    url: 'https://twitter.com/intent/tweet?text=' + shareText + '&url=' + encodedUrl
+  }
+];
+
+sharePlatforms.forEach(platform => {
+  const button = document.createElement('a');
+  button.href = platform.url;
+  button.target = '_blank';
+  button.rel = 'noopener noreferrer';
+  button.textContent = 'Share on ' + platform.name;
+  button.style.cssText = 'background:#24183b;color:#f2c65d;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;';
+  shareBox.appendChild(button);
+});
+
+    
+body.append(meta, heading, excerpt, link, shareBox);
 
 // OPEN ARTICLES FROM THE POPULAR SECTION
 document.getElementById('popularStoryGrid').addEventListener('click', async function(event) {
