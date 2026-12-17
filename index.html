@@ -956,7 +956,89 @@ document.getElementById('shareArticleButton').addEventListener('click', async fu
   }
 });
 
+// LOAD THE 5 MOST POPULAR ARTICLES
+async function loadPopularArticles() {
+  const popularGrid = document.getElementById('popularStoryGrid');
 
+  if (!popularGrid) return;
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('id, title, category, excerpt, cover_image, author, view_count')
+    .eq('status', 'published')
+    .order('view_count', { ascending: false })
+    .limit(5);
+
+  if (error) {
+    popularGrid.textContent = 'Could not load popular articles.';
+    console.error(error.message);
+    return;
+  }
+
+  popularGrid.replaceChildren();
+
+  if (!data || data.length === 0) {
+    popularGrid.textContent = 'No popular articles yet.';
+    return;
+  }
+
+  data.forEach(article => {
+    const card = document.createElement('article');
+    card.className = 'story';
+
+    const art = document.createElement('div');
+    art.className = 'story-art';
+
+    if (article.cover_image) {
+      const img = document.createElement('img');
+      img.src = article.cover_image;
+      img.alt = article.title;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      art.appendChild(img);
+    }
+
+    const tag = document.createElement('span');
+    tag.className = 'story-tag';
+    tag.textContent = article.category || 'STORY';
+    art.appendChild(tag);
+
+    const body = document.createElement('div');
+    body.className = 'story-body';
+
+    const meta = document.createElement('div');
+    meta.className = 'story-meta';
+    meta.textContent = '👁 ' + (article.view_count || 0) + ' views';
+
+    const heading = document.createElement('h3');
+    heading.textContent = article.title;
+
+    const excerpt = document.createElement('p');
+    excerpt.textContent = article.excerpt || '';
+
+    const link = document.createElement('a');
+    link.className = 'read-link';
+    link.href = '#article-' + article.id;
+    link.dataset.articleId = article.id;
+    link.textContent = 'Read more →';
+
+    body.append(meta, heading, excerpt, link);
+    card.append(art, body);
+    popularGrid.appendChild(card);
+  });
+}
+
+// OPEN ARTICLES FROM THE POPULAR SECTION
+document.getElementById('popularStoryGrid').addEventListener('click', async function(event) {
+  const link = event.target.closest('a.read-link');
+
+  if (!link) return;
+
+  event.preventDefault();
+  await openPublicArticle(link.dataset.articleId);
+});
+
+// LOAD POPULAR ARTICLES
+loadPopularArticles();
     
 // Restore an existing administrator session after page refresh
 (async function restoreAdminSession() {
