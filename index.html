@@ -845,6 +845,16 @@ loadPublicArticles();
 
 // OPEN A FULL VIBEWORLD ARTICLE
 async function openPublicArticle(articleId) {
+// COUNT THIS ARTICLE VIEW
+const { error: viewError } = await supabaseClient.rpc(
+  'increment_article_views',
+  { article_id: Number(articleId) }
+);
+
+if (viewError) {
+  console.error('Could not count article view:', viewError.message);
+}
+  
   const { data, error } = await supabaseClient
     .from('articles')
     .select('title, category, content, author, cover_image, published_at')
