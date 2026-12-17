@@ -672,7 +672,8 @@ function makeArticleSlug(title) {
     .replace(/^-|-$/g, '');
 }
 
-// LOAD ADMIN ARTICLES
+    
+// LOAD ADMIN ARTICLES WITH VIEW COUNTS
 async function loadAdminArticles() {
   if (!isVibeWorldAdmin) return;
 
@@ -697,6 +698,38 @@ async function loadAdminArticles() {
     return;
   }
 
+  // CALCULATE TOTAL VIEWS
+  const totalViews = data.reduce((total, article) => {
+    return total + Number(article.view_count || 0);
+  }, 0);
+
+  const analytics = document.createElement('div');
+
+  analytics.style.cssText =
+    'background:#1b1230;padding:18px;margin-bottom:20px;border-radius:12px;border:1px solid #f2c65d;';
+
+  const analyticsTitle = document.createElement('h3');
+  analyticsTitle.textContent = '📊 Article Analytics';
+
+  const total = document.createElement('p');
+  total.textContent = 'Total Article Views: ' + totalViews;
+
+  const articleTotal = document.createElement('p');
+  articleTotal.textContent = 'Total Articles: ' + data.length;
+
+  const mostRead = [...data].sort((a, b) =>
+    Number(b.view_count || 0) - Number(a.view_count || 0)
+  )[0];
+
+  const popular = document.createElement('p');
+  popular.textContent =
+    'Most Read Article: ' + mostRead.title +
+    ' (' + Number(mostRead.view_count || 0) + ' views)';
+
+  analytics.append(analyticsTitle, total, articleTotal, popular);
+  articleList.appendChild(analytics);
+
+  // DISPLAY EACH ARTICLE
   data.forEach(article => {
     const card = document.createElement('div');
 
@@ -711,6 +744,10 @@ async function loadAdminArticles() {
     details.textContent =
       'Category: ' + article.category +
       ' | Status: ' + article.status;
+
+    const views = document.createElement('p');
+    views.textContent =
+      '👁️ Article Views: ' + Number(article.view_count || 0);
 
     const editButton = document.createElement('button');
 
@@ -728,11 +765,18 @@ async function loadAdminArticles() {
     deleteButton.dataset.action = 'delete';
     deleteButton.dataset.id = article.id;
 
-    card.append(title, details, editButton, deleteButton);
+    card.append(
+      title,
+      details,
+      views,
+      editButton,
+      deleteButton
+    );
 
     articleList.appendChild(card);
   });
 }
+
 
 // SAVE OR UPDATE ARTICLE
 articleForm.addEventListener('submit', async function(event) {
