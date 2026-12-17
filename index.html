@@ -1450,6 +1450,38 @@ document.getElementById('year').textContent =
 
 loadPublicArticles();
 loadPopularArticles(); 
+
+    
+// VIBEWORLD VISITOR TRACKING
+async function trackVibeWorldVisitor() {
+  let visitorId = localStorage.getItem('vibeworldVisitorId');
+
+  // CREATE A UNIQUE ID FOR NEW VISITORS
+  if (!visitorId) {
+    visitorId =
+      'vw-' + Date.now() + '-' +
+      Math.random().toString(36).slice(2);
+
+    localStorage.setItem('vibeworldVisitorId', visitorId);
+  }
+
+  // REGISTER THE VISIT IN SUPABASE
+  const { data, error } = await supabaseClient.rpc(
+    'register_vibeworld_visitor',
+    { visitor_id: visitorId }
+  );
+
+  if (error) {
+    console.error('VibeWorld visitor tracking:', error.message);
+    return;
+  }
+
+  console.log('VibeWorld visitor statistics:', data);
+}
+
+// RUN VISITOR TRACKING
+trackVibeWorldVisitor();
+
     
   </script>
 </body>
