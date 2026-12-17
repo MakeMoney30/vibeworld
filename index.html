@@ -952,12 +952,12 @@ async function loadPublicArticles() {
     .order('published_at', { ascending: false });
 
   if (error) {
-    storyGrid.textContent =
-      'Could not load stories. Please try again later.';
+  storyGrid.textContent =
+    'Database error: ' + error.message;
 
-    console.error('VibeWorld articles:', error.message);
-    return;
-  }
+  console.error('VibeWorld articles:', error);
+  return;
+}
 
   storyGrid.replaceChildren();
 
