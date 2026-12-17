@@ -785,6 +785,163 @@ articleList.appendChild(analytics);
 
     editButton.type = 'button';
     editButton.className = 'btn btn-gold';
+
+
+ // LOAD ADMIN ARTICLES WITH ARTICLE AND VISITOR ANALYTICS
+async function loadAdminArticles() {
+  if (!isVibeWorldAdmin) return;
+
+  articleList.textContent = 'Loading analytics and articles...';
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    articleList.textContent =
+      'Could not load articles: ' + error.message;
+    return;
+  }
+
+  articleList.replaceChildren();
+
+  // LOAD VISITOR STATISTICS
+  const {
+    data: visitorStats,
+    error: visitorError
+  } = await supabaseClient.rpc('get_vibeworld_visitor_stats');
+
+  const visitorCard = document.createElement('div');
+
+  visitorCard.style.cssText =
+    'background:#1b1230;padding:18px;margin-bottom:20px;border-radius:12px;border:1px solid #a56aff;';
+
+  const visitorTitle = document.createElement('h3');
+  visitorTitle.textContent = '🌍 Website Visitor Analytics';
+
+  visitorCard.appendChild(visitorTitle);
+
+  if (visitorError) {
+    const errorMessage = document.createElement('p');
+    errorMessage.textContent =
+      'Could not load visitor statistics: ' +
+      visitorError.message;
+
+    visitorCard.appendChild(errorMessage);
+  } else {
+    const stats = visitorStats && visitorStats[0];
+
+    const visits = document.createElement('p');
+    visits.textContent =
+      'Total Website Visits: ' +
+      Number(stats?.total_visits || 0);
+
+    const unique = document.createElement('p');
+    unique.textContent =
+      'Unique Visitors: ' +
+      Number(stats?.unique_visitors || 0);
+
+    visitorCard.append(visits, unique);
+  }
+
+  articleList.appendChild(visitorCard);
+
+  // CHECK WHETHER ARTICLES EXIST
+  if (!data || data.length === 0) {
+    articleList.appendChild(document.createTextNode(
+      'No articles yet. Create your first article above!'
+    ));
+    return;
+  }
+
+  // CALCULATE TOTAL ARTICLE VIEWS
+  const totalViews = data.reduce((total, article) => {
+    return total + Number(article.view_count || 0);
+  }, 0);
+
+  const analytics = document.createElement('div');
+
+  analytics.style.cssText =
+    'background:#1b1230;padding:18px;margin-bottom:20px;border-radius:12px;border:1px solid #f2c65d;';
+
+  const analyticsTitle = document.createElement('h3');
+  analyticsTitle.textContent = '📊 Article Analytics';
+
+  const total = document.createElement('p');
+  total.textContent = 'Total Article Views: ' + totalViews;
+
+  const articleTotal = document.createElement('p');
+  articleTotal.textContent = 'Total Articles: ' + data.length;
+
+  const mostRead = [...data].sort((a, b) =>
+    Number(b.view_count || 0) - Number(a.view_count || 0)
+  )[0];
+
+  const popular = document.createElement('p');
+  popular.textContent =
+    'Most Read Article: ' + mostRead.title +
+    ' (' + Number(mostRead.view_count || 0) + ' views)';
+
+  // TOP 5 MOST-READ ARTICLES
+  const topTitle = document.createElement('h4');
+  topTitle.textContent = '🏆 Top 5 Most-Read Articles';
+
+  const topList = document.createElement('ol');
+
+  const topArticles = [...data]
+    .sort((a, b) =>
+      Number(b.view_count || 0) - Number(a.view_count || 0)
+    )
+    .slice(0, 5);
+
+  topArticles.forEach(article => {
+    const item = document.createElement('li');
+
+    item.textContent =
+      article.title + ' — ' +
+      Number(article.view_count || 0) + ' views';
+
+    item.style.cssText = 'margin:10px 0;';
+
+    topList.appendChild(item);
+  });
+
+  analytics.append(
+    analyticsTitle,
+    total,
+    articleTotal,
+    popular,
+    topTitle,
+    topList
+  );
+
+  articleList.appendChild(analytics);
+
+  // DISPLAY EACH ARTICLE
+  data.forEach(article => {
+    const card = document.createElement('div');
+
+    card.style.cssText =
+      'background:#24183b;padding:16px;margin:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.12);';
+
+    const title = document.createElement('h4');
+    title.textContent = article.title;
+
+    const details = document.createElement('p');
+
+    details.textContent =
+      'Category: ' + article.category +
+      ' | Status: ' + article.status;
+
+    const views = document.createElement('p');
+    views.textContent =
+      '👁️ Article Views: ' + Number(article.view_count || 0);
+
+    const editButton = document.createElement('button');
+
+    editButton.type = 'button';
+    editButton.className = 'btn btn-gold';
     editButton.textContent = 'Edit';
     editButton.dataset.action = 'edit';
     editButton.dataset.id = article.id;
