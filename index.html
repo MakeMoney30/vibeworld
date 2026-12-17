@@ -441,13 +441,26 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-// TEST VIBEWORLD DATABASE CONNECTION
+
+    // TEST VIBEWORLD DATABASE CONNECTION
 supabaseClient
   .from('articles')
   .select('id, title, status')
   .eq('status', 'published')
   .then(({ data, error }) => {
-    console.log('VibeWorld articles test:', data, error);
+    const result = document.createElement('p');
+
+    result.style.cssText =
+      'background:#24183b;color:#f2c65d;padding:15px;margin:15px;border-radius:10px;';
+
+    result.textContent = error
+      ? 'DATABASE ERROR: ' + error.message
+      : 'DATABASE SUCCESS! Published articles found: ' + data.length;
+
+    document.body.prepend(result);
+  })
+  .catch(error => {
+    alert('Connection test failed: ' + error.message);
   });
     
     const menuToggle = document.getElementById('menuToggle');
