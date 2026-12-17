@@ -726,8 +726,40 @@ async function loadAdminArticles() {
     'Most Read Article: ' + mostRead.title +
     ' (' + Number(mostRead.view_count || 0) + ' views)';
 
-  analytics.append(analyticsTitle, total, articleTotal, popular);
-  articleList.appendChild(analytics);
+  // TOP 5 MOST-READ ARTICLES
+const topTitle = document.createElement('h4');
+topTitle.textContent = '🏆 Top 5 Most-Read Articles';
+
+const topList = document.createElement('ol');
+
+const topArticles = [...data]
+  .sort((a, b) =>
+    Number(b.view_count || 0) - Number(a.view_count || 0)
+  )
+  .slice(0, 5);
+
+topArticles.forEach(article => {
+  const item = document.createElement('li');
+
+  item.textContent =
+    article.title + ' — ' +
+    Number(article.view_count || 0) + ' views';
+
+  item.style.cssText = 'margin:10px 0;';
+
+  topList.appendChild(item);
+});
+
+analytics.append(
+  analyticsTitle,
+  total,
+  articleTotal,
+  popular,
+  topTitle,
+  topList
+);
+
+articleList.appendChild(analytics);
 
   // DISPLAY EACH ARTICLE
   data.forEach(article => {
