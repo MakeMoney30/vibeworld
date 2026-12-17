@@ -434,88 +434,123 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // VIBEWORLD SUPABASE CONNECTION
+
+// ==========================================
+// VIBEWORLD SUPABASE CONNECTION
+// ==========================================
+
 const SUPABASE_URL = 'https://ckovmqdyobobxsisfqhy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_2him4nWMcy3OCU6G74iruA_kVZWXCdj';
+const SUPABASE_KEY = 'YOUR_EXISTING_PUBLISHABLE_KEY';
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-    alert('VibeWorld JavaScript is running!');
+// ==========================================
+// WEBSITE NAVIGATION AND SEARCH
+// ==========================================
 
-    // TEST VIBEWORLD DATABASE CONNECTION
-supabaseClient
-  .from('articles')
-  .select('id, title, status')
-  .eq('status', 'published')
-  .then(({ data, error }) => {
-    const result = document.createElement('p');
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+const searchToggle = document.getElementById('searchToggle');
+const searchWrap = document.getElementById('searchWrap');
+const siteSearch = document.getElementById('siteSearch');
 
-    result.style.cssText =
-      'background:#24183b;color:#f2c65d;padding:15px;margin:15px;border-radius:10px;';
+let cards = [];
+let activeCategory = 'All';
 
-    result.textContent = error
-      ? 'DATABASE ERROR: ' + error.message
-      : 'DATABASE SUCCESS! Published articles found: ' + data.length;
+const categoryButtons = [
+  ...document.querySelectorAll('.category')
+];
 
-    document.body.prepend(result);
-  })
-  .catch(error => {
-    alert('Connection test failed: ' + error.message);
+const emptyState = document.getElementById('emptyState');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = mainNav.classList.toggle('open');
+
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
   });
-    
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    const searchToggle = document.getElementById('searchToggle');
-    const searchWrap = document.getElementById('searchWrap');
-    const siteSearch = document.getElementById('siteSearch');
-    let cards = [];
-    const categoryButtons = [...document.querySelectorAll('.category')];
-    const emptyState = document.getElementById('emptyState');
-    let activeCategory = 'All';
+});
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-    });
-    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
-    }));
-    searchToggle.addEventListener('click', () => {
-      searchWrap.classList.toggle('open');
-      if (searchWrap.classList.contains('open')) siteSearch.focus();
-    });
-    function filterStories() {
-      cards = [...document.querySelectorAll('#storyGrid .story')];
-      let visible = 0;
-      cards.forEach(card => {
-        const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
-        const matchesSearch = !term || (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(term);
-        const show = matchesCategory && matchesSearch;
-        card.style.display = show ? '' : 'none';
-        if (show) visible++;
-      });
-      emptyState.style.display = visible ? 'none' : 'block';
-    }
-    categoryButtons.forEach(button => button.addEventListener('click', () => {
-      categoryButtons.forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
-      activeCategory = button.dataset.category;
-      filterStories();
-    }));
-    siteSearch.addEventListener('input', filterStories);
-    document.getElementById('newsletterForm').addEventListener('submit', event => {
-      event.preventDefault();
-      document.getElementById('formMessage').textContent = 'Thanks! Newsletter registration will be enabled when we connect the website database.';
-      document.getElementById('emailInput').value = '';
+searchToggle.addEventListener('click', () => {
+  searchWrap.classList.toggle('open');
+
+  if (searchWrap.classList.contains('open')) {
+    siteSearch.focus();
+  }
+});
+
+// FILTER PUBLIC ARTICLES
+function filterStories() {
+  const term = siteSearch.value.trim().toLowerCase();
+
+  cards = [
+    ...document.querySelectorAll('#storyGrid .story')
+  ];
+
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesCategory =
+      activeCategory === 'All' ||
+      card.dataset.category === activeCategory;
+
+    const matchesSearch =
+      !term ||
+      ((card.dataset.search || '') + ' ' + card.innerText)
+        .toLowerCase()
+        .includes(term);
+
+    const show = matchesCategory && matchesSearch;
+
+    card.style.display = show ? '' : 'none';
+
+    if (show) visible++;
+  });
+
+  emptyState.style.display = visible ? 'none' : 'block';
+}
+
+categoryButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    categoryButtons.forEach(item => {
+      item.classList.remove('active');
     });
 
-    
+    button.classList.add('active');
+    activeCategory = button.dataset.category;
+
+    filterStories();
+  });
+});
+
+siteSearch.addEventListener('input', filterStories);
+
+// NEWSLETTER MESSAGE
+document.getElementById('newsletterForm').addEventListener(
+  'submit',
+  event => {
+    event.preventDefault();
+
+    document.getElementById('formMessage').textContent =
+      'Thanks! Newsletter registration will be enabled when we connect the website database.';
+
+    document.getElementById('emailInput').value = '';
+  }
+);
+
+// ==========================================
 // VIBEWORLD ADMIN LOGIN AND DASHBOARD
+// ==========================================
 
 const adminArea = document.getElementById('adminArea');
 const adminDashboard = document.getElementById('adminDashboard');
@@ -538,6 +573,7 @@ function showAdminLogin() {
   isVibeWorldAdmin = false;
 }
 
+// VERIFY ADMINISTRATOR
 async function verifyVibeWorldAdmin(user) {
   if (!user) {
     showAdminLogin();
@@ -550,68 +586,84 @@ async function verifyVibeWorldAdmin(user) {
     .eq('user_id', user.id)
     .maybeSingle();
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   if (!data) {
     await supabaseClient.auth.signOut();
     showAdminLogin();
-    throw new Error('This account is not a VibeWorld administrator.');
+
+    throw new Error(
+      'This account is not a VibeWorld administrator.'
+    );
   }
 
   isVibeWorldAdmin = true;
+
   showAdminDashboard();
+
   await loadAdminArticles();
 
   return true;
 }
 
-// Administrator sign in
+// ADMIN SIGN IN
 adminLoginForm.addEventListener('submit', async function(event) {
   event.preventDefault();
 
   adminMessage.textContent = 'Signing in...';
 
   try {
-    const email = document.getElementById('adminEmail').value.trim();
-    const password = document.getElementById('adminPassword').value;
+    const email =
+      document.getElementById('adminEmail').value.trim();
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
+    const password =
+      document.getElementById('adminPassword').value;
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
     if (error) throw error;
 
     await verifyVibeWorldAdmin(data.user);
 
     adminMessage.textContent = 'Welcome to VibeWorld!';
+
     document.getElementById('adminPassword').value = '';
 
   } catch (error) {
-    adminMessage.textContent = 'Login failed: ' + error.message;
+    adminMessage.textContent =
+      'Login failed: ' + error.message;
   }
 });
 
-// Administrator sign out
-document.getElementById('adminLogoutButton').addEventListener('click', async function() {
-  const { error } = await supabaseClient.auth.signOut();
+// ADMIN SIGN OUT
+document.getElementById('adminLogoutButton').addEventListener(
+  'click',
+  async function() {
+    const { error } = await supabaseClient.auth.signOut();
 
-  if (error) {
-    articleMessage.textContent = 'Sign out failed: ' + error.message;
-    return;
+    if (error) {
+      articleMessage.textContent =
+        'Sign out failed: ' + error.message;
+      return;
+    }
+
+    articleForm.reset();
+
+    document.getElementById('articleId').value = '';
+    articleMessage.textContent = '';
+    articleList.textContent = '';
+
+    adminMessage.textContent = 'You have signed out.';
+
+    showAdminLogin();
   }
+);
 
-  articleForm.reset();
-  document.getElementById('articleId').value = '';
-  articleMessage.textContent = '';
-  articleList.textContent = '';
-  adminMessage.textContent = 'You have signed out.';
-  showAdminLogin();
-});
-
-// Create a simple article URL slug
+// CREATE ARTICLE SLUG
 function makeArticleSlug(title) {
   return title
     .toLowerCase()
@@ -620,7 +672,7 @@ function makeArticleSlug(title) {
     .replace(/^-|-$/g, '');
 }
 
-// Load articles into the administrator dashboard
+// LOAD ADMIN ARTICLES
 async function loadAdminArticles() {
   if (!isVibeWorldAdmin) return;
 
@@ -632,28 +684,36 @@ async function loadAdminArticles() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    articleList.textContent = 'Could not load articles: ' + error.message;
+    articleList.textContent =
+      'Could not load articles: ' + error.message;
     return;
   }
 
   articleList.replaceChildren();
 
   if (!data || data.length === 0) {
-    articleList.textContent = 'No articles yet. Create your first article above!';
+    articleList.textContent =
+      'No articles yet. Create your first article above!';
     return;
   }
 
   data.forEach(article => {
     const card = document.createElement('div');
-    card.style.cssText = 'background:#24183b;padding:16px;margin:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.12);';
+
+    card.style.cssText =
+      'background:#24183b;padding:16px;margin:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.12);';
 
     const title = document.createElement('h4');
     title.textContent = article.title;
 
     const details = document.createElement('p');
-    details.textContent = 'Category: ' + article.category + ' | Status: ' + article.status;
+
+    details.textContent =
+      'Category: ' + article.category +
+      ' | Status: ' + article.status;
 
     const editButton = document.createElement('button');
+
     editButton.type = 'button';
     editButton.className = 'btn btn-gold';
     editButton.textContent = 'Edit';
@@ -661,6 +721,7 @@ async function loadAdminArticles() {
     editButton.dataset.id = article.id;
 
     const deleteButton = document.createElement('button');
+
     deleteButton.type = 'button';
     deleteButton.className = 'btn btn-outline';
     deleteButton.textContent = 'Delete';
@@ -668,34 +729,59 @@ async function loadAdminArticles() {
     deleteButton.dataset.id = article.id;
 
     card.append(title, details, editButton, deleteButton);
+
     articleList.appendChild(card);
   });
 }
 
-// Save a new article or update an existing one
+// SAVE OR UPDATE ARTICLE
 articleForm.addEventListener('submit', async function(event) {
   event.preventDefault();
 
   if (!isVibeWorldAdmin) {
-    articleMessage.textContent = 'Please sign in as an administrator first.';
+    articleMessage.textContent =
+      'Please sign in as an administrator first.';
     return;
   }
 
-  const articleId = document.getElementById('articleId').value;
-  const title = document.getElementById('articleTitle').value.trim();
-  const status = document.getElementById('articleStatus').value;
+  const articleId =
+    document.getElementById('articleId').value;
+
+  const title =
+    document.getElementById('articleTitle').value.trim();
+
+  const status =
+    document.getElementById('articleStatus').value;
 
   const article = {
     title,
     slug: makeArticleSlug(title),
-    category: document.getElementById('articleCategory').value,
-    excerpt: document.getElementById('articleExcerpt').value.trim(),
-    content: document.getElementById('articleContent').value.trim(),
-    cover_image: document.getElementById('articleImage').value.trim() || null,
-    author: document.getElementById('articleAuthor').value.trim(),
+
+    category:
+      document.getElementById('articleCategory').value,
+
+    excerpt:
+      document.getElementById('articleExcerpt').value.trim(),
+
+    content:
+      document.getElementById('articleContent').value.trim(),
+
+    cover_image:
+      document.getElementById('articleImage').value.trim() || null,
+
+    author:
+      document.getElementById('articleAuthor').value.trim(),
+
     status,
-    is_featured: document.getElementById('articleFeatured').checked,
-    published_at: status === 'published' ? new Date().toISOString() : null,
+
+    is_featured:
+      document.getElementById('articleFeatured').checked,
+
+    published_at:
+      status === 'published'
+        ? new Date().toISOString()
+        : null,
+
     updated_at: new Date().toISOString()
   };
 
@@ -717,25 +803,36 @@ articleForm.addEventListener('submit', async function(event) {
 
     if (result.error) throw result.error;
 
-    articleMessage.textContent = status === 'published'
-      ? 'Article published successfully!'
-      : 'Draft saved successfully!';
+    articleMessage.textContent =
+      status === 'published'
+        ? 'Article published successfully!'
+        : 'Draft saved successfully!';
 
     articleForm.reset();
+
     document.getElementById('articleId').value = '';
-    document.getElementById('articleFormHeading').textContent = 'Publish a New Article';
-    document.getElementById('articleSaveButton').textContent = 'Save Article';
+
+    document.getElementById('articleFormHeading').textContent =
+      'Publish a New Article';
+
+    document.getElementById('articleSaveButton').textContent =
+      'Save Article';
 
     await loadAdminArticles();
 
+    await loadPublicArticles();
+    await loadPopularArticles();
+
   } catch (error) {
-    articleMessage.textContent = 'Could not save article: ' + error.message;
+    articleMessage.textContent =
+      'Could not save article: ' + error.message;
   }
 });
 
-// Edit or delete an article
+// EDIT OR DELETE ARTICLES
 articleList.addEventListener('click', async function(event) {
   const button = event.target.closest('button[data-action]');
+
   if (!button || !isVibeWorldAdmin) return;
 
   const articleId = button.dataset.id;
@@ -749,29 +846,51 @@ articleList.addEventListener('click', async function(event) {
       .single();
 
     if (error) {
-      articleMessage.textContent = 'Could not open article: ' + error.message;
+      articleMessage.textContent =
+        'Could not open article: ' + error.message;
       return;
     }
 
     document.getElementById('articleId').value = data.id;
     document.getElementById('articleTitle').value = data.title || '';
-    document.getElementById('articleCategory').value = data.category || 'Entertainment';
-    document.getElementById('articleExcerpt').value = data.excerpt || '';
-    document.getElementById('articleContent').value = data.content || '';
-    document.getElementById('articleImage').value = data.cover_image || '';
-    document.getElementById('articleAuthor').value = data.author || '';
-    document.getElementById('articleStatus').value = data.status || 'draft';
-    document.getElementById('articleFeatured').checked = !!data.is_featured;
 
-    document.getElementById('articleFormHeading').textContent = 'Edit Article';
-    document.getElementById('articleSaveButton').textContent = 'Update Article';
+    document.getElementById('articleCategory').value =
+      data.category || 'Entertainment';
+
+    document.getElementById('articleExcerpt').value =
+      data.excerpt || '';
+
+    document.getElementById('articleContent').value =
+      data.content || '';
+
+    document.getElementById('articleImage').value =
+      data.cover_image || '';
+
+    document.getElementById('articleAuthor').value =
+      data.author || '';
+
+    document.getElementById('articleStatus').value =
+      data.status || 'draft';
+
+    document.getElementById('articleFeatured').checked =
+      !!data.is_featured;
+
+    document.getElementById('articleFormHeading').textContent =
+      'Edit Article';
+
+    document.getElementById('articleSaveButton').textContent =
+      'Update Article';
 
     articleMessage.textContent = 'Editing: ' + data.title;
-    document.getElementById('articleFormHeading').scrollIntoView({ behavior: 'smooth' });
+
+    document.getElementById('articleFormHeading')
+      .scrollIntoView({ behavior: 'smooth' });
   }
 
   if (action === 'delete') {
-    if (!confirm('Are you sure you want to delete this article?')) return;
+    if (!confirm('Are you sure you want to delete this article?')) {
+      return;
+    }
 
     const { error } = await supabaseClient
       .from('articles')
@@ -779,41 +898,63 @@ articleList.addEventListener('click', async function(event) {
       .eq('id', articleId);
 
     if (error) {
-      articleMessage.textContent = 'Could not delete article: ' + error.message;
+      articleMessage.textContent =
+        'Could not delete article: ' + error.message;
       return;
     }
 
-    articleMessage.textContent = 'Article deleted successfully.';
+    articleMessage.textContent =
+      'Article deleted successfully.';
+
     await loadAdminArticles();
+    await loadPublicArticles();
+    await loadPopularArticles();
   }
 });
 
-// Clear the article form
-document.getElementById('articleCancelButton').addEventListener('click', function() {
-  articleForm.reset();
-  document.getElementById('articleId').value = '';
-  document.getElementById('articleFormHeading').textContent = 'Publish a New Article';
-  document.getElementById('articleSaveButton').textContent = 'Save Article';
-  articleMessage.textContent = '';
-});
+// CLEAR ARTICLE FORM
+document.getElementById('articleCancelButton').addEventListener(
+  'click',
+  function() {
+    articleForm.reset();
 
-// LOAD PUBLISHED ARTICLES ON THE PUBLIC HOMEPAGE
+    document.getElementById('articleId').value = '';
+
+    document.getElementById('articleFormHeading').textContent =
+      'Publish a New Article';
+
+    document.getElementById('articleSaveButton').textContent =
+      'Save Article';
+
+    articleMessage.textContent = '';
+  }
+);
+
+// ==========================================
+// LOAD PUBLISHED ARTICLES ON HOMEPAGE
+// ==========================================
+
 async function loadPublicArticles() {
   const storyGrid = document.getElementById('storyGrid');
   const emptyState = document.getElementById('emptyState');
 
   if (!storyGrid) return;
 
-  storyGrid.textContent = 'Loading the latest VibeWorld stories...';
+  storyGrid.textContent =
+    'Loading the latest VibeWorld stories...';
 
   const { data, error } = await supabaseClient
     .from('articles')
-    .select('id, title, category, excerpt, cover_image, author, is_featured, published_at')
+    .select(
+      'id, title, category, excerpt, cover_image, author, is_featured, published_at'
+    )
     .eq('status', 'published')
     .order('published_at', { ascending: false });
 
   if (error) {
-    storyGrid.textContent = 'Could not load stories. Please try again later.';
+    storyGrid.textContent =
+      'Could not load stories. Please try again later.';
+
     console.error('VibeWorld articles:', error.message);
     return;
   }
@@ -829,8 +970,12 @@ async function loadPublicArticles() {
 
   data.forEach(article => {
     const card = document.createElement('article');
+
     card.className = 'story';
-    card.dataset.category = article.category || 'Entertainment';
+
+    card.dataset.category =
+      article.category || 'Entertainment';
+
     card.dataset.search = [
       article.title,
       article.category,
@@ -839,74 +984,97 @@ async function loadPublicArticles() {
     ].join(' ').toLowerCase();
 
     const art = document.createElement('div');
+
     art.className = 'story-art';
-    art.style.cssText = 'background:linear-gradient(135deg,#4c1a83,#c18a35);';
+
+    art.style.cssText =
+      'background:linear-gradient(135deg,#4c1a83,#c18a35);';
 
     if (article.cover_image) {
       const img = document.createElement('img');
+
       img.src = article.cover_image;
       img.alt = article.title;
-      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+
+      img.style.cssText =
+        'width:100%;height:100%;object-fit:cover;';
+
       img.onerror = () => img.remove();
+
       art.appendChild(img);
     }
 
     const tag = document.createElement('span');
+
     tag.className = 'story-tag';
     tag.textContent = article.category || 'STORY';
+
     art.appendChild(tag);
 
     const body = document.createElement('div');
+
     body.className = 'story-body';
 
     const meta = document.createElement('div');
+
     meta.className = 'story-meta';
-    meta.textContent = article.author || 'VIBEWORLD EDITORIAL';
+    meta.textContent =
+      article.author || 'VIBEWORLD EDITORIAL';
 
     const heading = document.createElement('h3');
+
     heading.textContent = article.title;
 
     const excerpt = document.createElement('p');
+
     excerpt.textContent = article.excerpt || '';
 
-   const link = document.createElement('a');
-link.className = 'read-link';
-link.href = '#article-' + article.id;
-link.dataset.articleId = article.id;
-link.textContent = 'Read more →';
+    const link = document.createElement('a');
+
+    link.className = 'read-link';
+    link.href = '#article-' + article.id;
+    link.dataset.articleId = article.id;
+    link.textContent = 'Read more →';
 
     body.append(meta, heading, excerpt, link);
+
     card.append(art, body);
+
     storyGrid.appendChild(card);
   });
 
   filterStories();
 }
 
-// Load public stories
-loadPublicArticles();
+// ==========================================
+// OPEN FULL ARTICLES AND COUNT VIEWS
+// ==========================================
 
-// OPEN A FULL VIBEWORLD ARTICLE
 async function openPublicArticle(articleId) {
-// COUNT THIS ARTICLE VIEW
-const { error: viewError } = await supabaseClient.rpc(
-  'increment_article_views',
-  { article_id: Number(articleId) }
-);
+  const { error: viewError } = await supabaseClient.rpc(
+    'increment_article_views',
+    { article_id: Number(articleId) }
+  );
 
-if (viewError) {
-  console.error('Could not count article view:', viewError.message);
-}
-  
+  if (viewError) {
+    console.error(
+      'Could not count article view:',
+      viewError.message
+    );
+  }
+
   const { data, error } = await supabaseClient
     .from('articles')
-    .select('title, category, content, author, cover_image, published_at')
+    .select(
+      'title, category, content, author, cover_image, published_at'
+    )
     .eq('id', articleId)
     .eq('status', 'published')
     .single();
 
   if (error || !data) {
     alert('Sorry, this article could not be opened.');
+
     console.error('Article loading error:', error);
     return;
   }
@@ -914,7 +1082,8 @@ if (viewError) {
   document.getElementById('readerCategory').textContent =
     data.category || 'VibeWorld Story';
 
-  document.getElementById('readerTitle').textContent = data.title;
+  document.getElementById('readerTitle').textContent =
+    data.title;
 
   const date = data.published_at
     ? new Date(data.published_at).toLocaleDateString()
@@ -924,7 +1093,8 @@ if (viewError) {
     (data.author || 'VibeWorld Editorial') +
     (date ? ' • ' + date : '');
 
-  const readerImage = document.getElementById('readerImage');
+  const readerImage =
+    document.getElementById('readerImage');
 
   if (data.cover_image) {
     readerImage.src = data.cover_image;
@@ -939,63 +1109,88 @@ if (viewError) {
     data.content || 'No article content available.';
 
   const reader = document.getElementById('articleReader');
+
   reader.hidden = false;
 
   history.replaceState(null, '', '#article-' + articleId);
+
   reader.scrollIntoView({ behavior: 'smooth' });
+
+  await loadPopularArticles();
 }
 
-// OPEN ARTICLES WHEN READ MORE IS CLICKED
-document.getElementById('storyGrid').addEventListener('click', async function(event) {
-  const link = event.target.closest('a.read-link');
+// OPEN ARTICLES FROM TRENDING
+document.getElementById('storyGrid').addEventListener(
+  'click',
+  async function(event) {
+    const link = event.target.closest('a.read-link');
 
-  if (!link) return;
+    if (!link) return;
 
-  event.preventDefault();
-  await openPublicArticle(link.dataset.articleId);
-});
+    event.preventDefault();
+
+    await openPublicArticle(link.dataset.articleId);
+  }
+);
 
 // RETURN TO TRENDING
-document.querySelector('#articleReader > a').addEventListener('click', function() {
-  document.getElementById('articleReader').hidden = true;
-  history.replaceState(null, '', '#trending');
-});
+document.querySelector('#articleReader > a').addEventListener(
+  'click',
+  function() {
+    document.getElementById('articleReader').hidden = true;
 
-// SHARE ARTICLE
-document.getElementById('shareArticleButton').addEventListener('click', async function() {
-  const title = document.getElementById('readerTitle').textContent;
-  const url = window.location.href;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ title, url });
-    } catch (error) {
-      console.log('Sharing cancelled.');
-    }
-  } else if (navigator.clipboard) {
-    await navigator.clipboard.writeText(url);
-    alert('Article link copied!');
-  } else {
-    alert('Sharing is not available on this browser.');
+    history.replaceState(null, '', '#trending');
   }
-});
+);
 
+// SHARE FULL ARTICLE
+document.getElementById('shareArticleButton').addEventListener(
+  'click',
+  async function() {
+    const title =
+      document.getElementById('readerTitle').textContent;
+
+    const url = window.location.href;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+      } catch (error) {
+        console.log('Sharing cancelled.');
+      }
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url);
+      alert('Article link copied!');
+    } else {
+      alert('Sharing is not available on this browser.');
+    }
+  }
+);
+
+// ==========================================
 // LOAD THE 5 MOST POPULAR ARTICLES
+// ==========================================
+
 async function loadPopularArticles() {
-  const popularGrid = document.getElementById('popularStoryGrid');
+  const popularGrid =
+    document.getElementById('popularStoryGrid');
 
   if (!popularGrid) return;
 
   const { data, error } = await supabaseClient
     .from('articles')
-    .select('id, title, category, excerpt, cover_image, author, view_count')
+    .select(
+      'id, title, category, excerpt, cover_image, author, view_count'
+    )
     .eq('status', 'published')
     .order('view_count', { ascending: false })
     .limit(5);
 
   if (error) {
-    popularGrid.textContent = 'Could not load popular articles.';
-    console.error(error.message);
+    popularGrid.textContent =
+      'Could not load popular articles.';
+
+    console.error('Popular articles error:', error.message);
     return;
   }
 
@@ -1006,117 +1201,153 @@ async function loadPopularArticles() {
     return;
   }
 
-  data.forEach(article => {
+  data.forEach((article, index) => {
     const card = document.createElement('article');
+
     card.className = 'story';
 
     const art = document.createElement('div');
+
     art.className = 'story-art';
 
     if (article.cover_image) {
       const img = document.createElement('img');
+
       img.src = article.cover_image;
       img.alt = article.title;
-      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+
+      img.style.cssText =
+        'width:100%;height:100%;object-fit:cover;';
+
+      img.onerror = () => img.remove();
+
       art.appendChild(img);
     }
 
     const tag = document.createElement('span');
+
     tag.className = 'story-tag';
     tag.textContent = article.category || 'STORY';
+
     art.appendChild(tag);
 
     const body = document.createElement('div');
+
     body.className = 'story-body';
 
-    // TRENDING BADGE FOR THE MOST POPULAR ARTICLE
-if (data.indexOf(article) === 0 && article.view_count > 0) {
-  const trendingBadge = document.createElement('span');
-  trendingBadge.textContent = '🔥 TRENDING NOW';
-  trendingBadge.style.cssText = `
-    display: inline-block;
-    background: linear-gradient(135deg, #f2c65d, #c9952f);
-    color: #10091d;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 800;
-    margin: 10px 0;
-  `;
-  body.appendChild(trendingBadge);
-}
+    if (index === 0 && article.view_count > 0) {
+      const trendingBadge = document.createElement('span');
+
+      trendingBadge.textContent = '🔥 TRENDING NOW';
+
+      trendingBadge.style.cssText =
+        'display:inline-block;background:linear-gradient(135deg,#f2c65d,#c9952f);color:#10091d;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:800;margin:10px 0;';
+
+      body.appendChild(trendingBadge);
+    }
 
     const meta = document.createElement('div');
+
     meta.className = 'story-meta';
-    meta.textContent = '👁 ' + (article.view_count || 0) + ' views';
+
+    meta.textContent =
+      '👁 ' + (article.view_count || 0) + ' views';
 
     const heading = document.createElement('h3');
+
     heading.textContent = article.title;
 
     const excerpt = document.createElement('p');
+
     excerpt.textContent = article.excerpt || '';
 
     const link = document.createElement('a');
+
     link.className = 'read-link';
     link.href = '#article-' + article.id;
     link.dataset.articleId = article.id;
     link.textContent = 'Read more →';
 
-    // ARTICLE SHARING BUTTONS
-const shareBox = document.createElement('div');
-shareBox.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;';
+    // SOCIAL SHARING BUTTONS
+    const shareBox = document.createElement('div');
 
-const articleUrl = window.location.origin +
-  window.location.pathname + '#article-' + article.id;
+    shareBox.style.cssText =
+      'display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;';
 
-const shareText = encodeURIComponent(article.title + ' - Read on VibeWorld');
-const encodedUrl = encodeURIComponent(articleUrl);
+    const articleUrl =
+      window.location.origin +
+      window.location.pathname +
+      '#article-' + article.id;
 
-const sharePlatforms = [
-  {
-    name: 'WhatsApp',
-    url: 'https://wa.me/?text=' + shareText + '%20' + encodedUrl
-  },
-  {
-    name: 'Facebook',
-    url: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl
-  },
-  {
-    name: 'X',
-    url: 'https://twitter.com/intent/tweet?text=' + shareText + '&url=' + encodedUrl
+    const shareText = encodeURIComponent(
+      article.title + ' - Read on VibeWorld'
+    );
+
+    const encodedUrl = encodeURIComponent(articleUrl);
+
+    const sharePlatforms = [
+      {
+        name: 'WhatsApp',
+        url: 'https://wa.me/?text=' +
+          shareText + '%20' + encodedUrl
+      },
+      {
+        name: 'Facebook',
+        url: 'https://www.facebook.com/sharer/sharer.php?u=' +
+          encodedUrl
+      },
+      {
+        name: 'X',
+        url: 'https://twitter.com/intent/tweet?text=' +
+          shareText + '&url=' + encodedUrl
+      }
+    ];
+
+    sharePlatforms.forEach(platform => {
+      const button = document.createElement('a');
+
+      button.href = platform.url;
+      button.target = '_blank';
+      button.rel = 'noopener noreferrer';
+
+      button.textContent = 'Share on ' + platform.name;
+
+      button.style.cssText =
+        'background:#24183b;color:#f2c65d;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;';
+
+      shareBox.appendChild(button);
+    });
+
+    body.append(meta, heading, excerpt, link, shareBox);
+
+    card.append(art, body);
+
+    popularGrid.appendChild(card);
+  });
+}
+
+// OPEN ARTICLES FROM POPULAR SECTION
+document.getElementById('popularStoryGrid').addEventListener(
+  'click',
+  async function(event) {
+    const link = event.target.closest('a.read-link');
+
+    if (!link) return;
+
+    event.preventDefault();
+
+    await openPublicArticle(link.dataset.articleId);
   }
-];
+);
 
-sharePlatforms.forEach(platform => {
-  const button = document.createElement('a');
-  button.href = platform.url;
-  button.target = '_blank';
-  button.rel = 'noopener noreferrer';
-  button.textContent = 'Share on ' + platform.name;
-  button.style.cssText = 'background:#24183b;color:#f2c65d;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;';
-  shareBox.appendChild(button);
-});
+// ==========================================
+// RESTORE ADMIN SESSION
+// ==========================================
 
-    
-body.append(meta, heading, excerpt, link, shareBox);
-
-// OPEN ARTICLES FROM THE POPULAR SECTION
-document.getElementById('popularStoryGrid').addEventListener('click', async function(event) {
-  const link = event.target.closest('a.read-link');
-
-  if (!link) return;
-
-  event.preventDefault();
-  await openPublicArticle(link.dataset.articleId);
-});
-
-// LOAD POPULAR ARTICLES
-loadPopularArticles();
-    
-// Restore an existing administrator session after page refresh
 (async function restoreAdminSession() {
   try {
-    const { data, error } = await supabaseClient.auth.getSession();
+    const { data, error } =
+      await supabaseClient.auth.getSession();
 
     if (error) throw error;
 
@@ -1125,12 +1356,24 @@ loadPopularArticles();
     } else {
       showAdminLogin();
     }
+
   } catch (error) {
     showAdminLogin();
-    adminMessage.textContent = 'Session check: ' + error.message;
+
+    adminMessage.textContent =
+      'Session check: ' + error.message;
   }
 })();
 
+// ==========================================
+// START VIBEWORLD
+// ==========================================
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+loadPublicArticles();
+loadPopularArticles(); 
     
   </script>
 </body>
