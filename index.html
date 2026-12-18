@@ -100,6 +100,13 @@
     .info-panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: linear-gradient(135deg, #24183b, #171025); }
     .info-panel p { color: var(--muted); }
     .contact-email { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; color: var(--gold); font-weight: 800; overflow-wrap: anywhere; }
+    .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .social-card { display: flex; align-items: center; gap: 15px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(135deg, #24183b, #171025); color: var(--text); text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+    .social-card:hover { transform: translateY(-3px); border-color: rgba(242,198,93,.55); }
+    .social-icon { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 14px; background: #352052; color: var(--gold); font-size: 1.45rem; font-weight: 900; }
+    .social-card strong { display: block; }
+    .social-card small { display: block; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+    @media (max-width: 700px) { .social-grid { grid-template-columns: 1fr; } }
     @media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } }
     .newsletter { border: 1px solid rgba(242,198,93,.28); border-radius: 22px; padding: 28px; background: linear-gradient(110deg, #32165b, #1a102c); display: flex; align-items: center; justify-content: space-between; gap: 22px; }
     .newsletter p { color: var(--muted); margin: 5px 0 0; }
@@ -458,6 +465,27 @@
       </div>
     </section>
 
+    <!-- FOLLOW VIBEWORLD ON SOCIAL MEDIA -->
+    <section class="container section" id="social">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Stay connected</div>
+          <h2>Follow VibeWorld</h2>
+          <p class="subtext">Join our community and keep up with the latest stories, entertainment and discoveries.</p>
+        </div>
+      </div>
+      <div class="social-grid">
+        <a class="social-card" href="https://www.instagram.com/vibeworld820?bqrl=b29hZ2dmZ2x3eGVw" target="_blank" rel="noopener noreferrer" aria-label="Follow VibeWorld on Instagram">
+          <span class="social-icon" aria-hidden="true">◎</span>
+          <span><strong>Instagram</strong><small>@vibeworld820 · Follow us</small></span>
+        </a>
+        <a class="social-card" href="https://www.facebook.com/profile.php?id=61597348577578" target="_blank" rel="noopener noreferrer" aria-label="Visit VibeWorld on Facebook">
+          <span class="social-icon" aria-hidden="true">f</span>
+          <span><strong>Facebook</strong><small>VibeWorld · Follow our page</small></span>
+        </a>
+      </div>
+    </section>
+
     <section class="container section" id="newsletter">
       <div class="newsletter">
         <div><div class="section-kicker">Don't miss the vibe</div><h2>Get the latest from VibeWorld</h2><p>Newsletter sign-up will be connected in a later development step.</p></div>
@@ -472,7 +500,7 @@
       <div class="footer-grid">
         <div><a class="brand" href="#home"><div class="brand-mark">▶</div><div><div class="brand-name">Vibe<span>World</span></div><div class="tagline">DISCOVER WHAT'S TRENDING.</div></div></a><p>Entertainment, music, stories and fresh discoveries from around the world.</p></div>
         <div><h4>Explore</h4><div class="footer-links"><a href="#trending">Trending</a><a href="#music">Music</a><a href="#videos">Videos</a><a href="#news">News</a></div></div>
-        <div><h4>VibeWorld</h4><div class="footer-links"><a href="#about">About us</a><a href="#contact">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="disclaimer.html">Disclaimer</a></div></div>
+        <div><h4>VibeWorld</h4><div class="footer-links"><a href="#about">About us</a><a href="#contact">Contact</a><a href="#social">Follow us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="disclaimer.html">Disclaimer</a></div></div>
       </div>
       <div class="copyright"><span>© <span id="year"></span> VibeWorld. All rights reserved.</span><span>Built to share good vibes worldwide. 🌍</span></div>
     </div>
