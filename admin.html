@@ -1,1 +1,889 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10091d">
+  <meta name="robots" content="noindex, nofollow">
+  <title>VibeWorld Admin Dashboard</title>
+  <style>
+
+    :root {
+      --bg: #10091d;
+      --panel: #1b1230;
+      --panel-2: #24183b;
+      --purple: #6f2bd4;
+      --purple-light: #a56aff;
+      --gold: #f2c65d;
+      --gold-dark: #c9952f;
+      --text: #fffaf0;
+      --muted: #c5b9d7;
+      --line: rgba(255,255,255,.1);
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1160px, calc(100% - 36px)); margin: auto; }
+    .topline { background: linear-gradient(90deg, #28114c, #4b1a87, #28114c); color: #f7e7bd; font-size: .82rem; text-align: center; padding: 8px 12px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(16,9,29,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: max-content; }
+    .brand-mark { width: 43px; height: 43px; border-radius: 14px; display: grid; place-items: center; color: #20112f; font-size: 1.5rem; font-weight: 900; background: linear-gradient(145deg, #ffe89a, var(--gold-dark)); box-shadow: 0 0 24px rgba(242,198,93,.2); }
+    .brand-name { font-size: 1.55rem; font-weight: 900; letter-spacing: -.8px; line-height: 1; }
+    .brand-name span { color: var(--gold); }
+    .tagline { color: var(--muted); font-size: .68rem; letter-spacing: .3px; margin-top: 4px; }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { color: #e9e0f4; font-size: .92rem; font-weight: 650; transition: color .2s; }
+    nav a:hover, nav a.active { color: var(--gold); }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .icon-btn, .menu-btn { border: 1px solid var(--line); background: var(--panel); color: var(--text); width: 42px; height: 42px; border-radius: 13px; cursor: pointer; }
+    .menu-btn { display: none; font-size: 1.2rem; }
+    .hero { padding: 54px 0 34px; }
+    .hero-box {
+      min-height: 390px; position: relative; overflow: hidden; border: 1px solid rgba(242,198,93,.35);
+      border-radius: 28px; padding: clamp(28px, 6vw, 68px);
+      background:
+        radial-gradient(circle at 82% 25%, rgba(174,104,255,.45), transparent 27%),
+        radial-gradient(circle at 80% 90%, rgba(242,198,93,.22), transparent 30%),
+        linear-gradient(115deg, #24103f 0%, #35165e 52%, #160d27 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero-box:after { content: "♫"; position: absolute; right: 8%; top: 4%; color: rgba(255,220,133,.12); font-size: clamp(180px, 28vw, 340px); font-weight: 900; transform: rotate(-12deg); pointer-events: none; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--gold); border: 1px solid rgba(242,198,93,.3); background: rgba(242,198,93,.08); border-radius: 99px; padding: 7px 13px; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    h1 { max-width: 650px; font-size: clamp(2.6rem, 6.5vw, 5.1rem); line-height: 1.02; letter-spacing: -2.5px; margin: 20px 0 16px; position: relative; z-index: 1; }
+    h1 span { color: var(--gold); }
+    .hero-copy { color: #e0d4ee; max-width: 560px; font-size: 1.08rem; position: relative; z-index: 1; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; position: relative; z-index: 1; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 19px; border-radius: 12px; border: 1px solid transparent; font-weight: 800; cursor: pointer; }
+    .btn-gold { background: linear-gradient(135deg, #ffe69a, var(--gold)); color: #24152c; box-shadow: 0 8px 22px rgba(242,198,93,.18); }
+    .btn-outline { border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.06); color: var(--text); }
+    .section { padding: 26px 0 34px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
+    .section-kicker { color: var(--gold); text-transform: uppercase; font-size: .72rem; letter-spacing: 1.6px; font-weight: 850; }
+    h2 { margin: 4px 0 0; font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.7px; }
+    .subtext { color: var(--muted); margin: 5px 0 0; font-size: .92rem; }
+    .text-link { color: var(--gold); font-weight: 750; font-size: .9rem; white-space: nowrap; }
+    .ad-slot { border: 1px dashed rgba(242,198,93,.38); border-radius: 14px; min-height: 92px; display: grid; place-items: center; text-align: center; color: #a99ab9; background: rgba(255,255,255,.025); padding: 16px; font-size: .83rem; }
+    .ad-slot strong { display: block; color: #d6c6e8; font-size: .75rem; letter-spacing: 1px; margin-bottom: 3px; }
+    .category-row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: thin; }
+    .category { border: 1px solid var(--line); background: var(--panel); color: #e8dff2; border-radius: 99px; padding: 9px 15px; white-space: nowrap; cursor: pointer; font-size: .88rem; font-weight: 700; }
+    .category.active, .category:hover { color: #24152c; border-color: var(--gold); background: var(--gold); }
+    .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .story { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .2s, border-color .2s; }
+    .story:hover { transform: translateY(-4px); border-color: rgba(242,198,93,.45); }
+    .story-art { min-height: 175px; display: flex; align-items: end; padding: 16px; position: relative; overflow: hidden; isolation: isolate; }
+    .story-art:before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 75% 25%, rgba(255,255,255,.22), transparent 23%), linear-gradient(135deg, var(--art1), var(--art2)); }
+    .story-art:after { content: attr(data-symbol); position: absolute; right: 16px; top: 8px; font-size: 5.6rem; opacity: .2; transform: rotate(-10deg); }
+    .story-tag { display: inline-block; border-radius: 99px; padding: 5px 10px; font-size: .7rem; font-weight: 850; color: #26152f; background: var(--gold); }
+    .story-body { padding: 17px; }
+    .story-meta { color: #b7a8c9; font-size: .76rem; margin-bottom: 8px; }
+    .story h3 { margin: 0 0 9px; font-size: 1.08rem; line-height: 1.35; }
+    .story p { color: var(--muted); font-size: .88rem; margin: 0 0 14px; }
+    .read-link { color: var(--gold); font-size: .85rem; font-weight: 800; }
+    .feature-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; }
+    .feature-panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: linear-gradient(135deg, #2b1650, #1b1230); }
+    .feature-panel h3 { font-size: 1.4rem; margin: 8px 0; }
+    .feature-panel p { color: var(--muted); margin: 0 0 16px; }
+    .mini-list { display: grid; gap: 12px; }
+    .mini-item { display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+    .mini-icon { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border-radius: 12px; background: #352052; color: var(--gold); font-size: 1.25rem; }
+    .mini-item strong { display: block; font-size: .9rem; }
+    .mini-item small { color: var(--muted); }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: linear-gradient(135deg, #24183b, #171025); }
+    .info-panel p { color: var(--muted); }
+    .contact-email { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; color: var(--gold); font-weight: 800; overflow-wrap: anywhere; }
+    .social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .social-card { display: flex; align-items: center; gap: 15px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(135deg, #24183b, #171025); color: var(--text); text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+    .social-card:hover { transform: translateY(-3px); border-color: rgba(242,198,93,.55); }
+    .social-icon { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 14px; background: #352052; color: var(--gold); font-size: 1.45rem; font-weight: 900; }
+    .social-card strong { display: block; }
+    .social-card small { display: block; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+    @media (max-width: 700px) { .social-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } }
+    .newsletter { border: 1px solid rgba(242,198,93,.28); border-radius: 22px; padding: 28px; background: linear-gradient(110deg, #32165b, #1a102c); display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .newsletter p { color: var(--muted); margin: 5px 0 0; }
+    .newsletter-form { display: flex; gap: 8px; width: min(420px, 100%); }
+    .newsletter input, .search-input { min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 11px; background: #120b20; color: var(--text); padding: 12px 14px; outline: none; }
+    .newsletter input:focus, .search-input:focus { border-color: var(--gold); }
+    footer { margin-top: 38px; border-top: 1px solid var(--line); background: #0b0613; padding: 34px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 28px; }
+    .footer-grid p, .footer-grid a { color: var(--muted); font-size: .88rem; }
+    .footer-grid h4 { margin: 0 0 10px; color: var(--gold); }
+    .footer-links { display: grid; gap: 7px; }
+    .copyright { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 17px; color: #9f91b0; font-size: .78rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .search-wrap { display: none; padding: 0 0 14px; }
+    .search-wrap.open { display: block; }
+    .empty-state { color: var(--muted); text-align: center; padding: 26px; border: 1px dashed var(--line); border-radius: 14px; }
+    @media (max-width: 900px) {
+      nav { gap: 13px; }
+      nav a { font-size: .84rem; }
+      .stories { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 26px, 1160px); }
+      .header-inner { min-height: 68px; }
+      .menu-btn { display: block; }
+      nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 15px 20px 20px; background: #160d25; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      nav.open { display: flex; }
+      nav a { padding: 11px 4px; border-bottom: 1px solid var(--line); font-size: .95rem; }
+      .brand-name { font-size: 1.35rem; }
+      .hero { padding-top: 25px; }
+      .hero-box { min-height: 370px; padding: 28px 23px; }
+      h1 { letter-spacing: -1.5px; }
+      .stories { grid-template-columns: 1fr; }
+      .story-art { min-height: 190px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .newsletter { align-items: stretch; flex-direction: column; padding: 22px; }
+      .newsletter-form { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+      .section-head { align-items: start; }
+    }
+    @media (max-width: 390px) {
+      .header-actions { gap: 6px; }
+      .icon-btn, .menu-btn { width: 38px; height: 38px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .newsletter-form { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid > div:first-child { grid-column: auto; }
+    }
+  
+    .admin-page { padding: 34px 0 60px; }
+    .admin-input, .admin-select, .admin-textarea {
+      display:block; width:100%; padding:13px; margin:8px 0 15px;
+      border:1px solid rgba(255,255,255,.16); border-radius:10px;
+      background:#120b20; color:var(--text); font:inherit;
+    }
+    .admin-textarea { min-height:110px; }
+    .admin-page label { display:block; font-weight:700; }
+    .admin-page [hidden] { display:none !important; }
+    .admin-top { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    @media (max-width:700px) { .admin-page { padding-top:22px; } }
+  </style>
+</head>
+<body>
+  <div class="topline">🔐 Private content management area — VibeWorld</div>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="VibeWorld homepage">
+        <div class="brand-mark">▶</div>
+        <div><div class="brand-name">Vibe<span>World</span></div><div class="tagline">ADMINISTRATION</div></div>
+      </a>
+      <a class="btn btn-outline" href="index.html">← View Homepage</a>
+    </div>
+  </header>
+
+  <main class="container admin-page">
+    <!-- VIBEWORLD ADMIN LOGIN -->
+<section class="container section" id="adminArea">
+  <div class="feature-panel">
+    <div class="section-kicker">VibeWorld Management</div>
+    <h2>Administrator Login</h2>
+    <p class="subtext">Sign in to manage your VibeWorld content.</p>
+
+    <form id="adminLoginForm">
+      <p>
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="Administrator email"
+          required
+          style="width:100%;padding:13px;border-radius:10px;margin-bottom:12px;"
+        >
+      </p>
+      <p>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Password"
+          required
+          style="width:100%;padding:13px;border-radius:10px;margin-bottom:12px;"
+        >
+      </p>
+      <button class="btn btn-gold" type="submit">Sign In</button>
+    </form>
+
+    <p id="adminMessage" role="status"></p>
+  </div>
+</section>
+
+<!-- VIBEWORLD ADMIN DASHBOARD -->
+<section class="container section" id="adminDashboard" hidden>
+  <div class="feature-panel">
+    <div class="section-kicker">VibeWorld Management</div>
+    <h2>Admin Dashboard</h2>
+    <p class="subtext">Create and manage your stories.</p>
+
+    <button class="btn btn-outline" id="adminLogoutButton" type="button">
+      Sign Out
+    </button>
+
+    <hr style="border-color:rgba(255,255,255,.15);margin:22px 0;">
+
+    <h3 id="articleFormHeading">Publish a New Article</h3>
+
+    <form id="articleForm">
+      <input type="hidden" id="articleId">
+
+      <label for="articleTitle">Article Title</label>
+      <input id="articleTitle" type="text" required
+        placeholder="Enter article title"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleCategory">Category</label>
+      <select id="articleCategory" required
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+        <option value="Entertainment">Entertainment</option>
+        <option value="Music">Music</option>
+        <option value="Videos">Videos</option>
+        <option value="News">News</option>
+        <option value="Lifestyle">Lifestyle</option>
+        <option value="Technology">Technology</option>
+      </select>
+
+      <div id="newsSubcategoryWrap" hidden>
+        <label for="articleSubcategory">News Subcategory</label>
+        <select id="articleSubcategory"
+          style="width:100%;padding:13px;margin:8px 0 15px;">
+          <option value="">Choose a News subcategory</option>
+          <option value="World News">World News</option>
+          <option value="Africa News">Africa News</option>
+          <option value="Liberia News">Liberia News</option>
+          <option value="Business News">Business News</option>
+        </select>
+      </div>
+
+      <label for="articleExcerpt">Short Description</label>
+      <textarea id="articleExcerpt" required
+        placeholder="Write a short summary"
+        style="width:100%;min-height:90px;padding:13px;margin:8px 0 15px;"></textarea>
+
+      <label for="articleContent">Full Article</label>
+      <textarea id="articleContent" required
+        placeholder="Write your full article here"
+        style="width:100%;min-height:220px;padding:13px;margin:8px 0 15px;"></textarea>
+
+      <label for="articleImage">Cover Image URL (optional)</label>
+      <input id="articleImage" type="url"
+        placeholder="https://example.com/image.jpg"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleAuthor">Author</label>
+      <input id="articleAuthor" type="text" required
+        placeholder="Author name"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleStatus">Article Status</label>
+      <select id="articleStatus"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+        <option value="draft">Save as Draft</option>
+        <option value="published">Publish Now</option>
+      </select>
+
+      <label style="display:block;margin:10px 0 18px;">
+        <input type="checkbox" id="articleFeatured">
+        Feature this article
+      </label>
+
+      <button class="btn btn-gold" type="submit" id="articleSaveButton">
+        Save Article
+      </button>
+
+      <button class="btn btn-outline" type="button" id="articleCancelButton">
+        Clear Form
+      </button>
+    </form>
+
+    <p id="articleMessage" role="status"></p>
+
+    <hr style="border-color:rgba(255,255,255,.15);margin:25px 0;">
+
+    <h3>Your Articles</h3>
+    <div id="adminArticleList">
+      Your articles will appear here.
+    </div>
+  </div>
+</section>
+
+  
+
+  
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const SUPABASE_URL = 'https://ckovmqdyobobxsisfqhy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_2him4nWMcy3OCU6G74iruA_kVZWXCdj';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// VIBEWORLD ADMIN LOGIN AND DASHBOARD
+// ==========================================
+
+const adminArea = document.getElementById('adminArea');
+const adminDashboard = document.getElementById('adminDashboard');
+const adminLoginForm = document.getElementById('adminLoginForm');
+const adminMessage = document.getElementById('adminMessage');
+const articleForm = document.getElementById('articleForm');
+const articleMessage = document.getElementById('articleMessage');
+const articleList = document.getElementById('adminArticleList');
+const articleCategory = document.getElementById('articleCategory');
+const articleSubcategory = document.getElementById('articleSubcategory');
+const newsSubcategoryWrap = document.getElementById('newsSubcategoryWrap');
+
+function updateNewsSubcategoryVisibility() {
+  const isNews = articleCategory.value === 'News';
+  newsSubcategoryWrap.hidden = !isNews;
+  articleSubcategory.required = isNews;
+  if (!isNews) articleSubcategory.value = '';
+}
+
+articleCategory.addEventListener('change', updateNewsSubcategoryVisibility);
+updateNewsSubcategoryVisibility();
+
+let isVibeWorldAdmin = false;
+
+function showAdminDashboard() {
+  adminArea.hidden = true;
+  adminDashboard.hidden = false;
+}
+
+function showAdminLogin() {
+  adminArea.hidden = false;
+  adminDashboard.hidden = true;
+  isVibeWorldAdmin = false;
+}
+
+// VERIFY ADMINISTRATOR
+async function verifyVibeWorldAdmin(user) {
+  if (!user) {
+    showAdminLogin();
+    return false;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('site_admins')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  if (!data) {
+    await supabaseClient.auth.signOut();
+    showAdminLogin();
+
+    throw new Error(
+      'This account is not a VibeWorld administrator.'
+    );
+  }
+
+  isVibeWorldAdmin = true;
+
+  showAdminDashboard();
+
+  await loadAdminArticles();
+
+  return true;
+}
+
+// ADMIN SIGN IN
+adminLoginForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  adminMessage.textContent = 'Signing in...';
+
+  try {
+    const email =
+      document.getElementById('adminEmail').value.trim();
+
+    const password =
+      document.getElementById('adminPassword').value;
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    await verifyVibeWorldAdmin(data.user);
+
+    adminMessage.textContent = 'Welcome to VibeWorld!';
+
+    document.getElementById('adminPassword').value = '';
+
+  } catch (error) {
+    isVibeWorldAdmin = false;
+    showAdminLogin();
+    adminMessage.textContent =
+      'Login failed: ' + error.message;
+  }
+});
+
+// ADMIN SIGN OUT
+document.getElementById('adminLogoutButton').addEventListener(
+  'click',
+  async function() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      articleMessage.textContent =
+        'Sign out failed: ' + error.message;
+      return;
+    }
+
+    articleForm.reset();
+    updateNewsSubcategoryVisibility();
+
+    document.getElementById('articleId').value = '';
+    articleMessage.textContent = '';
+    articleList.textContent = '';
+
+    adminMessage.textContent = 'You have signed out.';
+
+    showAdminLogin();
+  }
+);
+
+// CREATE ARTICLE SLUG
+function makeArticleSlug(title) {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+    
+// LOAD ADMIN ARTICLES WITH ARTICLE AND VISITOR ANALYTICS
+async function loadAdminArticles() {
+  if (!isVibeWorldAdmin) return;
+
+  articleList.textContent = 'Loading analytics and articles...';
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    articleList.textContent =
+      'Could not load articles: ' + error.message;
+    return;
+  }
+
+  articleList.replaceChildren();
+
+  // WEBSITE VISITOR ANALYTICS
+  const {
+    data: visitorStats,
+    error: visitorError
+  } = await supabaseClient.rpc('get_vibeworld_visitor_stats');
+
+  const visitorCard = document.createElement('div');
+
+  visitorCard.style.cssText =
+    'background:#1b1230;padding:18px;margin-bottom:20px;border-radius:12px;border:1px solid #a56aff;';
+
+  const visitorTitle = document.createElement('h3');
+  visitorTitle.textContent = '🌍 Website Visitor Analytics';
+
+  visitorCard.appendChild(visitorTitle);
+
+  if (visitorError) {
+    const errorMessage = document.createElement('p');
+    errorMessage.textContent =
+      'Could not load visitor statistics: ' +
+      visitorError.message;
+
+    visitorCard.appendChild(errorMessage);
+  } else {
+    const stats =
+      visitorStats && visitorStats.length > 0
+        ? visitorStats[0]
+        : null;
+
+    const visits = document.createElement('p');
+    visits.textContent =
+      'Total Website Visits: ' +
+      Number(stats ? stats.total_visits : 0);
+
+    const unique = document.createElement('p');
+    unique.textContent =
+      'Unique Visitors: ' +
+      Number(stats ? stats.unique_visitors : 0);
+
+    visitorCard.append(visits, unique);
+  }
+
+  articleList.appendChild(visitorCard);
+
+  // CHECK WHETHER ARTICLES EXIST
+  if (!data || data.length === 0) {
+    articleList.appendChild(
+      document.createTextNode(
+        'No articles yet. Create your first article above!'
+      )
+    );
+    return;
+  }
+
+  // CALCULATE TOTAL ARTICLE VIEWS
+  const totalViews = data.reduce((total, article) => {
+    return total + Number(article.view_count || 0);
+  }, 0);
+
+  const analytics = document.createElement('div');
+
+  analytics.style.cssText =
+    'background:#1b1230;padding:18px;margin-bottom:20px;border-radius:12px;border:1px solid #f2c65d;';
+
+  const analyticsTitle = document.createElement('h3');
+  analyticsTitle.textContent = '📊 Article Analytics';
+
+  const total = document.createElement('p');
+  total.textContent =
+    'Total Article Views: ' + totalViews;
+
+  const articleTotal = document.createElement('p');
+  articleTotal.textContent =
+    'Total Articles: ' + data.length;
+
+  const mostRead = [...data].sort((a, b) =>
+    Number(b.view_count || 0) -
+    Number(a.view_count || 0)
+  )[0];
+
+  const popular = document.createElement('p');
+  popular.textContent =
+    'Most Read Article: ' + mostRead.title +
+    ' (' + Number(mostRead.view_count || 0) + ' views)';
+
+  // TOP 5 MOST-READ ARTICLES
+  const topTitle = document.createElement('h4');
+  topTitle.textContent =
+    '🏆 Top 5 Most-Read Articles';
+
+  const topList = document.createElement('ol');
+
+  const topArticles = [...data]
+    .sort((a, b) =>
+      Number(b.view_count || 0) -
+      Number(a.view_count || 0)
+    )
+    .slice(0, 5);
+
+  topArticles.forEach(article => {
+    const item = document.createElement('li');
+
+    item.textContent =
+      article.title + ' — ' +
+      Number(article.view_count || 0) + ' views';
+
+    item.style.cssText = 'margin:10px 0;';
+
+    topList.appendChild(item);
+  });
+
+  analytics.append(
+    analyticsTitle,
+    total,
+    articleTotal,
+    popular,
+    topTitle,
+    topList
+  );
+
+  articleList.appendChild(analytics);
+
+  // DISPLAY EACH ARTICLE
+  data.forEach(article => {
+    const card = document.createElement('div');
+
+    card.style.cssText =
+      'background:#24183b;padding:16px;margin:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.12);';
+
+    const title = document.createElement('h4');
+    title.textContent = article.title;
+
+    const details = document.createElement('p');
+    details.textContent =
+      'Category: ' + article.category +
+      (article.subcategory ? ' / ' + article.subcategory : '') +
+      ' | Status: ' + article.status;
+
+    const views = document.createElement('p');
+    views.textContent =
+      '👁️ Article Views: ' +
+      Number(article.view_count || 0);
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.className = 'btn btn-gold';
+    editButton.textContent = 'Edit';
+    editButton.dataset.action = 'edit';
+    editButton.dataset.id = article.id;
+
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'btn btn-outline';
+    deleteButton.textContent = 'Delete';
+    deleteButton.dataset.action = 'delete';
+    deleteButton.dataset.id = article.id;
+
+    card.append(
+      title,
+      details,
+      views,
+      editButton,
+      deleteButton
+    );
+
+    articleList.appendChild(card);
+  });
+}
+
+  
+// SAVE OR UPDATE ARTICLE
+articleForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  if (!isVibeWorldAdmin) {
+    articleMessage.textContent =
+      'Please sign in as an administrator first.';
+    return;
+  }
+
+  const articleId =
+    document.getElementById('articleId').value;
+
+  const title =
+    document.getElementById('articleTitle').value.trim();
+
+  const status =
+    document.getElementById('articleStatus').value;
+
+  const article = {
+    title,
+    slug: makeArticleSlug(title),
+
+    category:
+      document.getElementById('articleCategory').value,
+
+    subcategory:
+      document.getElementById('articleCategory').value === 'News'
+        ? document.getElementById('articleSubcategory').value
+        : null,
+
+    excerpt:
+      document.getElementById('articleExcerpt').value.trim(),
+
+    content:
+      document.getElementById('articleContent').value.trim(),
+
+    cover_image:
+      document.getElementById('articleImage').value.trim() || null,
+
+    author:
+      document.getElementById('articleAuthor').value.trim(),
+
+    status,
+
+    is_featured:
+      document.getElementById('articleFeatured').checked,
+
+    published_at:
+      status === 'published'
+        ? new Date().toISOString()
+        : null,
+
+    updated_at: new Date().toISOString()
+  };
+
+  articleMessage.textContent = 'Saving article...';
+
+  try {
+    let result;
+
+    if (articleId) {
+      result = await supabaseClient
+        .from('articles')
+        .update(article)
+        .eq('id', articleId);
+    } else {
+      result = await supabaseClient
+        .from('articles')
+        .insert(article);
+    }
+
+    if (result.error) throw result.error;
+
+    articleMessage.textContent =
+      status === 'published'
+        ? 'Article published successfully!'
+        : 'Draft saved successfully!';
+
+    articleForm.reset();
+    updateNewsSubcategoryVisibility();
+
+    document.getElementById('articleId').value = '';
+
+    document.getElementById('articleFormHeading').textContent =
+      'Publish a New Article';
+
+    document.getElementById('articleSaveButton').textContent =
+      'Save Article';
+
+    await loadAdminArticles();
+
+
+  } catch (error) {
+    articleMessage.textContent =
+      'Could not save article: ' + error.message;
+  }
+});
+
+// EDIT OR DELETE ARTICLES
+articleList.addEventListener('click', async function(event) {
+  const button = event.target.closest('button[data-action]');
+
+  if (!button || !isVibeWorldAdmin) return;
+
+  const articleId = button.dataset.id;
+  const action = button.dataset.action;
+
+  if (action === 'edit') {
+    const { data, error } = await supabaseClient
+      .from('articles')
+      .select('*')
+      .eq('id', articleId)
+      .single();
+
+    if (error) {
+      articleMessage.textContent =
+        'Could not open article: ' + error.message;
+      return;
+    }
+
+    document.getElementById('articleId').value = data.id;
+    document.getElementById('articleTitle').value = data.title || '';
+
+    document.getElementById('articleCategory').value =
+      data.category || 'Entertainment';
+
+    document.getElementById('articleSubcategory').value =
+      data.subcategory || '';
+
+    updateNewsSubcategoryVisibility();
+
+    document.getElementById('articleExcerpt').value =
+      data.excerpt || '';
+
+    document.getElementById('articleContent').value =
+      data.content || '';
+
+    document.getElementById('articleImage').value =
+      data.cover_image || '';
+
+    document.getElementById('articleAuthor').value =
+      data.author || '';
+
+    document.getElementById('articleStatus').value =
+      data.status || 'draft';
+
+    document.getElementById('articleFeatured').checked =
+      !!data.is_featured;
+
+    document.getElementById('articleFormHeading').textContent =
+      'Edit Article';
+
+    document.getElementById('articleSaveButton').textContent =
+      'Update Article';
+
+    articleMessage.textContent = 'Editing: ' + data.title;
+
+    document.getElementById('articleFormHeading')
+      .scrollIntoView({ behavior: 'smooth' });
+  }
+
+  if (action === 'delete') {
+    if (!confirm('Are you sure you want to delete this article?')) {
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from('articles')
+      .delete()
+      .eq('id', articleId);
+
+    if (error) {
+      articleMessage.textContent =
+        'Could not delete article: ' + error.message;
+      return;
+    }
+
+    articleMessage.textContent =
+      'Article deleted successfully.';
+
+    await loadAdminArticles();
+  }
+});
+
+// CLEAR ARTICLE FORM
+document.getElementById('articleCancelButton').addEventListener(
+  'click',
+  function() {
+    articleForm.reset();
+    updateNewsSubcategoryVisibility();
+
+    document.getElementById('articleId').value = '';
+
+    document.getElementById('articleFormHeading').textContent =
+      'Publish a New Article';
+
+    document.getElementById('articleSaveButton').textContent =
+      'Save Article';
+
+    articleMessage.textContent = '';
+  }
+);
+
+// ==========================================
+
+
+// ==========================================
+// RESTORE ADMIN SESSION
+// ==========================================
+(async function restoreAdminSession() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+
+    if (data.session) {
+      await verifyVibeWorldAdmin(data.session.user);
+    } else {
+      showAdminLogin();
+    }
+  } catch (error) {
+    showAdminLogin();
+    adminMessage.textContent = 'Session check: ' + error.message;
+  }
+})();
+  </script>
+</body>
+</html>
