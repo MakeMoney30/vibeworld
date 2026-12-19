@@ -75,6 +75,11 @@
     .category-row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: thin; }
     .category { border: 1px solid var(--line); background: var(--panel); color: #e8dff2; border-radius: 99px; padding: 9px 15px; white-space: nowrap; cursor: pointer; font-size: .88rem; font-weight: 700; }
     .category.active, .category:hover { color: #24152c; border-color: var(--gold); background: var(--gold); }
+    .subcategory-wrap { margin-top: 10px; }
+    .subcategory-label { color: var(--muted); font-size: .82rem; font-weight: 750; margin: 0 0 8px; }
+    .subcategory-row { display: flex; gap: 9px; overflow-x: auto; padding: 2px 0 8px; }
+    .subcategory { border: 1px solid rgba(242,198,93,.25); background: #211533; color: #e8dff2; border-radius: 99px; padding: 8px 13px; white-space: nowrap; cursor: pointer; font-size: .82rem; font-weight: 700; }
+    .subcategory.active, .subcategory:hover { color: #24152c; border-color: var(--gold); background: var(--gold); }
     .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .story { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .2s, border-color .2s; }
     .story:hover { transform: translateY(-4px); border-color: rgba(242,198,93,.45); }
@@ -203,6 +208,16 @@
         <button class="category" data-category="News">📰 News</button>
         <button class="category" data-category="Lifestyle">✨ Lifestyle</button>
         <button class="category" data-category="Technology">💡 Technology</button>
+      </div>
+      <div class="subcategory-wrap" id="newsSubcategoryWrap" hidden>
+        <p class="subcategory-label">Browse News by topic</p>
+        <div class="subcategory-row" id="newsSubcategoryRow">
+          <button class="subcategory active" type="button" data-subcategory="All">All News</button>
+          <button class="subcategory" type="button" data-subcategory="World News">🌍 World News</button>
+          <button class="subcategory" type="button" data-subcategory="Africa News">🌍 Africa News</button>
+          <button class="subcategory" type="button" data-subcategory="Liberia News">🇱🇷 Liberia News</button>
+          <button class="subcategory" type="button" data-subcategory="Business News">💼 Business News</button>
+        </div>
       </div>
     </section>
 
@@ -417,6 +432,9 @@ const siteSearch = document.getElementById('siteSearch');
 
 let cards = [];
 let activeCategory = 'All';
+let activeSubcategory = 'All';
+const newsSubcategoryWrap = document.getElementById('newsSubcategoryWrap');
+const subcategoryButtons = [...document.querySelectorAll('.subcategory')];
 
 const categoryButtons = [
   ...document.querySelectorAll('.category')
@@ -462,13 +480,18 @@ function filterStories() {
       activeCategory === 'All' ||
       card.dataset.category === activeCategory;
 
+    const matchesSubcategory =
+      activeCategory !== 'News' ||
+      activeSubcategory === 'All' ||
+      card.dataset.subcategory === activeSubcategory;
+
     const matchesSearch =
       !term ||
       ((card.dataset.search || '') + ' ' + card.innerText)
         .toLowerCase()
         .includes(term);
 
-    const show = matchesCategory && matchesSearch;
+    const show = matchesCategory && matchesSubcategory && matchesSearch;
 
     card.style.display = show ? '' : 'none';
 
@@ -486,7 +509,22 @@ categoryButtons.forEach(button => {
 
     button.classList.add('active');
     activeCategory = button.dataset.category;
+    activeSubcategory = 'All';
 
+    subcategoryButtons.forEach(item => {
+      item.classList.toggle('active', item.dataset.subcategory === 'All');
+    });
+    newsSubcategoryWrap.hidden = activeCategory !== 'News';
+
+    filterStories();
+  });
+});
+
+subcategoryButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    subcategoryButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    activeSubcategory = button.dataset.subcategory;
     filterStories();
   });
 });
@@ -522,7 +560,7 @@ async function loadPublicArticles() {
   const { data, error } = await supabaseClient
     .from('articles')
     .select(
-      'id, title, category, excerpt, cover_image, author, is_featured, published_at'
+      'id, title, category, subcategory, excerpt, cover_image, author, is_featured, published_at'
     )
     .eq('status', 'published')
     .order('published_at', { ascending: false });
@@ -551,10 +589,13 @@ async function loadPublicArticles() {
 
     card.dataset.category =
       article.category || 'Entertainment';
+    card.dataset.subcategory =
+      article.subcategory || '';
 
     card.dataset.search = [
       article.title,
       article.category,
+      article.subcategory,
       article.excerpt,
       article.author
     ].join(' ').toLowerCase();
