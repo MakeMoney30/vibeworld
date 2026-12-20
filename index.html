@@ -337,6 +337,20 @@
       </div>
     </section>
 
+    <!-- LIFESTYLE & IDEAS -->
+    <section class="container section" id="lifestyle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Ideas for everyday living</div>
+          <h2>✨ Lifestyle &amp; Ideas</h2>
+          <p class="subtext">Explore wellness, travel, fashion, personal growth and inspiring ideas for everyday life.</p>
+        </div>
+      </div>
+      <div class="stories" id="lifestyleStoryGrid">
+        <p>Loading lifestyle stories...</p>
+      </div>
+    </section>
+
     <section class="container section">
       <div class="feature-grid">
         <div class="feature-panel">
@@ -349,7 +363,7 @@
           <div class="mini-item"><div class="mini-icon">🎧</div><div><strong>Music & Sounds</strong><small>New artists, genres and playlists</small></div></div>
           <div class="mini-item"><div class="mini-icon">▶</div><div><strong>Video Discoveries</strong><small>Original clips and creator stories</small></div></div>
           <div class="mini-item"><div class="mini-icon">🌍</div><div><strong>Global Stories</strong><small>News, culture and perspectives</small></div></div>
-          <div class="mini-item" id="lifestyle"><div class="mini-icon">✧</div><div><strong>Lifestyle & Ideas</strong><small>Inspiration for everyday life</small></div></div>
+          <div class="mini-item"><div class="mini-icon">✧</div><div><strong>Lifestyle & Ideas</strong><small>Inspiration for everyday life</small></div></div>
         </div>
       </div>
     </section>
@@ -1090,6 +1104,92 @@ if (globalGridElement) {
 }
 
 // ==========================================
+// LOAD PUBLISHED LIFESTYLE ARTICLES
+// ==========================================
+
+async function loadLifestyleArticles() {
+  const lifestyleGrid = document.getElementById('lifestyleStoryGrid');
+  if (!lifestyleGrid) return;
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('id, title, category, excerpt, cover_image, author, published_at')
+    .eq('status', 'published')
+    .eq('category', 'Lifestyle')
+    .order('published_at', { ascending: false });
+
+  if (error) {
+    lifestyleGrid.textContent = 'Could not load lifestyle stories right now.';
+    console.error('Lifestyle articles error:', error.message);
+    return;
+  }
+
+  lifestyleGrid.replaceChildren();
+
+  if (!data || data.length === 0) {
+    lifestyleGrid.innerHTML = '<p class="empty-state">No lifestyle stories have been published yet. Check back soon!</p>';
+    return;
+  }
+
+  data.forEach(article => {
+    const card = document.createElement('article');
+    card.className = 'story';
+
+    const art = document.createElement('div');
+    art.className = 'story-art';
+    art.style.cssText = 'background:linear-gradient(135deg,#315b45,#a17a3b);';
+
+    if (article.cover_image) {
+      const img = document.createElement('img');
+      img.src = article.cover_image;
+      img.alt = article.title;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      img.onerror = () => img.remove();
+      art.appendChild(img);
+    }
+
+    const tag = document.createElement('span');
+    tag.className = 'story-tag';
+    tag.textContent = 'LIFESTYLE';
+    art.appendChild(tag);
+
+    const body = document.createElement('div');
+    body.className = 'story-body';
+
+    const meta = document.createElement('div');
+    meta.className = 'story-meta';
+    meta.textContent = article.author || 'VIBEWORLD EDITORIAL';
+
+    const heading = document.createElement('h3');
+    heading.textContent = article.title;
+
+    const excerpt = document.createElement('p');
+    excerpt.textContent = article.excerpt || '';
+
+    const link = document.createElement('a');
+    link.className = 'read-link';
+    link.href = '#article-' + article.id;
+    link.dataset.articleId = article.id;
+    link.textContent = 'Read more →';
+
+    body.append(meta, heading, excerpt, link);
+    card.append(art, body);
+    lifestyleGrid.appendChild(card);
+  });
+}
+
+// OPEN ARTICLES FROM THE LIFESTYLE SECTION
+const lifestyleGridElement = document.getElementById('lifestyleStoryGrid');
+if (lifestyleGridElement) {
+  lifestyleGridElement.addEventListener('click', async function(event) {
+    const link = event.target.closest('a.read-link');
+    if (!link) return;
+    event.preventDefault();
+    await openPublicArticle(link.dataset.articleId);
+  });
+}
+
+// ==========================================
 // LOAD THE 5 MOST POPULAR ARTICLES
 // ==========================================
 
@@ -1274,6 +1374,7 @@ loadPopularArticles();
 loadMusicArticles();
 loadVideoArticles();
 loadGlobalStories();
+loadLifestyleArticles();
 
     
 // VIBEWORLD VISITOR TRACKING
