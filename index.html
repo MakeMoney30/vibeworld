@@ -301,7 +301,7 @@
         <div>
           <div class="section-kicker">Feel the rhythm</div>
           <h2>🎵 Music &amp; Sounds</h2>
-          <p class="subtext">Discover music stories, artists, genres and sounds from around the world.</p>
+          <p class="subtext">Discover artists, new sounds and music stories from Africa and around the world.</p>
         </div>
       </div>
       <div class="stories" id="musicStoryGrid">
@@ -463,10 +463,22 @@ menuToggle.addEventListener('click', () => {
 });
 
 mainNav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', event => {
+    // Close the mobile menu after a navigation choice.
     mainNav.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.textContent = '☰';
+
+    // Scroll directly to the selected section on this page.
+    const targetId = link.getAttribute('href');
+    if (targetId && targetId.startsWith('#')) {
+      const target = document.querySelector(targetId);
+      if (target) {
+        event.preventDefault();
+        history.replaceState(null, '', targetId);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   });
 });
 
@@ -813,7 +825,7 @@ async function loadMusicArticles() {
     .order('published_at', { ascending: false });
 
   if (error) {
-    musicGrid.textContent = 'Could not load music stories.';
+    musicGrid.textContent = 'Could not load music stories right now.';
     console.error('Music articles error:', error.message);
     return;
   }
@@ -821,10 +833,7 @@ async function loadMusicArticles() {
   musicGrid.replaceChildren();
 
   if (!data || data.length === 0) {
-    const empty = document.createElement('p');
-    empty.className = 'empty-state';
-    empty.textContent = 'No Music articles have been published yet. Choose the Music category when publishing an article in the admin page.';
-    musicGrid.appendChild(empty);
+    musicGrid.innerHTML = '<p class="empty-state">No music stories have been published yet. Check back soon!</p>';
     return;
   }
 
@@ -875,12 +884,16 @@ async function loadMusicArticles() {
   });
 }
 
-document.getElementById('musicStoryGrid').addEventListener('click', async function(event) {
-  const link = event.target.closest('a.read-link');
-  if (!link) return;
-  event.preventDefault();
-  await openPublicArticle(link.dataset.articleId);
-});
+// OPEN ARTICLES FROM THE MUSIC SECTION
+const musicGridElement = document.getElementById('musicStoryGrid');
+if (musicGridElement) {
+  musicGridElement.addEventListener('click', async function(event) {
+    const link = event.target.closest('a.read-link');
+    if (!link) return;
+    event.preventDefault();
+    await openPublicArticle(link.dataset.articleId);
+  });
+}
 
 // ==========================================
 // LOAD THE 5 MOST POPULAR ARTICLES
@@ -1064,7 +1077,7 @@ document.getElementById('year').textContent =
 
 loadPublicArticles();
 loadPopularArticles();
-loadMusicArticles(); 
+loadMusicArticles();
 
     
 // VIBEWORLD VISITOR TRACKING
