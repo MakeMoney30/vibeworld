@@ -301,7 +301,7 @@
         <div>
           <div class="section-kicker">Feel the rhythm</div>
           <h2>🎵 Music &amp; Sounds</h2>
-          <p class="subtext">Discover artists, new sounds and music stories from Africa and around the world.</p>
+          <p class="subtext">Discover music stories, artists, genres and sounds from around the world.</p>
         </div>
       </div>
       <div class="stories" id="musicStoryGrid">
@@ -813,7 +813,7 @@ async function loadMusicArticles() {
     .order('published_at', { ascending: false });
 
   if (error) {
-    musicGrid.textContent = 'Could not load music stories right now.';
+    musicGrid.textContent = 'Could not load music stories.';
     console.error('Music articles error:', error.message);
     return;
   }
@@ -821,7 +821,10 @@ async function loadMusicArticles() {
   musicGrid.replaceChildren();
 
   if (!data || data.length === 0) {
-    musicGrid.innerHTML = '<p class="empty-state">No music stories have been published yet. Check back soon!</p>';
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = 'No Music articles have been published yet. Choose the Music category when publishing an article in the admin page.';
+    musicGrid.appendChild(empty);
     return;
   }
 
@@ -872,7 +875,7 @@ async function loadMusicArticles() {
   });
 }
 
-musicGrid.addEventListener('click', async function(event) {
+document.getElementById('musicStoryGrid').addEventListener('click', async function(event) {
   const link = event.target.closest('a.read-link');
   if (!link) return;
   event.preventDefault();
@@ -1061,7 +1064,7 @@ document.getElementById('year').textContent =
 
 loadPublicArticles();
 loadPopularArticles();
-loadMusicArticles();
+loadMusicArticles(); 
 
     
 // VIBEWORLD VISITOR TRACKING
