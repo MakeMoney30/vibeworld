@@ -1273,7 +1273,9 @@ async function loadVideoArticles() {
 
   const { data, error } = await supabaseClient
     .from('articles')
-    .select('id, title, category, excerpt, cover_image, author, published_at')
+
+.select('id, title, category, excerpt, content, cover_image, author, published_at')
+    
     .eq('status', 'published')
     .eq('category', 'Videos')
     .order('published_at', { ascending: false });
