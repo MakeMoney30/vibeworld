@@ -1315,14 +1315,8 @@ async function loadVideoArticles() {
       art.appendChild(img);
     }
 
-    // FIND YOUTUBE VIDEO URL
-    const videoMatch = (article.content || '').match(
-      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/
-    );
-
-    const videoUrl = videoMatch
-      ? 'https://www.youtube.com/watch?v=' + videoMatch[1]
-      : '';
+    // GET YOUTUBE URL DIRECTLY FROM SUPABASE
+const videoUrl = (article.video_url || '').trim();
 
     const tag = document.createElement('span');
     tag.className = 'story-tag';
