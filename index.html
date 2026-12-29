@@ -404,6 +404,39 @@
   }
 }
 
+    /* VIBEWORLD PREMIUM VIDEO PLAY OVERLAY */
+
+#videos .video-featured-art::after,
+#videos .video-story-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(16, 9, 29, 0.55),
+    rgba(16, 9, 29, 0.08)
+  );
+  pointer-events: none;
+}
+
+#videos .video-play-icon {
+  z-index: 5;
+  width: 68px !important;
+  height: 68px !important;
+  border: 3px solid rgba(255,255,255,0.85);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#videos .video-featured-card:hover .video-play-icon,
+#videos .video-story-card:hover .video-play-icon {
+  transform: translate(-50%, -50%) scale(1.12);
+  box-shadow: 0 0 28px rgba(242, 198, 93, 0.7);
+}
+
+#videos .video-featured-art,
+#videos .video-story-art {
+  cursor: pointer;
+}
     
   </style>
 </head>
