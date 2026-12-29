@@ -1384,6 +1384,7 @@ const videoUrl = (article.video_url || '').trim();
 }
 
 
+
 // OPEN ARTICLES FROM THE VIDEO SECTION
 const videoGridElement = document.getElementById('videoStoryGrid');
 
@@ -1392,11 +1393,17 @@ if (videoGridElement) {
     const link = event.target.closest('a.read-link');
     if (!link) return;
 
+    // Allow YouTube to open normally
+    if (link.target === '_blank') return;
+
+    // Open the VibeWorld article
     event.preventDefault();
-    await openPublicArticle(link.dataset.articleId);
+
+    if (link.dataset.articleId) {
+      await openPublicArticle(link.dataset.articleId);
+    }
   });
 }
-
 
 // ==========================================
 // LOAD PUBLISHED GLOBAL NEWS ARTICLES
