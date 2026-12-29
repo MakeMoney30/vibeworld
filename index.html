@@ -770,6 +770,86 @@ async function loadPublicArticles() {
 // OPEN FULL ARTICLES AND COUNT VIEWS
 // ==========================================
 
+// SAFELY DISPLAY ARTICLE CONTENT AND YOUTUBE VIDEOS
+function displaySafeArticleContent(content) {
+  const reader = document.getElementById('readerContent');
+  const parsed = new DOMParser().parseFromString(
+    content || '',
+    'text/html'
+  );
+
+  reader.replaceChildren();
+
+  function cleanNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return document.createTextNode(node.textContent);
+    }
+
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+      return document.createDocumentFragment();
+    }
+
+    const tag = node.tagName.toLowerCase();
+
+    // Allow only YouTube's privacy-enhanced video embeds.
+    if (tag === 'iframe') {
+      try {
+        const url = new URL(node.getAttribute('src'));
+
+        if (
+          url.hostname !== 'www.youtube-nocookie.com' ||
+          !/^\/embed\/[a-zA-Z0-9_-]{11}$/.test(url.pathname)
+        ) {
+          return document.createDocumentFragment();
+        }
+
+        const video = document.createElement('iframe');
+        video.src = url.origin + url.pathname;
+        video.title = 'YouTube video';
+        video.loading = 'lazy';
+        video.allowFullscreen = true;
+        video.style.cssText =
+          'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+
+        const wrapper = document.createElement('div');
+        wrapper.style.cssText =
+          'position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;';
+
+        wrapper.appendChild(video);
+        return wrapper;
+      } catch (error) {
+        return document.createDocumentFragment();
+      }
+    }
+
+    const allowedTags = [
+      'div', 'h2', 'h3', 'h4', 'p',
+      'br', 'strong', 'b', 'em', 'i',
+      'ul', 'ol', 'li', 'blockquote'
+    ];
+
+    if (!allowedTags.includes(tag)) {
+      const fragment = document.createDocumentFragment();
+      node.childNodes.forEach(child => {
+        fragment.appendChild(cleanNode(child));
+      });
+      return fragment;
+    }
+
+    const safeElement = document.createElement(tag);
+
+    node.childNodes.forEach(child => {
+      safeElement.appendChild(cleanNode(child));
+    });
+
+    return safeElement;
+  }
+
+  parsed.body.childNodes.forEach(node => {
+    reader.appendChild(cleanNode(node));
+  });
+}
+    
 async function openPublicArticle(articleId) {
   const { error: viewError } = await supabaseClient.rpc(
     'increment_article_views',
