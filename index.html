@@ -1454,7 +1454,88 @@ if (videoGridElement) {
     }
   });
 }
+// ==========================================
+// LOAD MOST WATCHED VIDEOS
+// ==========================================
 
+async function loadMostWatchedVideos() {
+  const grid = document.getElementById('mostWatchedVideoGrid');
+  if (!grid) return;
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('id, title, excerpt, cover_image, author, video_url, view_count')
+    .eq('status', 'published')
+    .eq('category', 'Videos')
+    .order('view_count', { ascending: false })
+    .limit(6);
+
+  if (error) {
+    grid.textContent = 'Could not load popular videos.';
+    console.error('Most watched videos error:', error.message);
+    return;
+  }
+
+  grid.replaceChildren();
+
+  if (!data || data.length === 0) {
+    grid.textContent = 'No popular videos available yet.';
+    return;
+  }
+
+  data.forEach(article => {
+    const card = document.createElement('article');
+    card.className = 'story video-story-card';
+
+    const art = document.createElement('div');
+    art.className = 'story-art video-story-art';
+
+    if (article.cover_image) {
+      const img = document.createElement('img');
+      img.src = article.cover_image;
+      img.alt = article.title;
+      img.loading = 'lazy';
+      art.appendChild(img);
+    }
+
+    const play = document.createElement('span');
+    play.className = 'video-play-icon';
+    play.textContent = '▶';
+    art.appendChild(play);
+
+    const body = document.createElement('div');
+    body.className = 'story-body video-story-body';
+
+    const heading = document.createElement('h3');
+    heading.textContent = article.title;
+
+    const views = document.createElement('p');
+    views.textContent = '👁 ' + (article.view_count || 0) + ' views';
+
+    body.append(heading, views);
+
+    if (article.video_url) {
+      const watch = document.createElement('a');
+      watch.href = article.video_url;
+      watch.target = '_blank';
+      watch.rel = 'noopener noreferrer';
+      watch.className = 'read-link';
+      watch.textContent = '▶ Watch Video';
+      body.appendChild(watch);
+    }
+
+    const read = document.createElement('a');
+    read.href = '#article-' + article.id;
+    read.dataset.articleId = article.id;
+    read.className = 'read-link';
+    read.textContent = 'Read Article →';
+
+    body.appendChild(read);
+    card.append(art, body);
+    grid.appendChild(card);
+  });
+}
+    
 // ==========================================
 // LOAD PUBLISHED GLOBAL NEWS ARTICLES
 // ==========================================
