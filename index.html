@@ -1454,6 +1454,22 @@ if (videoGridElement) {
     }
   });
 }
+
+  // OPEN ARTICLES FROM MOST WATCHED VIDEOS
+const mostWatchedGrid = document.getElementById('mostWatchedVideoGrid');
+
+if (mostWatchedGrid) {
+  mostWatchedGrid.addEventListener('click', async function(event) {
+    const link = event.target.closest('a.read-link');
+    if (!link || link.target === '_blank') return;
+
+    event.preventDefault();
+
+    if (link.dataset.articleId) {
+      await openPublicArticle(link.dataset.articleId);
+    }
+  });
+}  
 // ==========================================
 // LOAD MOST WATCHED VIDEOS
 // ==========================================
