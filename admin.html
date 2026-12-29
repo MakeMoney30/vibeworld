@@ -757,6 +757,82 @@ articleForm.addEventListener('submit', async function(event) {
   }
 });
 
+  
+// INSERT YOUTUBE VIDEO INTO ARTICLE
+document.getElementById('insertVideoButton')
+  .addEventListener('click', function() {
+
+    const videoInput =
+      document.getElementById('articleVideoUrl');
+
+    const content =
+      document.getElementById('articleContent');
+
+    const url = videoInput.value.trim();
+
+    let videoId = '';
+
+    try {
+      const parsedUrl = new URL(url);
+
+      if (parsedUrl.hostname === 'youtu.be') {
+        videoId = parsedUrl.pathname.slice(1).split('/')[0];
+      } else if (
+        ['youtube.com', 'www.youtube.com',
+         'm.youtube.com', 'youtube-nocookie.com',
+         'www.youtube-nocookie.com']
+        .includes(parsedUrl.hostname)
+      ) {
+        if (parsedUrl.pathname === '/watch') {
+          videoId = parsedUrl.searchParams.get('v') || '';
+        } else {
+          const parts = parsedUrl.pathname.split('/');
+          if (['embed', 'shorts', 'live'].includes(parts[1])) {
+            videoId = parts[2] || '';
+          }
+        }
+      }
+    } catch (error) {
+      videoId = '';
+    }
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+      alert('Please enter a valid YouTube video URL.');
+      return;
+    }
+
+    const videoEmbed = `
+
+<h2>Watch Video</h2>
+
+<div style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;">
+<iframe
+src="https://www.youtube-nocookie.com/embed/${videoId}"
+title="YouTube video"
+style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+allowfullscreen
+loading="lazy">
+</iframe>
+</div>
+
+`;
+
+    const start = content.selectionStart;
+    const end = content.selectionEnd;
+
+    content.setRangeText(
+      videoEmbed,
+      start,
+      end,
+      'end'
+    );
+
+    videoInput.value = '';
+
+    alert('YouTube video inserted successfully!');
+});
+  
+    
 // EDIT OR DELETE ARTICLES
 articleList.addEventListener('click', async function(event) {
   const button = event.target.closest('button[data-action]');
