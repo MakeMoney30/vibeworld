@@ -825,20 +825,11 @@ async function openPublicArticle(articleId) {
     readerImage.removeAttribute('src');
   }
 
-  document.getElementById('readerContent').textContent =
-    data.content || 'No article content available.';
+  const readerContent =
+  document.getElementById('readerContent');
 
-  const reader = document.getElementById('articleReader');
-
-  reader.hidden = false;
-
-  history.replaceState(null, '', '#article-' + articleId);
-
-  reader.scrollIntoView({ behavior: 'smooth' });
-
-  await loadPopularArticles();
-}
-
+readerContent.innerHTML =
+  data.content || 'No article content available.';
 // OPEN ARTICLES FROM TRENDING
 document.getElementById('storyGrid').addEventListener(
   'click',
