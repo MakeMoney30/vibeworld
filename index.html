@@ -437,6 +437,109 @@
 #videos .video-story-art {
   cursor: pointer;
 }
+
+ /* ==========================================
+   VIBEWORLD MOST WATCHED VIDEOS
+========================================== */
+
+#mostWatchedVideos #mostWatchedVideoGrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  align-items: stretch !important;
+}
+
+#mostWatchedVideos #mostWatchedVideoGrid article {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  border: 1px solid rgba(242, 198, 93, 0.45) !important;
+  border-radius: 18px !important;
+  background: #1b1230 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25) !important;
+}
+
+#mostWatchedVideos .video-story-art {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  background: linear-gradient(135deg,#24104f,#7c2dbb) !important;
+}
+
+#mostWatchedVideos .video-story-art img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#mostWatchedVideos .video-story-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(16, 9, 29, 0.55),
+    rgba(16, 9, 29, 0.08)
+  );
+  pointer-events: none;
+}
+
+#mostWatchedVideos .video-play-icon {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 5 !important;
+  width: 62px !important;
+  height: 62px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 3px solid rgba(255,255,255,0.85) !important;
+  border-radius: 50% !important;
+  background: #f2c65d !important;
+  color: #160e26 !important;
+  font-size: 23px !important;
+  padding-left: 4px !important;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.4) !important;
+}
+
+#mostWatchedVideos .video-story-body {
+  padding: 20px !important;
+  background: #1b1230 !important;
+}
+
+#mostWatchedVideos .video-story-body h3 {
+  color: #fffaf0 !important;
+  line-height: 1.4 !important;
+  margin: 10px 0 !important;
+}
+
+#mostWatchedVideos .video-story-body p {
+  color: #c5b9d7 !important;
+  line-height: 1.7 !important;
+}
+
+#mostWatchedVideos .video-story-body .read-link {
+  display: inline-block !important;
+  margin-top: 12px !important;
+  margin-right: 14px !important;
+  color: #f2c65d !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 640px) {
+  #mostWatchedVideos #mostWatchedVideoGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+}   
     
   </style>
 </head>
