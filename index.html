@@ -1055,6 +1055,7 @@ if (musicGridElement) {
   });
 }
 
+
 // ==========================================
 // LOAD PUBLISHED VIDEO ARTICLES
 // ==========================================
@@ -1079,34 +1080,40 @@ async function loadVideoArticles() {
   videoGrid.replaceChildren();
 
   if (!data || data.length === 0) {
-    videoGrid.innerHTML = '<p class="empty-state">No video stories have been published yet. Check back soon!</p>';
+    videoGrid.innerHTML =
+      '<p class="empty-state">No video stories have been published yet. Check back soon!</p>';
     return;
   }
 
   data.forEach(article => {
     const card = document.createElement('article');
-    card.className = 'story';
+    card.className = 'story video-story-card';
 
     const art = document.createElement('div');
-    art.className = 'story-art';
-    art.style.cssText = 'background:linear-gradient(135deg,#24104f,#7c2dbb);';
+    art.className = 'story-art video-story-art';
 
     if (article.cover_image) {
       const img = document.createElement('img');
       img.src = article.cover_image;
       img.alt = article.title;
-      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      img.loading = 'lazy';
       img.onerror = () => img.remove();
       art.appendChild(img);
     }
 
     const tag = document.createElement('span');
     tag.className = 'story-tag';
-    tag.textContent = 'VIDEOS';
-    art.appendChild(tag);
+    tag.textContent = 'VIDEO DISCOVERY';
+
+    const play = document.createElement('span');
+    play.className = 'video-play-icon';
+    play.textContent = '▶';
+    play.setAttribute('aria-hidden', 'true');
+
+    art.append(tag, play);
 
     const body = document.createElement('div');
-    body.className = 'story-body';
+    body.className = 'story-body video-story-body';
 
     const meta = document.createElement('div');
     meta.className = 'story-meta';
@@ -1122,7 +1129,7 @@ async function loadVideoArticles() {
     link.className = 'read-link';
     link.href = '#article-' + article.id;
     link.dataset.articleId = article.id;
-    link.textContent = 'Read more →';
+    link.textContent = 'Watch & Read →';
 
     body.append(meta, heading, excerpt, link);
     card.append(art, body);
@@ -1132,14 +1139,17 @@ async function loadVideoArticles() {
 
 // OPEN ARTICLES FROM THE VIDEO SECTION
 const videoGridElement = document.getElementById('videoStoryGrid');
+
 if (videoGridElement) {
   videoGridElement.addEventListener('click', async function(event) {
     const link = event.target.closest('a.read-link');
     if (!link) return;
+
     event.preventDefault();
     await openPublicArticle(link.dataset.articleId);
   });
 }
+
 
 // ==========================================
 // LOAD PUBLISHED GLOBAL NEWS ARTICLES
