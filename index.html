@@ -307,6 +307,103 @@
 }
 
 
+/* ==========================================
+   VIBEWORLD FEATURED VIDEO
+========================================== */
+
+#videos #videoStoryGrid .video-featured-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(242, 198, 93, 0.55);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #24183b, #160e26);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  margin-bottom: 8px;
+}
+
+#videos .video-featured-art {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #24104f, #7c2dbb);
+}
+
+#videos .video-featured-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#videos .video-featured-art .story-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  background: #f2c65d;
+  color: #160e26;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+#videos .video-featured-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+}
+
+#videos .video-featured-body h3 {
+  color: #fffaf0;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  line-height: 1.35;
+  margin: 14px 0;
+}
+
+#videos .video-featured-body p {
+  color: #c5b9d7;
+  line-height: 1.8;
+}
+
+#videos .video-featured-body .read-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background: #f2c65d;
+  color: #160e26;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+#videos .video-featured-body .read-link:hover {
+  background: #ffda7c;
+}
+
+@media (max-width: 640px) {
+  #videos #videoStoryGrid .video-featured-card {
+    grid-template-columns: 1fr;
+  }
+
+  #videos .video-featured-art {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  #videos .video-featured-body {
+    padding: 20px;
+  }
+}
+
     
   </style>
 </head>
@@ -1169,6 +1266,7 @@ if (musicGridElement) {
 // LOAD PUBLISHED VIDEO ARTICLES
 // ==========================================
 
+
 async function loadVideoArticles() {
   const videoGrid = document.getElementById('videoStoryGrid');
   if (!videoGrid) return;
@@ -1194,12 +1292,18 @@ async function loadVideoArticles() {
     return;
   }
 
-  data.forEach(article => {
+  // CREATE VIDEO CARD
+  function createVideoCard(article, featured = false) {
     const card = document.createElement('article');
-    card.className = 'story video-story-card';
+
+    card.className = featured
+      ? 'video-featured-card'
+      : 'story video-story-card';
 
     const art = document.createElement('div');
-    art.className = 'story-art video-story-art';
+    art.className = featured
+      ? 'video-featured-art'
+      : 'story-art video-story-art';
 
     if (article.cover_image) {
       const img = document.createElement('img');
@@ -1212,7 +1316,7 @@ async function loadVideoArticles() {
 
     const tag = document.createElement('span');
     tag.className = 'story-tag';
-    tag.textContent = 'VIDEO DISCOVERY';
+    tag.textContent = featured ? 'FEATURED VIDEO' : 'VIDEO DISCOVERY';
 
     const play = document.createElement('span');
     play.className = 'video-play-icon';
@@ -1222,7 +1326,9 @@ async function loadVideoArticles() {
     art.append(tag, play);
 
     const body = document.createElement('div');
-    body.className = 'story-body video-story-body';
+    body.className = featured
+      ? 'video-featured-body'
+      : 'story-body video-story-body';
 
     const meta = document.createElement('div');
     meta.className = 'story-meta';
@@ -1242,9 +1348,20 @@ async function loadVideoArticles() {
 
     body.append(meta, heading, excerpt, link);
     card.append(art, body);
-    videoGrid.appendChild(card);
+
+    return card;
+  }
+
+  // FEATURE THE LATEST PUBLISHED VIDEO
+  const featuredArticle = data[0];
+  videoGrid.appendChild(createVideoCard(featuredArticle, true));
+
+  // DISPLAY THE REMAINING VIDEO ARTICLES
+  data.slice(1).forEach(article => {
+    videoGrid.appendChild(createVideoCard(article));
   });
 }
+
 
 // OPEN ARTICLES FROM THE VIDEO SECTION
 const videoGridElement = document.getElementById('videoStoryGrid');
