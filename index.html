@@ -908,6 +908,18 @@ async function openPublicArticle(articleId) {
   displaySafeArticleContent(
   data.content || 'No article content available.'
 );
+
+// SHOW THE FULL ARTICLE READER
+const articleReader =
+  document.getElementById('articleReader');
+
+articleReader.hidden = false;
+
+articleReader.scrollIntoView({
+  behavior: 'smooth',
+  block: 'start'
+});
+
 }
 // OPEN ARTICLES FROM TRENDING
 document.getElementById('storyGrid').addEventListener(
