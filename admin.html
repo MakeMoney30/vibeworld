@@ -263,9 +263,27 @@
         </select>
       </div>
 
-      <label for="articleExcerpt">Short Description</label>
-      <textarea id="articleExcerpt" required
-        placeholder="Write a short summary"
+      
+
+      <label for="articleImage">Cover Image URL</label>
+      <input id="articleImage" type="url"
+        placeholder="Paste cover image URL"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleAuthor">Author</label>
+      <input id="articleAuthor" type="text"
+        placeholder="Enter author name"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+
+      <label for="articleStatus">Article Status</label>
+      <select id="articleStatus"
+        style="width:100%;padding:13px;margin:8px 0 15px;">
+        <option value="draft">Draft</option>
+        <option value="published">Published</option>
+      </select>
+<label for="articleExcerpt">Short Description</label>
+      
+      <textarea id="articleExcerpt" required placeholder="Write a short summary"
         style="width:100%;min-height:90px;padding:13px;margin:8px 0 15px;"></textarea>
 
       <label for="articleContent">Full Article</label>
