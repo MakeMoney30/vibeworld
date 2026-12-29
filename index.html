@@ -905,11 +905,9 @@ async function openPublicArticle(articleId) {
     readerImage.removeAttribute('src');
   }
 
-  const readerContent =
-  document.getElementById('readerContent');
-
-readerContent.innerHTML =
-  data.content || 'No article content available.';
+  displaySafeArticleContent(
+  data.content || 'No article content available.'
+);
 // OPEN ARTICLES FROM TRENDING
 document.getElementById('storyGrid').addEventListener(
   'click',
