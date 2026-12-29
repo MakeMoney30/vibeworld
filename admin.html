@@ -269,27 +269,26 @@
         style="width:100%;min-height:90px;padding:13px;margin:8px 0 15px;"></textarea>
 
       <label for="articleContent">Full Article</label>
-      <textarea id="articleContent" required
-        placeholder="Write your full article here"
-        style="width:100%;min-height:220px;padding:13px;margin:8px 0 15px;"></textarea>
+<textarea id="articleContent" required
+  placeholder="Write your full article here"
+  style="width:100%;min-height:220px;padding:13px;margin:8px 0 15px;"></textarea>
 
-      <label for="articleImage">Cover Image URL (optional)</label>
-      <input id="articleImage" type="url"
-        placeholder="https://example.com/image.jpg"
-        style="width:100%;padding:13px;margin:8px 0 15px;">
+<div style="margin:15px 0;padding:15px;background:rgba(111,43,212,.15);border:1px solid #6f2bd4;border-radius:10px;">
+  <h4>🎬 Insert YouTube Video</h4>
 
-      <label for="articleAuthor">Author</label>
-      <input id="articleAuthor" type="text" required
-        placeholder="Author name"
-        style="width:100%;padding:13px;margin:8px 0 15px;">
+  <label for="articleVideoUrl">YouTube Video URL</label>
+  <input id="articleVideoUrl" type="url"
+    placeholder="Paste YouTube video link here"
+    style="width:100%;padding:13px;margin:8px 0 12px;">
 
-      <label for="articleStatus">Article Status</label>
-      <select id="articleStatus"
-        style="width:100%;padding:13px;margin:8px 0 15px;">
-        <option value="draft">Save as Draft</option>
-        <option value="published">Publish Now</option>
-      </select>
+  <button class="btn btn-outline" type="button" id="insertVideoButton">
+    Insert Video into Article
+  </button>
 
+  <p style="font-size:13px;color:#c5b9d7;">
+    Paste a YouTube link and tap Insert Video.
+  </p>
+</div>
       <label style="display:block;margin:10px 0 18px;">
         <input type="checkbox" id="articleFeatured">
         Feature this article
