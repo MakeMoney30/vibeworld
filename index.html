@@ -1293,7 +1293,6 @@ async function loadVideoArticles() {
       '<p class="empty-state">No video stories have been published yet. Check back soon!</p>';
     return;
   }
-
   // CREATE VIDEO CARD
   function createVideoCard(article, featured = false) {
     const card = document.createElement('article');
@@ -1315,6 +1314,15 @@ async function loadVideoArticles() {
       img.onerror = () => img.remove();
       art.appendChild(img);
     }
+
+    // FIND YOUTUBE VIDEO URL
+    const videoMatch = (article.content || '').match(
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+    );
+
+    const videoUrl = videoMatch
+      ? 'https://www.youtube.com/watch?v=' + videoMatch[1]
+      : '';
 
     const tag = document.createElement('span');
     tag.className = 'story-tag';
@@ -1342,17 +1350,34 @@ async function loadVideoArticles() {
     const excerpt = document.createElement('p');
     excerpt.textContent = article.excerpt || '';
 
-    const link = document.createElement('a');
-    link.className = 'read-link';
-    link.href = '#article-' + article.id;
-    link.dataset.articleId = article.id;
-    link.textContent = 'Watch & Read →';
+    // WATCH VIDEO LINK
+    if (videoUrl) {
+      const watchLink = document.createElement('a');
+      watchLink.href = videoUrl;
+      watchLink.target = '_blank';
+      watchLink.rel = 'noopener noreferrer';
+      watchLink.textContent = '▶ Watch Video';
+      watchLink.className = 'read-link';
+      watchLink.style.display = 'inline-block';
+      watchLink.style.marginRight = '14px';
+      body.append(meta, heading, excerpt, watchLink);
+    } else {
+      body.append(meta, heading, excerpt);
+    }
 
-    body.append(meta, heading, excerpt, link);
+    // READ ARTICLE LINK
+    const readLink = document.createElement('a');
+    readLink.className = 'read-link';
+    readLink.href = '#article-' + article.id;
+    readLink.dataset.articleId = article.id;
+    readLink.textContent = 'Read Article →';
+
+    body.appendChild(readLink);
     card.append(art, body);
 
     return card;
   }
+
 
   // FEATURE THE LATEST PUBLISHED VIDEO
   const featuredArticle = data[0];
