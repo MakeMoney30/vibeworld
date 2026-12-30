@@ -1446,6 +1446,35 @@ footer {
   <script>
     // VIBEWORLD SUPABASE CONNECTION
 
+    
+
+// VIBEWORLD ERROR DIAGNOSTIC
+function showVibeWorldError(message) {
+  let panel = document.getElementById('vibeworldErrorPanel');
+
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'vibeworldErrorPanel';
+    panel.style.cssText =
+      'position:fixed;bottom:10px;left:10px;right:10px;z-index:99999;background:#3b1020;color:white;padding:15px;border:2px solid #f2c65d;border-radius:12px;font-size:13px;overflow-wrap:anywhere;';
+    document.body.appendChild(panel);
+  }
+
+  panel.textContent = 'VIBEWORLD ERROR: ' + message;
+}
+
+window.addEventListener('error', function(event) {
+  showVibeWorldError(
+    event.message || 'Unknown JavaScript error'
+  );
+});
+
+window.addEventListener('unhandledrejection', function(event) {
+  showVibeWorldError(
+    event.reason?.message || String(event.reason)
+  );
+});
+
 // ==========================================
 // VIBEWORLD SUPABASE CONNECTION
 // ==========================================
