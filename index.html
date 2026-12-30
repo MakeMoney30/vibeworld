@@ -1077,6 +1077,67 @@ footer {
   }
 }
    
+
+/* =================================
+   VIBEWORLD MOST READ ARTICLES
+================================= */
+
+#popularStoryGrid {
+  counter-reset: popular-rank;
+}
+
+#popularStoryGrid .story {
+  position: relative;
+  border: 1px solid rgba(242, 198, 93, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#popularStoryGrid .story:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(111, 43, 212, 0.25);
+}
+
+#popularStoryGrid .story-art {
+  position: relative;
+}
+
+#popularStoryGrid .story-art::before {
+  counter-increment: popular-rank;
+  content: "0" counter(popular-rank);
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  background: linear-gradient(135deg, #f2c65d, #c9952f);
+  color: #10091d;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#popularStoryGrid .story-body {
+  padding: 18px;
+}
+
+#popularStoryGrid .story-body h3 {
+  color: #fffaf0;
+  line-height: 1.4;
+}
+
+#popularStoryGrid .story-body .story-meta {
+  color: #f2c65d;
+  font-weight: 700;
+}
+
+#popularStoryGrid .read-link {
+  color: #f2c65d;
+  font-weight: 800;
+}
+
     
   </style>
 </head>
