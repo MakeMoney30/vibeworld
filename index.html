@@ -875,7 +875,107 @@ footer {
   }
 }
 
-    
+   
+/* MOST READ ARTICLES */
+.most-read-section {
+  position: relative;
+}
+
+.most-read-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.most-read-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(242, 198, 93, 0.12);
+  border: 1px solid rgba(242, 198, 93, 0.35);
+  color: var(--gold);
+  padding: 9px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.most-read-dot {
+  width: 8px;
+  height: 8px;
+  background: #f2c65d;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(242,198,93,0.8);
+}
+
+.most-read-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 21px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #32165a, #171027);
+  border: 1px solid rgba(242,198,93,0.25);
+}
+
+.most-read-banner h3 {
+  margin: 0 0 8px;
+  color: var(--gold);
+}
+
+.most-read-banner p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.most-read-icon {
+  font-size: 40px;
+}
+
+.most-read-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.most-read-footer span:first-child {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .most-read-topline {
+    align-items: flex-start;
+  }
+
+  .most-read-label {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+
+  .most-read-banner {
+    padding: 16px;
+  }
+
+  .most-read-icon {
+    font-size: 30px;
+  }
+}
+ 
     
   </style>
 </head>
@@ -959,21 +1059,42 @@ footer {
 
 </section>
 
-<!-- POPULAR TRENDING ARTICLES -->
-<section class="container section" id="popularArticles">
-  <div class="section-head">
+
+<!-- MOST READ ARTICLES -->
+<section class="container section most-read-section" id="popularArticles">
+
+  <div class="most-read-topline">
     <div>
-      <div class="section-kicker">Reader favorites</div>
+      <div class="section-kicker">📊 READER FAVORITES</div>
       <h2>🔥 Most Read Articles</h2>
       <p class="subtext">
-        Discover the stories readers are enjoying most.
+        The stories attracting the most attention from VibeWorld readers worldwide.
       </p>
     </div>
+
+    <div class="most-read-label">
+      <span class="most-read-dot"></span>
+      TRENDING
+    </div>
+  </div>
+
+  <div class="most-read-banner">
+    <div>
+      <h3>What's Capturing the World's Attention?</h3>
+      <p>Explore the articles readers are spending time with right now.</p>
+    </div>
+    <span class="most-read-icon">📖</span>
   </div>
 
   <div class="stories" id="popularStoryGrid">
     <p>Loading popular articles...</p>
   </div>
+
+  <div class="most-read-footer">
+    <span>VibeWorld Popular Stories</span>
+    <span>Powered by reader interest and article views.</span>
+  </div>
+
 </section>
 
 <!-- VIBEWORLD ARTICLE READING PAGE -->
