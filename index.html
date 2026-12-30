@@ -975,7 +975,108 @@ footer {
     font-size: 30px;
   }
 }
+
  
+/* MOST WATCHED VIDEOS */
+.most-watched-section {
+  position: relative;
+}
+
+.most-watched-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.video-trending-label {
+  color: var(--gold);
+  background: rgba(242,198,93,0.12);
+  border: 1px solid rgba(242,198,93,0.35);
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.video-spotlight-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 21px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #35134f, #171027);
+  border: 1px solid rgba(165,106,255,0.3);
+}
+
+.video-spotlight-banner h3 {
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.video-spotlight-banner p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.video-spotlight-icon {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(242,198,93,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 24px;
+}
+
+.most-watched-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.most-watched-footer span:first-child {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .most-watched-heading {
+    align-items: flex-start;
+  }
+
+  .video-trending-label {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+
+  .video-spotlight-banner {
+    padding: 16px;
+  }
+
+  .video-spotlight-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 19px;
+  }
+}
+   
     
   </style>
 </head>
@@ -1060,39 +1161,37 @@ footer {
 </section>
 
 
-<!-- MOST READ ARTICLES -->
-<section class="container section most-read-section" id="popularArticles">
+  
+<!-- MOST WATCHED VIDEOS -->
+<section class="container section most-watched-section" id="mostWatchedVideos">
 
-  <div class="most-read-topline">
+  <div class="most-watched-heading">
     <div>
-      <div class="section-kicker">📊 READER FAVORITES</div>
-      <h2>🔥 Most Read Articles</h2>
+      <div class="section-kicker">🎬 VIBEWORLD ENTERTAINMENT</div>
+      <h2>🔥 Most Watched Videos</h2>
       <p class="subtext">
-        The stories attracting the most attention from VibeWorld readers worldwide.
+        Discover the videos capturing viewers' attention across VibeWorld.
       </p>
     </div>
 
-    <div class="most-read-label">
-      <span class="most-read-dot"></span>
-      TRENDING
-    </div>
+    <span class="video-trending-label">TOP VIDEOS</span>
   </div>
 
-  <div class="most-read-banner">
+  <div class="video-spotlight-banner">
     <div>
-      <h3>What's Capturing the World's Attention?</h3>
-      <p>Explore the articles readers are spending time with right now.</p>
+      <h3>Press Play. Discover Something New.</h3>
+      <p>Music, entertainment, performances and videos worth watching.</p>
     </div>
-    <span class="most-read-icon">📖</span>
+    <span class="video-spotlight-icon">▶️</span>
   </div>
 
-  <div class="stories" id="popularStoryGrid">
-    <p>Loading popular articles...</p>
+  <div class="stories" id="mostWatchedVideoGrid">
+    <p>Loading most watched videos...</p>
   </div>
 
-  <div class="most-read-footer">
-    <span>VibeWorld Popular Stories</span>
-    <span>Powered by reader interest and article views.</span>
+  <div class="most-watched-footer">
+    <span>VibeWorld Video Charts</span>
+    <span>Discover what's capturing viewers' attention.</span>
   </div>
 
 </section>
