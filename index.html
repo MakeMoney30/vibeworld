@@ -2568,19 +2568,26 @@ async function loadPopularArticles() {
   });
 }
 
+    
 // OPEN ARTICLES FROM POPULAR SECTION
-document.getElementById('popularStoryGrid').addEventListener(
-  'click',
-  async function(event) {
-    const link = event.target.closest('a.read-link');
+const popularGridElement =
+  document.getElementById('popularStoryGrid');
 
-    if (!link) return;
+if (popularGridElement) {
+  popularGridElement.addEventListener(
+    'click',
+    async function(event) {
+      const link = event.target.closest('a.read-link');
 
-    event.preventDefault();
+      if (!link) return;
 
-    await openPublicArticle(link.dataset.articleId);
-  }
-);
+      event.preventDefault();
+
+      await openPublicArticle(link.dataset.articleId);
+    }
+  );
+}
+
 
 // ==========================================
 // START VIBEWORLD
