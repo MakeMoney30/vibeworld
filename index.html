@@ -3235,9 +3235,19 @@ if (newsCountDisplay) {
     }
 
     const tag = document.createElement('span');
-    tag.className = 'story-tag';
-    tag.textContent = article.subcategory || 'NEWS';
-    art.appendChild(tag);
+tag.className = 'story-tag';
+
+const regionLabels = {
+  'Liberia News': '🇱🇷 LIBERIA NEWS',
+  'Africa News': '🌍 AFRICA NEWS',
+  'World News': '🌐 WORLD NEWS',
+  'Business News': '💼 BUSINESS NEWS'
+};
+
+tag.textContent =
+  regionLabels[article.subcategory] || '📰 NEWS';
+
+art.appendChild(tag);
 
     const body = document.createElement('div');
     body.className = 'story-body';
