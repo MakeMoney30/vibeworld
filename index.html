@@ -2032,7 +2032,7 @@ async function loadBreakingNews() {
   const ticker = document.getElementById('breakingNewsTicker');
 
   if (!ticker) return;
-
+ticker.textContent = 'Connecting to VibeWorld news...';
   const { data, error } = await supabaseClient
     .from('articles')
     .select('id, title, category, published_at')
