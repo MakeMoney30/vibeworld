@@ -1398,8 +1398,10 @@ footer {
   }
 }
 
+
+
 /* ==========================================
-   VIBEWORLD BREAKING NEWS TICKER
+   VIBEWORLD PREMIUM BREAKING NEWS ALERT
 ========================================== */
 
 .breaking-news-section {
@@ -1411,30 +1413,47 @@ footer {
   display: flex;
   align-items: center;
   overflow: hidden;
-  min-height: 58px;
-  background: linear-gradient(90deg, #1b1230, #24183b);
-  border: 1px solid rgba(242, 198, 93, 0.4);
-  border-radius: 12px;
+  min-height: 62px;
+  background: linear-gradient(
+    110deg,
+    #10091d,
+    #24183b,
+    #1b1230
+  );
+  border: 1px solid rgba(242, 198, 93, 0.55);
+  border-radius: 14px;
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.22),
+    0 0 15px rgba(111, 43, 212, 0.15);
 }
 
 .breaking-news-label {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 18px 20px;
-  background: #f2c65d;
+  gap: 10px;
+  padding: 20px 22px;
+  background: linear-gradient(
+    135deg,
+    #f2c65d,
+    #c9952f
+  );
   color: #10091d;
   font-size: 12px;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 1.1px;
+  box-shadow: 4px 0 15px rgba(242, 198, 93, 0.15);
+  position: relative;
+  z-index: 2;
 }
 
 .breaking-news-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
   background: #d71920;
   border-radius: 50%;
+  box-shadow: 0 0 10px rgba(215, 25, 32, 0.8);
   animation: breakingPulse 1s infinite;
 }
 
@@ -1442,7 +1461,7 @@ footer {
   flex: 1;
   overflow: hidden;
   white-space: nowrap;
-  padding: 0 15px;
+  padding: 0 18px;
 }
 
 #breakingNewsTicker {
@@ -1452,20 +1471,29 @@ footer {
   font-weight: 600;
   animation: breakingScroll 90s linear infinite;
 }
+
 #breakingNewsTicker strong {
   color: #f2c65d;
   margin-left: 25px;
   margin-right: 6px;
   white-space: nowrap;
+  font-weight: 900;
 }
+
 #breakingNewsTicker a {
-  color: #f2c65d;
+  color: #fff0bd;
   text-decoration: none;
   margin-right: 45px;
+  transition: color 0.2s ease;
 }
 
 #breakingNewsTicker a:hover {
+  color: #f2c65d;
   text-decoration: underline;
+}
+
+#breakingNewsTicker span {
+  color: rgba(242, 198, 93, 0.65);
 }
 
 @keyframes breakingScroll {
@@ -1480,13 +1508,30 @@ footer {
 @keyframes breakingPulse {
   50% {
     opacity: 0.3;
+    box-shadow: 0 0 3px rgba(215, 25, 32, 0.3);
   }
 }
 
 @media (max-width: 600px) {
+  .breaking-news-bar {
+    min-height: 54px;
+    border-radius: 10px;
+  }
+
   .breaking-news-label {
-    padding: 16px 10px;
+    padding: 17px 10px;
+    gap: 7px;
     font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .breaking-news-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .breaking-news-track {
+    padding: 0 10px;
   }
 
   #breakingNewsTicker {
@@ -1500,6 +1545,7 @@ footer {
     animation: none;
   }
 }
+
 
     
 /* ==========================================
