@@ -3315,58 +3315,110 @@ art.appendChild(tag);
     globalGrid.appendChild(card);
   });
 
-  // Set up the news category filters
-  const filterButtons = document.querySelectorAll(
-    '#newsCategoryFilters .news-filter'
-  );
 
-  filterButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      const selectedCategory = this.dataset.newsFilter
-        .trim()
-        .toLowerCase();
+// ==========================================
+// GLOBAL NEWS SEARCH AND CATEGORY FILTERS
+// ==========================================
 
-      filterButtons.forEach(item => item.classList.remove('active'));
-      this.classList.add('active');
+const filterButtons = document.querySelectorAll(
+  '#newsCategoryFilters .news-filter'
+);
 
-      let visibleCount = 0;
+const searchInput = document.getElementById('globalNewsSearch');
 
-      const newsCountDisplay = document.getElementById('newsResultsCount');
-      globalGrid.querySelectorAll('.story').forEach(card => {
-        const articleCategory = card.dataset.subcategory || '';
+let selectedCategory = 'all';
 
-        const matches =
-          selectedCategory === 'all' ||
-          articleCategory === selectedCategory;
+// Apply search and category filters
+function applyGlobalNewsFilters() {
+  const searchTerm = searchInput
+    ? searchInput.value.trim().toLowerCase()
+    : '';
 
-        card.style.display = matches ? '' : 'none';
+  let visibleCount = 0;
 
-        if (matches) visibleCount++;
-      });
+  const newsCountDisplay =
+    document.getElementById('newsResultsCount');
 
-      let emptyMessage = globalGrid.querySelector('.news-filter-empty');
+  globalGrid.querySelectorAll('.story').forEach(card => {
+    const articleCategory =
+      card.dataset.subcategory || '';
 
-      if (newsCountDisplay) {
-  newsCountDisplay.textContent =
-    `${visibleCount} news stories available`;
+    const title =
+      card.querySelector('h3')?.textContent.toLowerCase() || '';
+
+    const excerpt =
+      card.querySelector('p')?.textContent.toLowerCase() || '';
+
+    const author =
+      card.querySelector('.story-meta')?.textContent.toLowerCase() || '';
+
+    const matchesCategory =
+      selectedCategory === 'all' ||
+      articleCategory === selectedCategory;
+
+    const matchesSearch =
+      !searchTerm ||
+      title.includes(searchTerm) ||
+      excerpt.includes(searchTerm) ||
+      author.includes(searchTerm);
+
+    const matches = matchesCategory && matchesSearch;
+
+    card.style.display = matches ? '' : 'none';
+
+    if (matches) visibleCount++;
+  });
+
+  if (newsCountDisplay) {
+    newsCountDisplay.textContent =
+      `${visibleCount} news stories available`;
+  }
+
+  let emptyMessage =
+    globalGrid.querySelector('.news-filter-empty');
+
+  if (visibleCount === 0) {
+    if (!emptyMessage) {
+      emptyMessage = document.createElement('p');
+      emptyMessage.className =
+        'news-filter-empty empty-state';
+      globalGrid.appendChild(emptyMessage);
+    }
+
+    emptyMessage.textContent =
+      'No matching news stories found. Try another search or category.';
+  } else if (emptyMessage) {
+    emptyMessage.remove();
+  }
 }
-      if (visibleCount === 0) {
-        if (!emptyMessage) {
-          emptyMessage = document.createElement('p');
-          emptyMessage.className = 'news-filter-empty empty-state';
-          globalGrid.appendChild(emptyMessage);
-        }
 
-        emptyMessage.textContent =
-          'No stories are available in this category yet.';
-      } else if (emptyMessage) {
-        emptyMessage.remove();
-      }
-    });
+// Category filter buttons
+filterButtons.forEach(button => {
+  button.addEventListener('click', function() {
+    selectedCategory =
+      this.dataset.newsFilter.trim().toLowerCase();
+
+    filterButtons.forEach(item =>
+      item.classList.remove('active')
+    );
+
+    this.classList.add('active');
+
+    applyGlobalNewsFilters();
+  });
+});
+
+// Search input
+if (searchInput) {
+  searchInput.addEventListener('input', function() {
+    applyGlobalNewsFilters();
   });
 }
 
+// Initial display
+applyGlobalNewsFilters();
 
+}
     
 // OPEN FEATURED GLOBAL NEWS ARTICLE
 const featuredGlobalNewsElement =
