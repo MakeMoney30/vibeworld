@@ -2357,10 +2357,11 @@ categoryGroups.forEach((group, groupIndex) => {
       ticker.appendChild(separator);
     }
   });
-
+if (groupIndex < categoryGroups.length - 1) {
   const separator = document.createElement('span');
   separator.textContent = '     |     ';
   ticker.appendChild(separator);
+}
 });
 
 
