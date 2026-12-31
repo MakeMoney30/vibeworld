@@ -1245,6 +1245,104 @@ footer {
     padding: 24px;
   }
 }
+
+/* ==========================================
+   VIBEWORLD BREAKING NEWS TICKER
+========================================== */
+
+.breaking-news-section {
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.breaking-news-bar {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 58px;
+  background: linear-gradient(90deg, #1b1230, #24183b);
+  border: 1px solid rgba(242, 198, 93, 0.4);
+  border-radius: 12px;
+}
+
+.breaking-news-label {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 20px;
+  background: #f2c65d;
+  color: #10091d;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.breaking-news-dot {
+  width: 9px;
+  height: 9px;
+  background: #d71920;
+  border-radius: 50%;
+  animation: breakingPulse 1s infinite;
+}
+
+.breaking-news-track {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 15px;
+}
+
+#breakingNewsTicker {
+  display: inline-block;
+  color: #fffaf0;
+  font-size: 14px;
+  font-weight: 600;
+  animation: breakingScroll 30s linear infinite;
+}
+
+#breakingNewsTicker a {
+  color: #f2c65d;
+  text-decoration: none;
+  margin-right: 45px;
+}
+
+#breakingNewsTicker a:hover {
+  text-decoration: underline;
+}
+
+@keyframes breakingScroll {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes breakingPulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 600px) {
+  .breaking-news-label {
+    padding: 16px 10px;
+    font-size: 10px;
+  }
+
+  #breakingNewsTicker {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #breakingNewsTicker,
+  .breaking-news-dot {
+    animation: none;
+  }
+}
     
   </style>
 </head>
