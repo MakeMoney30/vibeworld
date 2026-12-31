@@ -3076,13 +3076,12 @@ async function loadFeaturedGlobalNews() {
   if (!featuredBox) return;
 
   const { data, error } = await supabaseClient
-    .from('articles')
-    .select('id, title, subcategory, excerpt, cover_image, author, published_at')
-    .eq('status', 'published')
-    .eq('category', 'News')
-    .order('published_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
+  .from('articles')
+  .select('id, title, subcategory, excerpt, cover_image, author, published_at')
+  .eq('status', 'published')
+  .eq('category', 'News')
+  .eq('is_featured', true)
+  .maybeSingle();
 
   if (error) {
     featuredBox.textContent = 'Featured news is temporarily unavailable.';
