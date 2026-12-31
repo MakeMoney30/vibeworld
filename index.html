@@ -2972,6 +2972,75 @@ async function loadMostWatchedVideos() {
 
 
 // ==========================================
+// LOAD FEATURED NEWS OF THE DAY
+// ==========================================
+
+async function loadFeaturedGlobalNews() {
+  const featuredBox = document.getElementById('featuredGlobalNews');
+  if (!featuredBox) return;
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('id, title, subcategory, excerpt, cover_image, author, published_at')
+    .eq('status', 'published')
+    .eq('category', 'News')
+    .order('published_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    featuredBox.textContent = 'Featured news is temporarily unavailable.';
+    console.error('Featured news error:', error.message);
+    return;
+  }
+
+  if (!data) {
+    featuredBox.textContent = 'No featured news is available yet.';
+    return;
+  }
+
+  featuredBox.replaceChildren();
+
+  const content = document.createElement('div');
+  content.className = 'featured-global-content';
+
+  const label = document.createElement('span');
+  label.className = 'featured-global-label';
+  label.textContent = '⭐ FEATURED NEWS OF THE DAY';
+
+  const category = document.createElement('span');
+  category.className = 'featured-global-category';
+  category.textContent = data.subcategory || 'WORLD NEWS';
+
+  const heading = document.createElement('h2');
+  heading.textContent = data.title;
+
+  const excerpt = document.createElement('p');
+  excerpt.textContent = data.excerpt || 'Read the latest news from VibeWorld.';
+
+  const link = document.createElement('a');
+  link.className = 'featured-global-link';
+  link.href = '#article-' + data.id;
+  link.dataset.articleId = data.id;
+  link.textContent = 'Read Full Story →';
+
+  content.append(label, category, heading, excerpt, link);
+
+  if (data.cover_image) {
+    const image = document.createElement('img');
+    image.src = data.cover_image;
+    image.alt = data.title;
+    image.className = 'featured-global-image';
+    image.onerror = () => image.remove();
+
+    featuredBox.append(image, content);
+  } else {
+    featuredBox.append(content);
+  }
+}
+
+    
+// ==========================================
 // LOAD AND FILTER GLOBAL NEWS ARTICLES
 // ==========================================
 
