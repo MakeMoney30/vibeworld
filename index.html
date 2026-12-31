@@ -1706,6 +1706,107 @@ document.getElementById('newsletterForm').addEventListener(
 // LOAD PUBLISHED ARTICLES ON HOMEPAGE
 // ==========================================
 
+// ==========================================
+// LOAD FEATURED STORY
+// ==========================================
+
+async function loadFeaturedStory() {
+  const section = document.getElementById(
+    'featuredStorySection'
+  );
+
+  const container = document.getElementById(
+    'featuredStory'
+  );
+
+  if (!section || !container) return;
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select(
+      'id, title, category, excerpt, cover_image, author, published_at'
+    )
+    .eq('status', 'published')
+    .eq('is_featured', true)
+    .order('published_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Featured story error:', error);
+    section.hidden = true;
+    return;
+  }
+
+  if (!data) {
+    section.hidden = true;
+    return;
+  }
+
+  section.hidden = false;
+  container.replaceChildren();
+
+  const card = document.createElement('article');
+  card.className = 'featured-story-card';
+
+  const image = document.createElement('div');
+  image.className = 'featured-story-image';
+
+  if (data.cover_image) {
+    const img = document.createElement('img');
+    img.src = data.cover_image;
+    img.alt = data.title;
+    img.loading = 'lazy';
+    img.onerror = () => img.remove();
+    image.appendChild(img);
+  }
+
+  const content = document.createElement('div');
+  content.className = 'featured-story-content';
+
+  const label = document.createElement('span');
+  label.className = 'featured-story-label';
+  label.textContent = '✦ FEATURED STORY';
+
+  const category = document.createElement('p');
+  category.className = 'featured-story-category';
+  category.textContent = data.category || 'VIBEWORLD';
+
+  const heading = document.createElement('h2');
+  heading.textContent = data.title;
+
+  const excerpt = document.createElement('p');
+  excerpt.className = 'featured-story-excerpt';
+  excerpt.textContent = data.excerpt || '';
+
+  const author = document.createElement('p');
+  author.className = 'featured-story-author';
+  author.textContent =
+    data.author || 'VibeWorld Editorial';
+
+  const link = document.createElement('a');
+  link.className = 'featured-story-link';
+  link.href = '#article-' + data.id;
+  link.textContent = 'Read Full Story →';
+
+  link.addEventListener('click', async function(event) {
+    event.preventDefault();
+    await openPublicArticle(data.id);
+  });
+
+  content.append(
+    label,
+    category,
+    heading,
+    excerpt,
+    author,
+    link
+  );
+
+  card.append(image, content);
+  container.appendChild(card);
+}
+    
 async function loadPublicArticles() {
   const storyGrid = document.getElementById('storyGrid');
   const emptyState = document.getElementById('emptyState');
