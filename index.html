@@ -1903,6 +1903,170 @@ footer {
 }
 
 
+/* ==========================================
+   VIBEWORLD GLOBAL NEWS DESK PREMIUM CARDS
+========================================== */
+
+#globalStoryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+#globalStoryGrid .story {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #241638, #171027);
+  border: 1px solid rgba(242, 198, 93, 0.25);
+  border-radius: 17px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#globalStoryGrid .story:hover {
+  transform: translateY(-6px);
+  border-color: #f2c65d;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+#globalStoryGrid .story-art {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #281344, #6f2bd4);
+}
+
+#globalStoryGrid .story-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+#globalStoryGrid .story:hover .story-art img {
+  transform: scale(1.06);
+}
+
+#globalStoryGrid .story-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-block;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(16, 9, 29, 0.92);
+  border: 1px solid rgba(242, 198, 93, 0.55);
+  color: #f2c65d;
+  border-radius: 20px;
+  padding: 7px 11px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+#globalStoryGrid .story-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+}
+
+#globalStoryGrid .story-meta {
+  color: #a56aff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#globalStoryGrid .story-body h3 {
+  color: #fffaf0;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+#globalStoryGrid .story-body p {
+  color: #c5b9d7;
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0 0 17px;
+}
+
+#globalStoryGrid .read-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: auto;
+  color: #f2c65d;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+#globalStoryGrid .read-link:hover {
+  color: #ffe08a;
+  transform: translateX(4px);
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  #globalStoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  #globalStoryGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #globalStoryGrid .story-art {
+    height: 220px;
+  }
+
+  #globalStoryGrid .story-body {
+    padding: 16px;
+  }
+
+  #globalStoryGrid .story-body h3 {
+    font-size: 18px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  #globalStoryGrid .story,
+  #globalStoryGrid .story-art img,
+  #globalStoryGrid .read-link {
+    transition: none;
+  }
+
+  #globalStoryGrid .story:hover {
+    transform: none;
+  }
+
+  #globalStoryGrid .story:hover .story-art img {
+    transform: none;
+  }
+}
+
     
  </style>
 </head>
