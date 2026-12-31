@@ -2286,11 +2286,14 @@ async function loadFeaturedStory() {
 }
 
 
+
 async function loadBreakingNews() {
   const ticker = document.getElementById('breakingNewsTicker');
 
   if (!ticker) return;
-ticker.textContent = 'Connecting to VibeWorld news...';
+
+  ticker.textContent = 'Connecting to VibeWorld news...';
+
   const { data, error } = await supabaseClient
     .from('articles')
     .select('id, title, category, subcategory, published_at')
@@ -2313,33 +2316,16 @@ ticker.textContent = 'Connecting to VibeWorld news...';
   }
 
   data.forEach((article, index) => {
-  const isLiberiaNews =
-    article.subcategory === 'Liberia News';
+    const isLiberiaNews =
+      article.subcategory === 'Liberia News';
 
-  const label = document.createElement('strong');
+    const label = document.createElement('strong');
 
-  label.textContent = isLiberiaNews
-    ? '🇱🇷 LIBERIA: '
-    : '🌍 WORLD: ';
+    label.textContent = isLiberiaNews
+      ? '🇱🇷 LIBERIA: '
+      : '🌍 WORLD: ';
 
-  const link = document.createElement('a');
-  link.href = '#article-' + article.id;
-  link.textContent = article.title;
-
-  link.addEventListener('click', async function(event) {
-    event.preventDefault();
-    await openPublicArticle(article.id);
-  });
-
-  ticker.appendChild(label);
-  ticker.appendChild(link);
-
-  if (index < data.length - 1) {
-    const separator = document.createElement('span');
-    separator.textContent = '  •  ';
-    ticker.appendChild(separator);
-  }
-});
+    const link = document.createElement('a');
     link.href = '#article-' + article.id;
     link.textContent = article.title;
 
@@ -2348,6 +2334,7 @@ ticker.textContent = 'Connecting to VibeWorld news...';
       await openPublicArticle(article.id);
     });
 
+    ticker.appendChild(label);
     ticker.appendChild(link);
 
     if (index < data.length - 1) {
@@ -2357,6 +2344,8 @@ ticker.textContent = 'Connecting to VibeWorld news...';
     }
   });
 }
+
+
 
 
 // ==========================================
