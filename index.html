@@ -3178,6 +3178,20 @@ if (newsCountDisplay) {
 
 
     
+// OPEN FEATURED GLOBAL NEWS ARTICLE
+const featuredGlobalNewsElement =
+  document.getElementById('featuredGlobalNews');
+
+if (featuredGlobalNewsElement) {
+  featuredGlobalNewsElement.addEventListener('click', async function(event) {
+    const link = event.target.closest('a.featured-global-link');
+    if (!link) return;
+
+    event.preventDefault();
+    await openPublicArticle(link.dataset.articleId);
+  });
+}
+
 
 // OPEN ARTICLES FROM GLOBAL STORIES
 const globalGridElement = document.getElementById('globalStoryGrid');
