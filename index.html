@@ -3060,6 +3060,7 @@ if (newsCountDisplay) {
 
       let visibleCount = 0;
 
+      const newsCountDisplay = document.getElementById('newsResultsCount');
       globalGrid.querySelectorAll('.story').forEach(card => {
         const articleCategory = card.dataset.subcategory || '';
 
@@ -3074,6 +3075,10 @@ if (newsCountDisplay) {
 
       let emptyMessage = globalGrid.querySelector('.news-filter-empty');
 
+      if (newsCountDisplay) {
+  newsCountDisplay.textContent =
+    `${visibleCount} news stories available`;
+}
       if (visibleCount === 0) {
         if (!emptyMessage) {
           emptyMessage = document.createElement('p');
