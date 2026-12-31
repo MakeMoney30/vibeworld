@@ -2185,6 +2185,93 @@ ticker.textContent = 'Connecting to VibeWorld news...';
   });
 }
 
+
+// ==========================================
+// VIBEWORLD LIVE NEWS UPDATES
+// ==========================================
+
+async function loadLiveNewsUpdates() {
+  const newsGrid = document.getElementById('liveNewsGrid');
+
+  if (!newsGrid) return;
+
+  newsGrid.textContent = 'Loading the latest news...';
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('id, title, category, excerpt, cover_image, published_at')
+    .eq('status', 'published')
+    .eq('category', 'News')
+    .order('published_at', { ascending: false })
+    .limit(6);
+
+  if (error) {
+    console.error('Live news error:', error);
+    newsGrid.textContent = 'News updates are temporarily unavailable.';
+    return;
+  }
+
+  newsGrid.replaceChildren();
+
+  if (!data || data.length === 0) {
+    newsGrid.textContent = 'No news updates are available yet.';
+    return;
+  }
+
+  data.forEach(article => {
+    const card = document.createElement('article');
+    card.className = 'live-news-card';
+
+    if (article.cover_image) {
+      const image = document.createElement('img');
+      image.src = article.cover_image;
+      image.alt = article.title || 'News image';
+      image.loading = 'lazy';
+      card.appendChild(image);
+    }
+
+    const content = document.createElement('div');
+    content.className = 'live-news-content';
+
+    const category = document.createElement('div');
+    category.className = 'live-news-category';
+    category.textContent = article.category || 'News';
+
+    const title = document.createElement('h3');
+    title.textContent = article.title || 'Untitled news story';
+
+    const excerpt = document.createElement('p');
+    excerpt.textContent = article.excerpt || 'Read this story for more details.';
+
+    const date = document.createElement('div');
+    date.className = 'live-news-date';
+
+    date.textContent = article.published_at
+      ? new Date(article.published_at).toLocaleDateString()
+      : '';
+
+    const link = document.createElement('a');
+    link.className = 'live-news-read';
+    link.href = '#article-' + article.id;
+    link.textContent = 'Read Full Story →';
+
+    link.addEventListener('click', async function(event) {
+      event.preventDefault();
+      await openPublicArticle(article.id);
+    });
+
+    content.appendChild(category);
+    content.appendChild(title);
+    content.appendChild(excerpt);
+    content.appendChild(date);
+    content.appendChild(link);
+
+    card.appendChild(content);
+    newsGrid.appendChild(card);
+  });
+}
+
+
     
 async function loadPublicArticles() {
   const storyGrid = document.getElementById('storyGrid');
