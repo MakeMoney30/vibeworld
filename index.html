@@ -2415,8 +2415,17 @@ async function loadLiveNewsUpdates() {
     content.className = 'live-news-content';
 
     const category = document.createElement('div');
-    category.className = 'live-news-category';
-    category.textContent = article.category || 'News';
+category.className = 'live-news-category';
+
+const regionLabels = {
+  'Liberia News': '🇱🇷 LIBERIA NEWS',
+  'Africa News': '🌍 AFRICA NEWS',
+  'World News': '🌐 WORLD NEWS',
+  'Business News': '💼 BUSINESS NEWS'
+};
+
+category.textContent =
+  regionLabels[article.subcategory] || '📰 NEWS';
 
     const title = document.createElement('h3');
     title.textContent = article.title || 'Untitled news story';
