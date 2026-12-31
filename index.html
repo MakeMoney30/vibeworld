@@ -2380,7 +2380,7 @@ async function loadLiveNewsUpdates() {
 
   const { data, error } = await supabaseClient
     .from('articles')
-    .select('id, title, category, excerpt, cover_image, published_at')
+    .select('id, title, category, subcategory, excerpt, cover_image, published_at')
     .eq('status', 'published')
     .eq('category', 'News')
     .order('published_at', { ascending: false })
