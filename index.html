@@ -2293,7 +2293,7 @@ async function loadBreakingNews() {
 ticker.textContent = 'Connecting to VibeWorld news...';
   const { data, error } = await supabaseClient
     .from('articles')
-    .select('id, title, category, published_at')
+    .select('id, title, category, subcategory, published_at')
     .eq('status', 'published')
     .eq('category', 'News')
     .order('published_at', { ascending: false })
@@ -2313,7 +2313,33 @@ ticker.textContent = 'Connecting to VibeWorld news...';
   }
 
   data.forEach((article, index) => {
-    const link = document.createElement('a');
+  const isLiberiaNews =
+    article.subcategory === 'Liberia News';
+
+  const label = document.createElement('strong');
+
+  label.textContent = isLiberiaNews
+    ? '🇱🇷 LIBERIA: '
+    : '🌍 WORLD: ';
+
+  const link = document.createElement('a');
+  link.href = '#article-' + article.id;
+  link.textContent = article.title;
+
+  link.addEventListener('click', async function(event) {
+    event.preventDefault();
+    await openPublicArticle(article.id);
+  });
+
+  ticker.appendChild(label);
+  ticker.appendChild(link);
+
+  if (index < data.length - 1) {
+    const separator = document.createElement('span');
+    separator.textContent = '  •  ';
+    ticker.appendChild(separator);
+  }
+});
     link.href = '#article-' + article.id;
     link.textContent = article.title;
 
