@@ -1138,6 +1138,113 @@ footer {
   font-weight: 800;
 }
 
+    /* ==========================================
+   VIBEWORLD FEATURED STORY
+========================================== */
+
+.featured-story-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: linear-gradient(135deg, #1b1230, #24183b);
+  border: 1px solid rgba(242, 198, 93, 0.35);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.featured-story-image {
+  min-height: 340px;
+  background: linear-gradient(135deg, #4c1a83, #c18a35);
+}
+
+.featured-story-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+  display: block;
+}
+
+.featured-story-content {
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-story-label {
+  display: inline-block;
+  width: fit-content;
+  padding: 8px 14px;
+  background: rgba(242, 198, 93, 0.12);
+  color: #f2c65d;
+  border: 1px solid rgba(242, 198, 93, 0.4);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.featured-story-category {
+  color: #a56aff;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 22px 0 10px;
+}
+
+.featured-story-content h2 {
+  color: #fffaf0;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 15px;
+}
+
+.featured-story-excerpt {
+  color: #c5b9d7;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.featured-story-author {
+  color: #f2c65d;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.featured-story-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #f2c65d;
+  color: #10091d;
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.featured-story-link:hover {
+  background: #fffaf0;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .featured-story-card {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-story-image,
+  .featured-story-image img {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .featured-story-content {
+    padding: 24px;
+  }
+}
     
   </style>
 </head>
