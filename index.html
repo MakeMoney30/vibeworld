@@ -2982,6 +2982,13 @@ async function loadGlobalStories() {
 
   globalGrid.replaceChildren();
 
+  const newsCountDisplay = document.getElementById('newsResultsCount');
+
+if (newsCountDisplay) {
+  newsCountDisplay.textContent =
+    `${data ? data.length : 0} news stories available`;
+}
+
   if (!data || data.length === 0) {
     globalGrid.innerHTML =
       '<p class="empty-state">No news stories have been published yet. Check back soon!</p>';
