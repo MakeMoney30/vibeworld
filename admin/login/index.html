@@ -696,6 +696,23 @@ articleForm.addEventListener('submit', async function(event) {
   const status =
     document.getElementById('articleStatus').value;
 
+  const isFeatured =
+  document.getElementById('articleFeatured').checked;
+
+const category =
+  document.getElementById('articleCategory').value;
+
+if (isFeatured && category !== 'News') {
+  articleMessage.textContent =
+    'Only News articles can be featured in Featured News of the Day.';
+  return;
+}
+
+if (isFeatured && status !== 'published') {
+  articleMessage.textContent =
+    'Only published News articles can be featured.';
+  return;
+}
   const article = {
     title,
     slug: makeArticleSlug(title),
@@ -736,20 +753,52 @@ articleForm.addEventListener('submit', async function(event) {
   articleMessage.textContent = 'Saving article...';
 
   try {
+
     let result;
+let savedArticleId = articleId;
 
-    if (articleId) {
-      result = await supabaseClient
-        .from('articles')
-        .update(article)
-        .eq('id', articleId);
-    } else {
-      result = await supabaseClient
-        .from('articles')
-        .insert(article);
-    }
+// Save the article without activating its featured status yet.
+const articleToSave = {
+  ...article,
+  is_featured: false
+};
 
-    if (result.error) throw result.error;
+if (articleId) {
+  result = await supabaseClient
+    .from('articles')
+    .update(articleToSave)
+    .eq('id', articleId);
+} else {
+  result = await supabaseClient
+    .from('articles')
+    .insert(articleToSave)
+    .select('id')
+    .single();
+
+  if (!result.error) {
+    savedArticleId = result.data.id;
+  }
+}
+
+if (result.error) throw result.error;
+
+// Activate the selected article only after clearing the previous one.
+if (isFeatured) {
+  const { error: clearError } = await supabaseClient
+    .from('articles')
+    .update({ is_featured: false })
+    .eq('is_featured', true);
+
+  if (clearError) throw clearError;
+
+  const { error: featureError } = await supabaseClient
+    .from('articles')
+    .update({ is_featured: true })
+    .eq('id', savedArticleId)
+    .eq('status', 'published');
+
+  if (featureError) throw featureError;
+}
 
     articleMessage.textContent =
       status === 'published'
