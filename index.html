@@ -2932,9 +2932,10 @@ async function loadMostWatchedVideos() {
     grid.appendChild(card);
   });
 }
-    
+
+
 // ==========================================
-// LOAD PUBLISHED GLOBAL NEWS ARTICLES
+// LOAD AND FILTER GLOBAL NEWS ARTICLES
 // ==========================================
 
 async function loadGlobalStories() {
@@ -2957,13 +2958,18 @@ async function loadGlobalStories() {
   globalGrid.replaceChildren();
 
   if (!data || data.length === 0) {
-    globalGrid.innerHTML = '<p class="empty-state">No news stories have been published yet. Check back soon!</p>';
+    globalGrid.innerHTML =
+      '<p class="empty-state">No news stories have been published yet. Check back soon!</p>';
     return;
   }
 
   data.forEach(article => {
     const card = document.createElement('article');
     card.className = 'story';
+
+    // Save the article's subcategory for filtering
+    card.dataset.subcategory = (article.subcategory || '').trim().toLowerCase();
+
     const art = document.createElement('div');
     art.className = 'story-art';
     art.style.cssText = 'background:linear-gradient(135deg,#174b62,#8c6a32);';
@@ -2984,23 +2990,76 @@ async function loadGlobalStories() {
 
     const body = document.createElement('div');
     body.className = 'story-body';
+
     const meta = document.createElement('div');
     meta.className = 'story-meta';
     meta.textContent = article.author || 'VIBEWORLD EDITORIAL';
+
     const heading = document.createElement('h3');
     heading.textContent = article.title;
+
     const excerpt = document.createElement('p');
     excerpt.textContent = article.excerpt || '';
+
     const link = document.createElement('a');
     link.className = 'read-link';
     link.href = '#article-' + article.id;
     link.dataset.articleId = article.id;
     link.textContent = 'Read more →';
+
     body.append(meta, heading, excerpt, link);
     card.append(art, body);
     globalGrid.appendChild(card);
   });
+
+  // Set up the news category filters
+  const filterButtons = document.querySelectorAll(
+    '#newsCategoryFilters .news-filter'
+  );
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const selectedCategory = this.dataset.newsFilter
+        .trim()
+        .toLowerCase();
+
+      filterButtons.forEach(item => item.classList.remove('active'));
+      this.classList.add('active');
+
+      let visibleCount = 0;
+
+      globalGrid.querySelectorAll('.story').forEach(card => {
+        const articleCategory = card.dataset.subcategory || '';
+
+        const matches =
+          selectedCategory === 'all' ||
+          articleCategory === selectedCategory;
+
+        card.style.display = matches ? '' : 'none';
+
+        if (matches) visibleCount++;
+      });
+
+      let emptyMessage = globalGrid.querySelector('.news-filter-empty');
+
+      if (visibleCount === 0) {
+        if (!emptyMessage) {
+          emptyMessage = document.createElement('p');
+          emptyMessage.className = 'news-filter-empty empty-state';
+          globalGrid.appendChild(emptyMessage);
+        }
+
+        emptyMessage.textContent =
+          'No stories are available in this category yet.';
+      } else if (emptyMessage) {
+        emptyMessage.remove();
+      }
+    });
+  });
 }
+
+
+    
 
 // OPEN ARTICLES FROM GLOBAL STORIES
 const globalGridElement = document.getElementById('globalStoryGrid');
