@@ -4516,20 +4516,61 @@ async function loadSportsArticles() {
   });
 }
 
-// OPEN ARTICLES FROM SPORTS SECTION
-const sportsGridElement =
-  document.getElementById('sportsStoryGrid');
+// ==========================================
+// LOAD BREAKING SPORTS NEWS TICKER
+// ==========================================
 
-if (sportsGridElement) {
-  sportsGridElement.addEventListener('click', async function(event) {
-    const link = event.target.closest('a.read-link');
-    if (!link) return;
+async function loadSportsBreakingNews() {
+  const ticker = document.getElementById('sportsBreakingNews');
 
-    event.preventDefault();
-    await openPublicArticle(link.dataset.articleId);
+  if (!ticker) return;
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select('id, title')
+    .eq('status', 'published')
+    .eq('category', 'Sports')
+    .order('published_at', { ascending: false })
+    .limit(5);
+
+  if (error) {
+    ticker.textContent =
+      'Sports headlines are temporarily unavailable.';
+    console.error('Sports ticker error:', error.message);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    ticker.textContent = 'No sports headlines available yet.';
+    return;
+  }
+
+  ticker.replaceChildren();
+
+  data.forEach(article => {
+    const link = document.createElement('a');
+
+    link.href = '#article-' + article.id;
+    link.dataset.articleId = article.id;
+    link.textContent = '⚽ ' + article.title;
+
+    ticker.appendChild(link);
   });
 }
 
+
+// OPEN ARTICLES FROM SPORTS SECTION AND TICKER
+document.addEventListener('click', async function(event) {
+  const link = event.target.closest(
+    '#sportsStoryGrid a.read-link, #sportsBreakingNews a'
+  );
+
+  if (!link) return;
+
+  event.preventDefault();
+
+  await openPublicArticle(link.dataset.articleId);
+});
 
     
 // ==========================================
