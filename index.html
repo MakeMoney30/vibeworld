@@ -4024,14 +4024,20 @@ async function loadFeaturedGlobalNews() {
 }
 
 
-    
+
 // ==========================================
-// LOAD AND FILTER GLOBAL NEWS ARTICLES
+// LOAD AND BALANCE GLOBAL NEWS ARTICLES
 // ==========================================
 
 async function loadGlobalStories() {
   const globalGrid = document.getElementById('globalStoryGrid');
+
   if (!globalGrid) return;
+
+  globalGrid.textContent = 'Loading global news...';
+
+  const newsCountDisplay =
+    document.getElementById('newsResultsCount');
 
   const { data, error } = await supabaseClient
     .from('articles')
@@ -4041,70 +4047,155 @@ async function loadGlobalStories() {
     .order('published_at', { ascending: false });
 
   if (error) {
-    globalGrid.textContent = 'Could not load global stories right now.';
+    globalGrid.textContent =
+      'Could not load global stories right now.';
+
     console.error('Global stories error:', error.message);
     return;
   }
 
   globalGrid.replaceChildren();
 
-  const newsCountDisplay = document.getElementById('newsResultsCount');
-
-if (newsCountDisplay) {
-  newsCountDisplay.textContent =
-    `${data ? data.length : 0} news stories available`;
-}
-
   if (!data || data.length === 0) {
-    globalGrid.innerHTML =
-      '<p class="empty-state">No news stories have been published yet. Check back soon!</p>';
+    if (newsCountDisplay) {
+      newsCountDisplay.textContent = '0 news stories available';
+    }
+
+    globalGrid.textContent =
+      'No news stories have been published yet. Check back soon!';
+
     return;
   }
 
+  // DISPLAY TOTAL NEWS COUNT
+
+  if (newsCountDisplay) {
+    newsCountDisplay.textContent =
+      `${data.length} news stories available`;
+  }
+
+  // ORGANIZE NEWS BY REGION
+
+  const regionOrder = [
+    'Liberia News',
+    'Africa News',
+    'World News',
+    'Business News'
+  ];
+
+  const regionLabels = {
+    'Liberia News': '🇱🇷 LIBERIA NEWS',
+    'Africa News': '🌍 AFRICA NEWS',
+    'World News': '🌐 WORLD NEWS',
+    'Business News': '💼 BUSINESS NEWS'
+  };
+
+  const regionGroups = {
+    'Liberia News': [],
+    'Africa News': [],
+    'World News': [],
+    'Business News': [],
+    'Other News': []
+  };
+
   data.forEach(article => {
+    const categoryName =
+      (article.subcategory || '').trim().toLowerCase();
+
+    const matchedRegion = regionOrder.find(region =>
+      region.toLowerCase() === categoryName
+    );
+
+    if (matchedRegion) {
+      regionGroups[matchedRegion].push(article);
+    } else {
+      regionGroups['Other News'].push(article);
+    }
+  });
+
+  // BALANCE THE NEWS USING ROUND-ROBIN ROTATION
+
+  const balancedArticles = [];
+
+  let hasMoreArticles = true;
+  let round = 0;
+
+  while (hasMoreArticles) {
+    hasMoreArticles = false;
+
+    regionOrder.forEach(region => {
+      if (regionGroups[region][round]) {
+        balancedArticles.push(
+          regionGroups[region][round]
+        );
+
+        hasMoreArticles = true;
+      }
+    });
+
+    round++;
+  }
+
+  // ADD UNCATEGORIZED NEWS AFTER THE FOUR MAIN REGIONS
+
+  balancedArticles.push(...regionGroups['Other News']);
+
+  // DISPLAY NEWS CARDS
+
+  balancedArticles.forEach(article => {
     const card = document.createElement('article');
     card.className = 'story';
 
-    // Save the article's subcategory for filtering
-    card.dataset.subcategory = (article.subcategory || '').trim().toLowerCase();
+    card.dataset.subcategory =
+      (article.subcategory || '').trim().toLowerCase();
 
     const art = document.createElement('div');
     art.className = 'story-art';
-    art.style.cssText = 'background:linear-gradient(135deg,#174b62,#8c6a32);';
+
+    art.style.cssText =
+      'background:linear-gradient(135deg,#174b62,#8c6a32);';
 
     if (article.cover_image) {
       const img = document.createElement('img');
+
       img.src = article.cover_image;
-      img.alt = article.title;
-      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      img.alt = article.title || 'News image';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+
+      img.style.cssText =
+        'width:100%;height:100%;object-fit:cover;';
+
       img.onerror = () => img.remove();
+
       art.appendChild(img);
     }
 
     const tag = document.createElement('span');
-tag.className = 'story-tag';
+    tag.className = 'story-tag';
 
-const regionLabels = {
-  'Liberia News': '🇱🇷 LIBERIA NEWS',
-  'Africa News': '🌍 AFRICA NEWS',
-  'World News': '🌐 WORLD NEWS',
-  'Business News': '💼 BUSINESS NEWS'
-};
+    const matchedRegion = regionOrder.find(region =>
+      region.toLowerCase() ===
+      (article.subcategory || '').trim().toLowerCase()
+    );
 
-tag.textContent =
-  regionLabels[article.subcategory] || '📰 NEWS';
+    tag.textContent = matchedRegion
+      ? regionLabels[matchedRegion]
+      : '📰 NEWS';
 
-art.appendChild(tag);
+    art.appendChild(tag);
 
     const body = document.createElement('div');
     body.className = 'story-body';
 
     const meta = document.createElement('div');
     meta.className = 'story-meta';
-    meta.textContent = article.author || 'VIBEWORLD EDITORIAL';
+    meta.textContent =
+      article.author || 'VIBEWORLD EDITORIAL';
 
     const heading = document.createElement('h3');
-    heading.textContent = article.title;
+    heading.textContent =
+      article.title || 'Untitled news story';
 
     const excerpt = document.createElement('p');
     excerpt.textContent = article.excerpt || '';
@@ -4116,10 +4207,14 @@ art.appendChild(tag);
     link.textContent = 'Read more →';
 
     body.append(meta, heading, excerpt, link);
+
     card.append(art, body);
+
     globalGrid.appendChild(card);
   });
+}
 
+    
 
 // ==========================================
 // GLOBAL NEWS SEARCH AND CATEGORY FILTERS
