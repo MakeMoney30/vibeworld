@@ -5524,6 +5524,11 @@ loadMusicArticles();
 loadEntertainmentArticles();
 loadSportsArticles();
 loadSportsBreakingNews();
+// REFRESH BREAKING SPORTS NEWS EVERY 5 MINUTES
+setInterval(() => {
+  loadSportsBreakingNews();
+}, 5 * 60 * 1000);
+    
 loadVideoArticles();
 loadMostWatchedVideos();
 loadGlobalStories();
