@@ -2391,6 +2391,90 @@ footer {
   }
 }
    
+
+/* ==========================================
+   VIBEWORLD PREMIUM COMPETITION SELECTORS
+========================================== */
+
+.sports-competition {
+  margin-top: 16px;
+  background: linear-gradient(145deg, #1b1230, #24183b);
+  border: 1px solid rgba(242, 198, 93, 0.3);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.sports-competition:hover {
+  border-color: #f2c65d;
+  box-shadow: 0 6px 20px rgba(111, 43, 212, 0.2);
+}
+
+.sports-competition summary {
+  position: relative;
+  padding: 19px 45px 19px 18px;
+  color: #f2c65d;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.3s ease;
+}
+
+.sports-competition summary::-webkit-details-marker {
+  display: none;
+}
+
+.sports-competition summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f2c65d;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.sports-competition[open] summary::after {
+  content: "−";
+}
+
+.sports-competition summary:hover,
+.sports-competition[open] summary {
+  background: rgba(111, 43, 212, 0.2);
+}
+
+.sports-competition iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  background: #fff;
+  border: 0 !important;
+  border-top: 1px solid rgba(242, 198, 93, 0.25) !important;
+  border-radius: 0;
+}
+
+@media (max-width: 550px) {
+  .sports-competition summary {
+    padding: 17px 42px 17px 14px;
+    font-size: 14px;
+  }
+
+  .sports-competition iframe {
+    height: 650px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sports-competition,
+  .sports-competition summary {
+    transition: none;
+  }
+}
+    
+    
     
  </style>
 </head>
