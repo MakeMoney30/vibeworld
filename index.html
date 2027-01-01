@@ -2683,6 +2683,7 @@ footer {
 </section>
 
   
+
 <!-- LIVE SPORTS SCORES SECTION -->
 <section class="container section" id="live-sports">
 
@@ -2691,50 +2692,108 @@ footer {
       <div class="section-kicker">Follow the action</div>
       <h2>⚽ Live Sports Scores</h2>
       <p class="subtext">
-        Follow football fixtures, live match scores and results
-        from major competitions around the world.
+        Follow live football and basketball scores,
+        league standings and major competitions worldwide.
       </p>
     </div>
   </div>
 
+  <div id="liveSportsGrid">
 
-  
-<div id="liveSportsGrid">
+    <h3>⚽ Football Live Scores</h3>
 
-  <h3>⚽ Football Live Scores</h3>
+    <iframe
+      src="https://sportscore.com/embed/tracker/football/live/"
+      width="100%"
+      height="420"
+      style="border:0;border-radius:12px;"
+      loading="lazy"
+      title="Football Live Scores">
+    </iframe>
 
-  <iframe
-    src="https://sportscore.com/embed/tracker/football/live/"
-    width="100%"
-    height="420"
-    style="border:0;border-radius:12px;"
-    loading="lazy"
-    title="Football Live Scores">
-  </iframe>
+    <h3 style="margin-top:30px;">🏀 Basketball Live Scores</h3>
 
-  <h3 style="margin-top:30px;">🏀 Basketball Live Scores</h3>
+    <iframe
+      src="https://sportscore.com/embed/tracker/basketball/live/"
+      width="100%"
+      height="420"
+      style="border:0;border-radius:12px;"
+      loading="lazy"
+      title="Basketball Live Scores">
+    </iframe>
 
-  <iframe
-    src="https://sportscore.com/embed/tracker/basketball/live/"
-    width="100%"
-    height="420"
-    style="border:0;border-radius:12px;"
-    loading="lazy"
-    title="Basketball Live Scores">
-  </iframe>
+    <h3 style="margin-top:35px;">
+      🏆 Explore Competition Standings
+    </h3>
 
-  <p style="text-align:center;margin-top:15px;">
-    <a href="https://sportscore.com/"
-       target="_blank"
-       rel="noopener">
-      Powered by SportScore
-    </a>
-  </p>
+    <p>
+      Select a competition to view its latest standings.
+    </p>
 
-</div>
+    <!-- PREMIER LEAGUE -->
+    <details class="sports-competition">
+      <summary>🏴 English Premier League</summary>
+      <iframe
+        src="https://sportscore.com/embed/standings/football/english-premier-league/"
+        width="100%"
+        height="650"
+        style="border:0;border-radius:12px;"
+        loading="lazy"
+        title="Premier League Standings">
+      </iframe>
+    </details>
 
+    <!-- LA LIGA -->
+    <details class="sports-competition">
+      <summary>🇪🇸 Spanish La Liga</summary>
+      <iframe
+        src="https://sportscore.com/embed/standings/football/spanish-la-liga/"
+        width="100%"
+        height="650"
+        style="border:0;border-radius:12px;"
+        loading="lazy"
+        title="La Liga Standings">
+      </iframe>
+    </details>
+
+    <!-- CHAMPIONS LEAGUE -->
+    <details class="sports-competition">
+      <summary>⭐ UEFA Champions League</summary>
+      <iframe
+        src="https://sportscore.com/embed/standings/football/uefa-champions-league/"
+        width="100%"
+        height="650"
+        style="border:0;border-radius:12px;"
+        loading="lazy"
+        title="Champions League Standings">
+      </iframe>
+    </details>
+
+    <!-- NBA -->
+    <details class="sports-competition">
+      <summary>🏀 NBA Standings</summary>
+      <iframe
+        src="https://sportscore.com/embed/standings/basketball/national-basketball-association/"
+        width="100%"
+        height="650"
+        style="border:0;border-radius:12px;"
+        loading="lazy"
+        title="NBA Standings">
+      </iframe>
+    </details>
+
+    <p style="text-align:center;margin-top:20px;">
+      <a href="https://sportscore.com/"
+         target="_blank"
+         rel="noopener">
+        Powered by SportScore
+      </a>
+    </p>
+
+  </div>
 
 </section>
+  
 
     <!-- VIDEO DISCOVERIES -->
     <section class="container section" id="videos">
