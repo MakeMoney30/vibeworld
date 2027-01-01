@@ -2662,6 +2662,101 @@ footer {
     padding-left: 12px;
   }
   }   
+
+/* ==========================================
+   VIBEWORLD PREMIUM MATCH CENTRE DESIGN
+========================================== */
+
+#match-centre {
+  margin-top: 45px;
+  margin-bottom: 45px;
+}
+
+.match-centre-banner {
+  padding: 30px 22px;
+  margin: 20px 0 30px;
+  text-align: center;
+  color: #fffaf0;
+  background: linear-gradient(135deg, #35145f, #6f2bd4, #24183b);
+  border: 1px solid rgba(242, 198, 93, 0.5);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+.match-centre-banner span {
+  color: #f2c65d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.match-centre-banner h3 {
+  margin: 13px 0;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.match-centre-banner p {
+  margin: 0;
+  color: #eee4ff;
+  font-size: 14px;
+}
+
+.match-centre-heading {
+  margin: 30px 0 15px;
+  padding-bottom: 12px;
+  color: #f2c65d;
+  font-size: 21px;
+  font-weight: 900;
+  border-bottom: 1px solid rgba(242, 198, 93, 0.3);
+}
+
+#match-centre .sports-competition {
+  margin-top: 14px;
+}
+
+#match-centre .sports-competition iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  background: #fff;
+}
+
+.match-centre-credit {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 13px;
+  color: #c5b9d7;
+}
+
+.match-centre-credit a {
+  color: #f2c65d;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.match-centre-credit a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 550px) {
+  .match-centre-banner {
+    padding: 24px 14px;
+  }
+
+  .match-centre-banner h3 {
+    font-size: 21px;
+  }
+
+  .match-centre-heading {
+    font-size: 18px;
+  }
+
+  #match-centre .sports-competition iframe {
+    height: 520px;
+  }
+}
+
     
  </style>
 </head>
@@ -2989,7 +3084,134 @@ footer {
   </div>
 
 </section>
+
+
   
+<!-- VIBEWORLD PREMIUM MATCH CENTRE -->
+<section class="container section" id="match-centre">
+
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">THE ACTION NEVER STOPS</div>
+      <h2>🏆 VibeWorld Premium Match Centre</h2>
+      <p class="subtext">
+        Follow fixtures, results and league standings
+        from the world's biggest football and basketball competitions.
+      </p>
+    </div>
+  </div>
+
+  <div class="match-centre-banner">
+    <span>🌍 GLOBAL SPORTS COVERAGE</span>
+    <h3>Every Competition. Every Match.</h3>
+    <p>Football and basketball action from around the world.</p>
+  </div>
+
+  <h3 class="match-centre-heading">⚽ Football Competitions</h3>
+
+  <!-- PREMIER LEAGUE -->
+  <details class="sports-competition">
+    <summary>🏴 English Premier League</summary>
+    <div class="match-widget">
+      <div data-sportscore="tracker"
+           data-sport="football"
+           data-competition="english-premier-league"></div>
+      <div data-sportscore="standings"
+           data-sport="football"
+           data-competition="english-premier-league"></div>
+    </div>
+  </details>
+
+  <!-- LA LIGA -->
+  <details class="sports-competition">
+    <summary>🇪🇸 Spanish La Liga</summary>
+    <div class="match-widget">
+      <div data-sportscore="tracker"
+           data-sport="football"
+           data-competition="spanish-la-liga"></div>
+      <div data-sportscore="standings"
+           data-sport="football"
+           data-competition="spanish-la-liga"></div>
+    </div>
+  </details>
+
+  <!-- CHAMPIONS LEAGUE -->
+  <details class="sports-competition">
+    <summary>⭐ UEFA Champions League</summary>
+    <div class="match-widget">
+      <div data-sportscore="tracker"
+           data-sport="football"
+           data-competition="uefa-champions-league"></div>
+      <div data-sportscore="standings"
+           data-sport="football"
+           data-competition="uefa-champions-league"></div>
+    </div>
+  </details>
+
+  <!-- LIGUE 1 -->
+  <details class="sports-competition">
+    <summary>🇫🇷 French Ligue 1</summary>
+    <div class="match-widget">
+      <div data-sportscore="tracker"
+           data-sport="football"
+           data-competition="french-ligue-1"></div>
+      <div data-sportscore="standings"
+           data-sport="football"
+           data-competition="french-ligue-1"></div>
+    </div>
+  </details>
+
+  <!-- BUNDESLIGA -->
+  <details class="sports-competition">
+    <summary>🇩🇪 German Bundesliga</summary>
+    <div class="match-widget">
+      <div data-sportscore="tracker"
+           data-sport="football"
+           data-competition="german-bundesliga"></div>
+      <div data-sportscore="standings"
+           data-sport="football"
+           data-competition="german-bundesliga"></div>
+    </div>
+  </details>
+
+  <!-- SERIE A -->
+  <details class="sports-competition">
+    <summary>🇮🇹 Italian Serie A</summary>
+    <div class="match-widget">
+      <div data-sportscore="tracker"
+           data-sport="football"
+           data-competition="italian-serie-a"></div>
+      <div data-sportscore="standings"
+           data-sport="football"
+           data-competition="italian-serie-a"></div>
+    </div>
+  </details>
+
+  <h3 class="match-centre-heading">🏀 Basketball Competitions</h3>
+
+  <!-- NBA -->
+  <details class="sports-competition">
+    <summary>🇺🇸 NBA Basketball</summary>
+    <div class="match-widget">
+      <div data-sportscore="tracker"
+           data-sport="basketball"
+           data-competition="national-basketball-association"></div>
+      <div data-sportscore="standings"
+           data-sport="basketball"
+           data-competition="national-basketball-association"></div>
+    </div>
+  </details>
+
+  <p class="match-centre-credit">
+    Powered by <a href="https://sportscore.com/"
+       target="_blank" rel="noopener">SportScore</a>
+  </p>
+
+</section>
+
+<!-- SPORT SCORE EMBED SCRIPT -->
+<script src="https://sportscore.com/embed.js" async></script>
+
 
 <!-- LIVE SPORTS SCORES SECTION -->
 <section class="container section" id="live-sports">
