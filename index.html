@@ -2559,7 +2559,109 @@ footer {
   }
 }
     
-    
+ /* ==========================================
+   VIBEWORLD BREAKING SPORTS TICKER
+========================================== */
+
+.sports-breaking {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin: 22px 0 28px;
+  min-height: 48px;
+  background: linear-gradient(100deg, #24113f, #1b1230);
+  border: 1px solid rgba(242, 198, 93, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.sports-breaking-label {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  padding: 0 15px;
+  color: #10091d;
+  background: #f2c65d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.sports-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #d71920;
+  box-shadow: 0 0 0 4px rgba(215, 25, 32, 0.15);
+  animation: sportsPulse 1.3s infinite;
+}
+
+.sports-breaking-track {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+#sportsBreakingNews {
+  display: inline-flex;
+  align-items: center;
+  gap: 42px;
+  white-space: nowrap;
+  padding-left: 100%;
+  color: #fffaf0;
+  font-size: 13px;
+  font-weight: 700;
+  animation: sportsTickerScroll 35s linear infinite;
+}
+
+#sportsBreakingNews:hover {
+  animation-play-state: paused;
+}
+
+#sportsBreakingNews a {
+  color: #f2c65d;
+  text-decoration: none;
+}
+
+#sportsBreakingNews a:hover {
+  text-decoration: underline;
+}
+
+@keyframes sportsTickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes sportsPulse {
+  50% { opacity: 0.4; }
+}
+
+@media (max-width: 550px) {
+  .sports-breaking-label {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  #sportsBreakingNews {
+    font-size: 12px;
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sports-live-dot,
+  #sportsBreakingNews {
+    animation: none;
+  }
+
+  #sportsBreakingNews {
+    padding-left: 12px;
+  }
+  }   
     
  </style>
 </head>
