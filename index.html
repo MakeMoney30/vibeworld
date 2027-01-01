@@ -4220,6 +4220,8 @@ async function loadGlobalStories() {
 // GLOBAL NEWS SEARCH AND CATEGORY FILTERS
 // ==========================================
 
+const globalGrid = document.getElementById('globalStoryGrid');
+
 const filterButtons = document.querySelectorAll(
   '#newsCategoryFilters .news-filter'
 );
@@ -4228,8 +4230,10 @@ const searchInput = document.getElementById('globalNewsSearch');
 
 let selectedCategory = 'all';
 
-// Apply search and category filters
+// APPLY SEARCH AND CATEGORY FILTERS
 function applyGlobalNewsFilters() {
+  if (!globalGrid) return;
+
   const searchTerm = searchInput
     ? searchInput.value.trim().toLowerCase()
     : '';
@@ -4292,11 +4296,11 @@ function applyGlobalNewsFilters() {
   }
 }
 
-// Category filter buttons
+// CATEGORY FILTER BUTTONS
 filterButtons.forEach(button => {
   button.addEventListener('click', function() {
     selectedCategory =
-      this.dataset.newsFilter.trim().toLowerCase();
+      (this.dataset.newsFilter || 'all').trim().toLowerCase();
 
     filterButtons.forEach(item =>
       item.classList.remove('active')
@@ -4308,17 +4312,13 @@ filterButtons.forEach(button => {
   });
 });
 
-// Search input
+// SEARCH INPUT
 if (searchInput) {
   searchInput.addEventListener('input', function() {
     applyGlobalNewsFilters();
   });
 }
 
-// Initial display
-applyGlobalNewsFilters();
-
-}
     
 // OPEN FEATURED GLOBAL NEWS ARTICLE
 const featuredGlobalNewsElement =
