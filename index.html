@@ -3825,26 +3825,37 @@ async function loadMostWatchedVideos() {
 // LOAD FEATURED NEWS OF THE DAY
 // ==========================================
 
+
 async function loadFeaturedGlobalNews() {
-  const featuredBox = document.getElementById('featuredGlobalNews');
+  const featuredBox =
+    document.getElementById('featuredGlobalNews');
+
   if (!featuredBox) return;
 
+  featuredBox.textContent =
+    'Loading Featured News of the Day...';
+
   const { data, error } = await supabaseClient
-  .from('articles')
-  .select('id, title, subcategory, excerpt, cover_image, author, published_at')
-  .eq('status', 'published')
-  .eq('category', 'News')
-  .eq('is_featured', true)
-  .maybeSingle();
+    .from('articles')
+    .select('id, title, subcategory, excerpt, cover_image, author, published_at')
+    .eq('status', 'published')
+    .eq('category', 'News')
+    .eq('is_featured', true)
+    .order('published_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
 
   if (error) {
-    featuredBox.textContent = 'Featured news is temporarily unavailable.';
+    featuredBox.textContent =
+      'Featured news is temporarily unavailable.';
+
     console.error('Featured news error:', error.message);
     return;
   }
 
   if (!data) {
-    featuredBox.textContent = 'No featured news is available yet.';
+    featuredBox.textContent =
+      'No featured news is available yet.';
     return;
   }
 
@@ -3857,15 +3868,27 @@ async function loadFeaturedGlobalNews() {
   label.className = 'featured-global-label';
   label.textContent = '⭐ FEATURED NEWS OF THE DAY';
 
+  const regionLabels = {
+    'Liberia News': '🇱🇷 LIBERIA NEWS',
+    'Africa News': '🌍 AFRICA NEWS',
+    'World News': '🌐 WORLD NEWS',
+    'Business News': '💼 BUSINESS NEWS'
+  };
+
   const category = document.createElement('span');
   category.className = 'featured-global-category';
-  category.textContent = data.subcategory || 'WORLD NEWS';
+
+  category.textContent =
+    regionLabels[data.subcategory] ||
+    data.subcategory ||
+    '📰 NEWS';
 
   const heading = document.createElement('h2');
-  heading.textContent = data.title;
+  heading.textContent = data.title || 'Featured News';
 
   const excerpt = document.createElement('p');
-  excerpt.textContent = data.excerpt || 'Read the latest news from VibeWorld.';
+  excerpt.textContent =
+    data.excerpt || 'Read the latest news from VibeWorld.';
 
   const link = document.createElement('a');
   link.className = 'featured-global-link';
@@ -3873,13 +3896,28 @@ async function loadFeaturedGlobalNews() {
   link.dataset.articleId = data.id;
   link.textContent = 'Read Full Story →';
 
-  content.append(label, category, heading, excerpt, link);
+  link.addEventListener('click', async function(event) {
+    event.preventDefault();
+    await openPublicArticle(data.id);
+  });
+
+  content.append(
+    label,
+    category,
+    heading,
+    excerpt,
+    link
+  );
 
   if (data.cover_image) {
     const image = document.createElement('img');
+
     image.src = data.cover_image;
-    image.alt = data.title;
+    image.alt = data.title || 'Featured news image';
     image.className = 'featured-global-image';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+
     image.onerror = () => image.remove();
 
     featuredBox.append(image, content);
@@ -3887,6 +3925,7 @@ async function loadFeaturedGlobalNews() {
     featuredBox.append(content);
   }
 }
+
 
     
 // ==========================================
