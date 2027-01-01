@@ -2974,7 +2974,6 @@ async function loadFeaturedStory() {
 }
 
 
-
 async function loadBreakingNews() {
   const ticker = document.getElementById('breakingNewsTicker');
 
@@ -2992,63 +2991,69 @@ async function loadBreakingNews() {
 
   if (error) {
     console.error('Breaking news error:', error);
-    ticker.textContent = 'Latest news is temporarily unavailable.';
+    ticker.textContent =
+      'Latest news is temporarily unavailable.';
     return;
   }
 
   ticker.replaceChildren();
 
   if (!data || data.length === 0) {
-    ticker.textContent = 'No breaking news headlines available yet.';
+    ticker.textContent =
+      'No breaking news headlines available yet.';
     return;
   }
 
+  const categoryGroups = [
+    { name: '🇱🇷 LIBERIA NEWS', category: 'Liberia News' },
+    { name: '🌍 AFRICA NEWS', category: 'Africa News' },
+    { name: '🌐 WORLD NEWS', category: 'World News' },
+    { name: '💼 BUSINESS NEWS', category: 'Business News' }
+  ];
 
-const categoryGroups = [
-  { name: '🇱🇷 LIBERIA NEWS', category: 'Liberia News' },
-  { name: '🌍 AFRICA NEWS', category: 'Africa News' },
-  { name: '🌐 WORLD NEWS', category: 'World News' },
-  { name: '💼 BUSINESS NEWS', category: 'Business News' }
-];
+  const populatedGroups = categoryGroups
+    .map(group => ({
+      ...group,
+      articles: data.filter(
+        article => article.subcategory === group.category
+      )
+    }))
+    .filter(group => group.articles.length > 0);
 
-categoryGroups.forEach((group, groupIndex) => {
-  const articles = data.filter(
-    article => article.subcategory === group.category
-  );
+  populatedGroups.forEach((group, groupIndex) => {
 
-  if (articles.length === 0) return;
+    const label = document.createElement('strong');
+    label.textContent = group.name + ': ';
+    ticker.appendChild(label);
 
-  const label = document.createElement('strong');
-  label.textContent = group.name + ': ';
-  ticker.appendChild(label);
+    group.articles.forEach((article, index) => {
+      const link = document.createElement('a');
 
-  articles.forEach((article, index) => {
-    const link = document.createElement('a');
-    link.href = '#article-' + article.id;
-    link.textContent = article.title;
+      link.href = '#article-' + article.id;
+      link.textContent = article.title;
 
-    link.addEventListener('click', async function(event) {
-      event.preventDefault();
-      await openPublicArticle(article.id);
+      link.addEventListener('click', async function(event) {
+        event.preventDefault();
+        await openPublicArticle(article.id);
+      });
+
+      ticker.appendChild(link);
+
+      if (index < group.articles.length - 1) {
+        const separator = document.createElement('span');
+        separator.textContent = ' • ';
+        ticker.appendChild(separator);
+      }
     });
 
-    ticker.appendChild(link);
-
-    if (index < articles.length - 1) {
+    if (groupIndex < populatedGroups.length - 1) {
       const separator = document.createElement('span');
-      separator.textContent = ' • ';
+      separator.textContent = '     |     ';
       ticker.appendChild(separator);
     }
   });
-if (groupIndex < categoryGroups.length - 1) {
-  const separator = document.createElement('span');
-  separator.textContent = '     |     ';
-  ticker.appendChild(separator);
 }
-});
 
-
-}
 
 // ==========================================
 // VIBEWORLD LIVE NEWS UPDATES
