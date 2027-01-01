@@ -2757,7 +2757,175 @@ footer {
   }
 }
 
-    
+/* ==========================================
+   VIBEWORLD TODAY'S MATCHES
+========================================== */
+
+.todays-matches {
+  margin: 25px 0 35px;
+  padding: 20px;
+  background: linear-gradient(145deg, #1b1230, #24183b);
+  border: 1px solid rgba(242, 198, 93, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+.todays-matches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.match-centre-kicker {
+  color: #a56aff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.todays-matches-header h3 {
+  margin: 8px 0;
+  color: #f2c65d;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.todays-matches-header p {
+  margin: 0;
+  color: #c5b9d7;
+  font-size: 13px;
+}
+
+.match-refresh-label {
+  padding: 7px 11px;
+  color: #f2c65d;
+  background: rgba(242,198,93,.12);
+  border: 1px solid rgba(242,198,93,.3);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.match-filter-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 20px 0;
+}
+
+.match-filter {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  color: #c5b9d7;
+  background: #10091d;
+  border: 1px solid rgba(242,198,93,.2);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.match-filter.active {
+  color: #10091d;
+  background: #f2c65d;
+  border-color: #f2c65d;
+}
+
+#todayMatchesGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.match-card {
+  padding: 15px;
+  background: rgba(16,9,29,.8);
+  border: 1px solid rgba(242,198,93,.2);
+  border-radius: 13px;
+}
+
+.match-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #c5b9d7;
+  font-size: 11px;
+  margin-bottom: 13px;
+}
+
+.match-card-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  color: #fffaf0;
+  font-weight: 800;
+}
+
+.match-card-teams .away-team {
+  text-align: right;
+}
+
+.match-card-score {
+  color: #f2c65d;
+  font-size: 21px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.match-card-status {
+  margin-top: 12px;
+  color: #c5b9d7;
+  font-size: 11px;
+}
+
+.match-live {
+  color: #ff6666;
+  font-weight: 900;
+}
+
+.match-finished {
+  color: #a56aff;
+  font-weight: 900;
+}
+
+.match-upcoming {
+  color: #f2c65d;
+  font-weight: 900;
+}
+
+.match-data-credit {
+  margin: 18px 0 0;
+  text-align: center;
+  color: #c5b9d7;
+  font-size: 12px;
+}
+
+.match-data-credit a {
+  color: #f2c65d;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (max-width: 550px) {
+  .todays-matches {
+    padding: 13px;
+  }
+
+  .todays-matches-header h3 {
+    font-size: 20px;
+  }
+
+  .match-card {
+    padding: 12px;
+  }
+
+  .match-card-teams {
+    font-size: 13px;
+  }
+}
+  
  </style>
 </head>
 <body>
