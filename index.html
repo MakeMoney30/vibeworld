@@ -3059,6 +3059,7 @@ async function loadBreakingNews() {
 // VIBEWORLD LIVE NEWS UPDATES
 // ==========================================
 
+
 async function loadLiveNewsUpdates() {
   const newsGrid = document.getElementById('liveNewsGrid');
 
@@ -3076,26 +3077,43 @@ async function loadLiveNewsUpdates() {
 
   if (error) {
     console.error('Live news error:', error);
-    newsGrid.textContent = 'News updates are temporarily unavailable.';
+    newsGrid.textContent =
+      'News updates are temporarily unavailable.';
     return;
   }
 
   newsGrid.replaceChildren();
 
   if (!data || data.length === 0) {
-    newsGrid.textContent = 'No news updates are available yet.';
+    newsGrid.textContent =
+      'No news updates are available yet.';
     return;
   }
+
+  const regionLabels = {
+    'Liberia News': '🇱🇷 LIBERIA NEWS',
+    'Africa News': '🌍 AFRICA NEWS',
+    'World News': '🌐 WORLD NEWS',
+    'Business News': '💼 BUSINESS NEWS'
+  };
 
   data.forEach(article => {
     const card = document.createElement('article');
     card.className = 'live-news-card';
 
+    card.dataset.subcategory =
+      (article.subcategory || '').toLowerCase();
+
     if (article.cover_image) {
       const image = document.createElement('img');
+
       image.src = article.cover_image;
       image.alt = article.title || 'News image';
       image.loading = 'lazy';
+      image.decoding = 'async';
+
+      image.onerror = () => image.remove();
+
       card.appendChild(image);
     }
 
@@ -3103,30 +3121,33 @@ async function loadLiveNewsUpdates() {
     content.className = 'live-news-content';
 
     const category = document.createElement('div');
-category.className = 'live-news-category';
+    category.className = 'live-news-category';
 
-const regionLabels = {
-  'Liberia News': '🇱🇷 LIBERIA NEWS',
-  'Africa News': '🌍 AFRICA NEWS',
-  'World News': '🌐 WORLD NEWS',
-  'Business News': '💼 BUSINESS NEWS'
-};
-
-category.textContent =
-  regionLabels[article.subcategory] || '📰 NEWS';
+    category.textContent =
+      regionLabels[article.subcategory] || '📰 NEWS';
 
     const title = document.createElement('h3');
-    title.textContent = article.title || 'Untitled news story';
+    title.textContent =
+      article.title || 'Untitled news story';
 
     const excerpt = document.createElement('p');
-    excerpt.textContent = article.excerpt || 'Read this story for more details.';
+    excerpt.textContent =
+      article.excerpt || 'Read this story for more details.';
 
     const date = document.createElement('div');
     date.className = 'live-news-date';
 
-    date.textContent = article.published_at
-      ? new Date(article.published_at).toLocaleDateString()
-      : '';
+    if (article.published_at) {
+      const publishedDate = new Date(article.published_at);
+
+      date.textContent = !isNaN(publishedDate.getTime())
+        ? publishedDate.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          })
+        : '';
+    }
 
     const link = document.createElement('a');
     link.className = 'live-news-read';
@@ -3138,11 +3159,13 @@ category.textContent =
       await openPublicArticle(article.id);
     });
 
-    content.appendChild(category);
-    content.appendChild(title);
-    content.appendChild(excerpt);
-    content.appendChild(date);
-    content.appendChild(link);
+    content.append(
+      category,
+      title,
+      excerpt,
+      date,
+      link
+    );
 
     card.appendChild(content);
     newsGrid.appendChild(card);
