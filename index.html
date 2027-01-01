@@ -2144,6 +2144,95 @@ footer {
   }
 }
 
+ 
+/* ==========================================
+   VIBEWORLD PREMIUM NEWS CATEGORY FILTERS
+========================================== */
+
+.news-category-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 24px 0;
+  padding: 16px;
+  background: linear-gradient(135deg, #1b1230, #241638);
+  border: 1px solid rgba(242, 198, 93, 0.22);
+  border-radius: 17px;
+  box-shadow: 0 7px 22px rgba(0, 0, 0, 0.18);
+}
+
+.news-category-strip .news-filter {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(165, 106, 255, 0.35);
+  background: rgba(111, 43, 212, 0.12);
+  color: #c5b9d7;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.news-category-strip .news-filter:hover {
+  color: #f2c65d;
+  border-color: #f2c65d;
+  background: rgba(242, 198, 93, 0.09);
+  transform: translateY(-2px);
+}
+
+.news-category-strip .news-filter.active {
+  background: linear-gradient(135deg, #f2c65d, #dca83e);
+  border-color: #f2c65d;
+  color: #10091d;
+  box-shadow: 0 5px 14px rgba(242, 198, 93, 0.2);
+}
+
+.news-category-strip .news-filter:focus-visible {
+  outline: 2px solid #f2c65d;
+  outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 700px) {
+  .news-category-strip {
+    gap: 9px;
+    padding: 13px;
+  }
+
+  .news-category-strip .news-filter {
+    padding: 10px 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .news-category-strip {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .news-category-strip .news-filter {
+    font-size: 11px;
+    padding: 10px 13px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .news-category-strip .news-filter {
+    transition: none;
+  }
+}
+   
     
  </style>
 </head>
