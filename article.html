@@ -1,1 +1,357 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>VibeWorld — Discover What's Trending</title>
+
+  <meta name="description"
+        content="Discover the latest entertainment, music, news and inspiring stories from around the world on VibeWorld.">
+
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:site_name" content="VibeWorld">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico">
+
+  <style>
+    :root {
+      --bg: #10091d;
+      --panel: #1b1230;
+      --purple: #6f2bd4;
+      --gold: #f2c65d;
+      --text: #fffaf0;
+      --muted: #c5b9d7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--panel);
+      padding: 18px 5%;
+      border-bottom: 1px solid rgba(242,198,93,.3);
+    }
+
+    header a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    article {
+      background: var(--panel);
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    .category {
+      color: var(--gold);
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 5vw, 42px);
+      line-height: 1.25;
+      margin: 12px 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .cover {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .content {
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+
+    .content img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .content a {
+      color: var(--gold);
+    }
+
+    button {
+      background: var(--purple);
+      color: white;
+      border: 1px solid var(--gold);
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 20px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .message {
+      text-align: center;
+      color: var(--muted);
+      padding: 50px 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">▶ VibeWorld</a>
+</header>
+
+<main>
+  <article id="article">
+    <div class="message" id="loading">
+      Loading article...
+    </div>
+  </article>
+
+  <a class="back" href="index.html">
+    ← Back to VibeWorld
+  </a>
+</main>
+
+<footer>
+  © <span id="year"></span> VibeWorld. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script>
+const SUPABASE_URL =
+  'https://ckovmqdyobobxsisfqhy.supabase.co';
+
+const SUPABASE_KEY =
+  'sb_publishable_2him4nWMcy3OCU6G74iruA_kVZWXCdj';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+async function loadArticle() {
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  const articleId = params.get('id');
+
+  const articleElement =
+    document.getElementById('article');
+
+  if (!articleId || !/^\d+$/.test(articleId)) {
+    articleElement.innerHTML =
+      '<div class="message">Invalid article link. Please return to VibeWorld.</div>';
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('articles')
+    .select(
+      'id, title, category, excerpt, content, author, cover_image, published_at'
+    )
+    .eq('id', articleId)
+    .eq('status', 'published')
+    .single();
+
+  if (error || !data) {
+
+    console.error('Article loading error:', error);
+
+    articleElement.innerHTML =
+      '<div class="message">Sorry, this article could not be found.</div>';
+
+    return;
+  }
+
+  document.title = data.title + ' | VibeWorld';
+
+  const description =
+    data.excerpt ||
+    'Read the latest stories and discoveries on VibeWorld.';
+
+  function setMeta(selector, value) {
+    const element = document.querySelector(selector);
+
+    if (element) {
+      element.setAttribute('content', value);
+    }
+  }
+
+  setMeta('meta[name="description"]', description);
+  setMeta('meta[property="og:title"]', data.title);
+  setMeta('meta[property="og:description"]', description);
+  setMeta('meta[property="og:url"]', window.location.href);
+
+  setMeta('meta[property="og:image"]', data.cover_image || '');
+
+  setMeta('meta[name="twitter:title"]', data.title);
+  setMeta('meta[name="twitter:description"]', description);
+  setMeta('meta[name="twitter:image"]', data.cover_image || '');
+
+  const date = data.published_at
+    ? new Date(data.published_at).toISOString()
+    : '';
+
+  const safeTitle = DOMPurify.sanitize(data.title);
+
+  const safeCategory = DOMPurify.sanitize(
+    data.category || 'VibeWorld Story'
+  );
+
+  const safeAuthor = DOMPurify.sanitize(
+    data.author || 'VibeWorld Editorial'
+  );
+
+  const safeContent = DOMPurify.sanitize(
+    data.content || 'No article content available.'
+  );
+
+  const safeImage = data.cover_image
+    ? DOMPurify.sanitize(data.cover_image)
+    : '';
+
+  articleElement.innerHTML = `
+    <div class="category">${safeCategory}</div>
+
+    <h1>${safeTitle}</h1>
+
+    <div class="meta">
+      By ${safeAuthor}
+      ${date ? ' • ' + new Date(date).toLocaleDateString() : ''}
+    </div>
+
+    ${
+      safeImage
+        ? `<img class="cover"
+             src="${safeImage}"
+             alt="${safeTitle}">`
+        : ''
+    }
+
+    <div class="content">${safeContent}</div>
+
+    <button id="shareButton" type="button">
+      Share Article
+    </button>
+  `;
+
+  const canonical =
+    window.location.origin +
+    '/article.html?id=' +
+    encodeURIComponent(articleId);
+
+  let canonicalTag =
+    document.querySelector('link[rel="canonical"]');
+
+  if (!canonicalTag) {
+    canonicalTag = document.createElement('link');
+    canonicalTag.rel = 'canonical';
+    document.head.appendChild(canonicalTag);
+  }
+
+  canonicalTag.href = canonical;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": data.title,
+    "description": description,
+    "image": data.cover_image ? [data.cover_image] : [],
+    "datePublished": date || undefined,
+    "author": {
+      "@type": "Organization",
+      "name": data.author || "VibeWorld Editorial"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "VibeWorld"
+    },
+    "mainEntityOfPage": canonical
+  };
+
+  const schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(schema);
+
+  document.head.appendChild(schemaScript);
+
+  document.getElementById('shareButton')
+    .addEventListener('click', async function() {
+
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: data.title,
+            url: canonical
+          });
+        } else {
+          await navigator.clipboard.writeText(canonical);
+          alert('Article link copied!');
+        }
+      } catch (error) {
+        console.log('Sharing cancelled or unavailable.');
+      }
+
+    });
+
+}
+
+loadArticle();
+</script>
+
+</body>
+</html>
