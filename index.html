@@ -6052,7 +6052,29 @@ function renderTodaysMatches() {
 
   grid.replaceChildren();
 
-  filtered.forEach(match => {
+const sortedMatches = [...filtered].sort((a, b) => {
+  const aStatus = String(a.status || '').toLowerCase();
+  const bStatus = String(b.status || '').toLowerCase();
+
+  const aLive =
+    aStatus === 'live' ||
+    aStatus.includes('in_play') ||
+    aStatus === '1h' ||
+    aStatus === '2h' ||
+    aStatus.includes('quarter');
+
+  const bLive =
+    bStatus === 'live' ||
+    bStatus.includes('in_play') ||
+    bStatus === '1h' ||
+    bStatus === '2h' ||
+    bStatus.includes('quarter');
+
+  return Number(bLive) - Number(aLive);
+});
+
+sortedMatches.forEach(match => {
+  
     const status = String(match.status || 'upcoming').toLowerCase();
 
     const live =
