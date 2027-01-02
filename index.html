@@ -4635,6 +4635,21 @@ articleReader.scrollIntoView({
 });
 
 }
+// OPEN SHARED ARTICLES DIRECTLY
+async function openArticleFromUrl() {
+  const match = window.location.hash.match(/^#article-(\d+)$/);
+
+  if (match) {
+    await openPublicArticle(match[1]);
+  }
+}
+
+// Check when website opens
+openArticleFromUrl();
+
+// Check when article URL changes
+window.addEventListener('hashchange', openArticleFromUrl);
+    
 // OPEN ARTICLES FROM TRENDING
 document.getElementById('storyGrid').addEventListener(
   'click',
