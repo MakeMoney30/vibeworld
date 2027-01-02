@@ -6122,22 +6122,58 @@ sortedMatches.forEach(match => {
     top.append(league, badge);
 
     const teams = document.createElement('div');
-    teams.className = 'match-card-teams';
+teams.className = 'match-card-teams';
 
-    const homeName = document.createElement('span');
-    homeName.textContent = home;
+// HOME TEAM
+const homeName = document.createElement('span');
+homeName.className = 'home-team';
+homeName.style.display = 'inline-flex';
+homeName.style.alignItems = 'center';
+homeName.style.gap = '8px';
 
-    const score = document.createElement('span');
-    score.className = 'match-card-score';
-    score.textContent = live || finished
-      ? homeScore + ' - ' + awayScore
-      : 'VS';
+if (match.home_logo) {
+  const homeLogo = document.createElement('img');
+  homeLogo.src = match.home_logo;
+  homeLogo.alt = home + ' logo';
+  homeLogo.width = 34;
+  homeLogo.height = 34;
+  homeLogo.style.objectFit = 'contain';
+  homeLogo.onerror = () => homeLogo.remove();
 
-    const awayName = document.createElement('span');
-    awayName.className = 'away-team';
-    awayName.textContent = away;
+  homeName.appendChild(homeLogo);
+}
 
-    teams.append(homeName, score, awayName);
+homeName.appendChild(document.createTextNode(home));
+
+// SCORE
+const score = document.createElement('span');
+score.className = 'match-card-score';
+score.textContent = live || finished
+  ? homeScore + ' - ' + awayScore
+  : 'VS';
+
+// AWAY TEAM
+const awayName = document.createElement('span');
+awayName.className = 'away-team';
+awayName.style.display = 'inline-flex';
+awayName.style.alignItems = 'center';
+awayName.style.gap = '8px';
+
+if (match.away_logo) {
+  const awayLogo = document.createElement('img');
+  awayLogo.src = match.away_logo;
+  awayLogo.alt = away + ' logo';
+  awayLogo.width = 34;
+  awayLogo.height = 34;
+  awayLogo.style.objectFit = 'contain';
+  awayLogo.onerror = () => awayLogo.remove();
+
+  awayName.appendChild(awayLogo);
+}
+
+awayName.appendChild(document.createTextNode(away));
+
+teams.append(homeName, score, awayName);
 
 const details = document.createElement('div');
 details.className = 'match-card-status';
