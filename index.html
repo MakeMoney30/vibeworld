@@ -4650,8 +4650,8 @@ openArticleFromUrl();
 
 // Check when article URL changes
 window.addEventListener('hashchange', openArticleFromUrl);
-    
-// OPEN ARTICLES FROM TRENDING
+
+    // OPEN ARTICLES FROM TRENDING
 document.getElementById('storyGrid').addEventListener(
   'click',
   async function(event) {
@@ -4659,6 +4659,14 @@ document.getElementById('storyGrid').addEventListener(
 
     if (!link) return;
 
+    // Allow dedicated article pages to open normally.
+    if (
+      link.getAttribute('href').startsWith('article.html')
+    ) {
+      return;
+    }
+
+    // Keep support for older homepage article links.
     event.preventDefault();
 
     await openPublicArticle(link.dataset.articleId);
