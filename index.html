@@ -6101,11 +6101,37 @@ sortedMatches.forEach(match => {
     const top = document.createElement('div');
     top.className = 'match-card-top';
 
-    const league = document.createElement('span');
-    league.textContent =
-      (match.sportType === 'basketball' ? '🏀 ' : '⚽ ') +
-      match.competitionName;
+    
+const league = document.createElement('span');
+league.style.display = 'inline-flex';
+league.style.alignItems = 'center';
+league.style.gap = '7px';
 
+// COMPETITION LOGO
+if (match.competition_logo) {
+  const competitionLogo = document.createElement('img');
+
+  competitionLogo.src = match.competition_logo;
+  competitionLogo.alt = match.competitionName + ' logo';
+  competitionLogo.width = 24;
+  competitionLogo.height = 24;
+  competitionLogo.style.objectFit = 'contain';
+
+  competitionLogo.onerror = () => competitionLogo.remove();
+
+  league.appendChild(competitionLogo);
+}
+
+// COMPETITION NAME
+const competitionName = document.createElement('span');
+
+competitionName.textContent =
+  (match.sportType === 'basketball' ? '🏀 ' : '⚽ ') +
+  match.competitionName;
+
+league.appendChild(competitionName);
+
+  
     const badge = document.createElement('span');
     badge.className = live
       ? 'match-live'
