@@ -4699,7 +4699,7 @@ document.getElementById('shareArticleButton').addEventListener(
     }
 
     const url =
-      window.location.origin + '/#article-' + articleId;
+      window.location.origin + '/article.html?id=' + articleId;
 
     if (navigator.share) {
       try {
