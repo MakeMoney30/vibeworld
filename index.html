@@ -5957,6 +5957,7 @@ const matchCompetitions = [
   { sport: 'basketball', slug: 'national-basketball-association', name: 'NBA' }
 ];
 
+    
 // LOAD TODAY'S MATCHES
 async function loadTodaysMatches() {
   const grid = document.getElementById('todayMatchesGrid');
@@ -5981,7 +5982,9 @@ async function loadTodaysMatches() {
         );
 
         if (!response.ok) {
-          throw new Error('Request failed: ' + competition.name);
+          throw new Error(
+            'Request failed: ' + competition.name
+          );
         }
 
         const data = await response.json();
@@ -5990,26 +5993,40 @@ async function loadTodaysMatches() {
           ? data
           : data.matches || data.fixtures || data.data || [];
 
+        if (!Array.isArray(matches)) {
+          return [];
+        }
+
         return matches.map(item => {
-  const matchData = item.match || item;
+          const matchData = item.match || item;
 
-  return {
-    ...matchData,
+          return {
+            ...matchData,
+            competition_logo:
+              matchData.competition_logo ||
+              item.competition_logo ||
+              null,
+            competitionName: competition.name,
+            sportType: competition.sport
+          };
+        });
 
-    competition_logo:
-      matchData.competition_logo ||
-      item.competition_logo ||
-      null,
+      } catch (error) {
+        console.warn(
+          'Could not load ' + competition.name + ':',
+          error.message
+        );
 
-    competitionName: competition.name,
-    sportType: competition.sport
-  };
-});
+        return [];
+      }
+    })
+  );
 
   todaysMatches = results.flat();
 
   renderTodaysMatches();
 }
+
 
 // RENDER MATCH CARDS
 function renderTodaysMatches() {
