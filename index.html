@@ -4466,7 +4466,8 @@ async function loadPublicArticles() {
     const link = document.createElement('a');
 
     link.className = 'read-link';
-    link.href = '#article-' + article.id;
+
+    link.href = 'article.html?id=' + article.id;
     link.dataset.articleId = article.id;
     link.textContent = 'Read more →';
 
