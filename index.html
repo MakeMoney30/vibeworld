@@ -6180,10 +6180,10 @@ document.querySelectorAll('.match-filter').forEach(button => {
   });
 });
 
-// AUTOMATIC REFRESH EVERY FIVE MINUTES
+// AUTOMATIC REFRESH EVERY 60 SECONDS
 setInterval(() => {
   loadTodaysMatches();
-}, 5 * 60 * 1000);
+}, 60 * 1000);
 
     
 
