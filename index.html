@@ -4659,6 +4659,7 @@ document.querySelector('#articleReader > a').addEventListener(
   }
 );
 
+ 
 // SHARE FULL ARTICLE
 document.getElementById('shareArticleButton').addEventListener(
   'click',
@@ -4666,7 +4667,15 @@ document.getElementById('shareArticleButton').addEventListener(
     const title =
       document.getElementById('readerTitle').textContent;
 
-    const url = window.location.href;
+    const articleId = window.currentArticleId;
+
+    if (!articleId) {
+      alert('Article link is not available.');
+      return;
+    }
+
+    const url =
+      window.location.origin + '/#article-' + articleId;
 
     if (navigator.share) {
       try {
@@ -4675,13 +4684,18 @@ document.getElementById('shareArticleButton').addEventListener(
         console.log('Sharing cancelled.');
       }
     } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(url);
-      alert('Article link copied!');
+      try {
+        await navigator.clipboard.writeText(url);
+        alert('Article link copied!');
+      } catch (error) {
+        alert('Could not copy article link.');
+      }
     } else {
       alert('Sharing is not available on this browser.');
     }
   }
 );
+   
 
 // ==========================================
 // LOAD PUBLISHED MUSIC ARTICLES
