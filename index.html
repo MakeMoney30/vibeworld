@@ -4595,7 +4595,7 @@ async function openPublicArticle(articleId) {
 
   document.getElementById('readerCategory').textContent =
     data.category || 'VibeWorld Story';
-
+window.currentArticleId = data.id;
   document.getElementById('readerTitle').textContent =
     data.title;
 
