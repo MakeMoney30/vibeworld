@@ -6117,24 +6117,50 @@ function renderTodaysMatches() {
 
     teams.append(homeName, score, awayName);
 
-    const details = document.createElement('div');
-    details.className = 'match-card-status';
+const details = document.createElement('div');
+details.className = 'match-card-status';
 
-    const matchTime = match.time;
+const matchMinute =
+  match.minute ?? match.elapsed ?? match.elapsed_time;
 
-    if (matchTime) {
-      const parsedTime = new Date(matchTime);
+const matchPeriod =
+  match.period || match.phase || '';
 
-      details.textContent = isNaN(parsedTime.getTime())
-        ? status
-        : status.toUpperCase() + ' · ' +
-          parsedTime.toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit'
-          });
-    } else {
-      details.textContent = status.toUpperCase();
-    }
+const matchTime = match.time;
+
+let matchInfo = status.toUpperCase();
+
+if (live) {
+  if (matchMinute !== undefined && matchMinute !== null) {
+    matchInfo = '🔴 LIVE · ' + matchMinute + "'";
+  } else if (matchPeriod) {
+    matchInfo = '🔴 LIVE · ' + matchPeriod;
+  } else {
+    matchInfo = '🔴 LIVE NOW';
+  }
+} else if (!finished && matchTime) {
+  const parsedTime = new Date(matchTime);
+
+  if (!isNaN(parsedTime.getTime())) {
+    matchInfo = '🕒 KICK-OFF · ' +
+      parsedTime.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+  }
+} else if (finished) {
+  matchInfo = '✅ FULL TIME';
+}
+
+details.textContent = matchInfo;
+
+if (match.round) {
+  details.textContent += ' · ' + match.round;
+}
+
+if (match.venue) {
+  details.textContent += ' · 🏟️ ' + match.venue;
+}
 
     card.append(top, teams, details);
     grid.appendChild(card);
@@ -6178,10 +6204,7 @@ loadEntertainmentArticles();
 loadSportsArticles();
 loadTodaysMatches();
 loadSportsBreakingNews();
-// REFRESH BREAKING SPORTS NEWS EVERY 5 MINUTES
-setInterval(() => {
-  loadSportsBreakingNews();
-}, 5 * 60 * 1000);
+
     
 loadVideoArticles();
 loadMostWatchedVideos();
