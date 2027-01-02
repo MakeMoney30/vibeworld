@@ -5990,22 +5990,21 @@ async function loadTodaysMatches() {
           ? data
           : data.matches || data.fixtures || data.data || [];
 
-        return matches.map(item => ({
-          ...(item.match || item),
-          competitionName: competition.name,
-          sportType: competition.sport
-        }));
+        return matches.map(item => {
+  const matchData = item.match || item;
 
-      } catch (error) {
-        console.error(
-          'Match loading error:',
-          competition.name,
-          error
-        );
-        return [];
-      }
-    })
-  );
+  return {
+    ...matchData,
+
+    competition_logo:
+      matchData.competition_logo ||
+      item.competition_logo ||
+      null,
+
+    competitionName: competition.name,
+    sportType: competition.sport
+  };
+});
 
   todaysMatches = results.flat();
 
